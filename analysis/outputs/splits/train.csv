@@ -1,0 +1,766 @@
+item_id,label,label_name,method,n_annotators,annotations,repo_name,pr_number,pr_group,reviewer_comment
+2,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),AmbientRun/Ambient,487,AmbientRun/Ambient#487,Scroll height should be automatically measured internally. Use the `MeasureSize` component on the inner content. You can also see how it's done in the ScrollArea component
+3,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),LadybirdBrowser/ladybird,8073,LadybirdBrowser/ladybird#8073,"Instead of using std::thread, we could probably just compare EventLoop references."
+4,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),mozilla/pdf.js,20054,mozilla/pdf.js#20054,"There is a change in behavior here, and I'm not sure if it's an improvement or a regression (or even intended to change), but while scrolling with PageDown works like before what has changed is the tab order. If you open https://mozilla.github.io/pdf.js/web/viewer.html and hit Tab a couple of times the pages are focused, while if you open http://54.241.84.105:8877/95d19818db46d19/web/viewer.html and hit Tab a couple of times the toolbar buttons are focused instead.
+
+I could imagine this is another reason why the viewer was originally focused, but I'm not sure if that was ever intended or not. Please double-check if that is OK before merging this. If it is, r=me, and otherwise please update the patch."
+6,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),imartinez/privateGPT,287,imartinez/privateGPT#287,load_dotenv() is called in line 55 too. We should remove one of the two
+7,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),ionic-team/ionic-framework,25487,ionic-team/ionic-framework#25487,"```suggestion
+test.describe('chip: states', () => {
+```"
+9,SP,Suggest / Propose,majority,3,ANN-MR01=SP(High); ANN-SG01=RQ(High); ANN-ZN43=SP(Medium),mozilla/pdf.js,20016,mozilla/pdf.js#20016,"nit: it could be an OffscreenCanvas too, right ?"
+10,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),vespa-engine/vespa,35732,vespa-engine/vespa#35732,"The new public helper methods lack JavaDoc documentation. Other public methods in the Utf8 class consistently include JavaDoc comments. Add JavaDoc describing the purpose of these methods (to create FileReaders/FileWriters with UTF-8 encoding), their parameters, return values, and exceptions thrown. For example, see the pattern used for other methods like codePointAsUtf8Length (lines 543-548)."
+11,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),microsoft/semantic-kernel,13370,microsoft/semantic-kernel#13370,Maybe just do `#elif NETFRAMEWORK`?
+12,AK,Acknowledge,majority,3,ANN-MR01=AK(High); ANN-SG01=EX(High); ANN-ZN43=AK(High),JuliaLang/julia,59560,JuliaLang/julia#59560,"An equivalent C program works:
+```julia
+julia> cc = `cc`;
+
+julia> program = raw""""""
+       #define _GNU_SOURCE
+       #include <dlfcn.h>
+       #include <stdio.h>
+       #include <stdlib.h>
+
+       int main(void) {
+           void *h = dlopen(""./libccalltest.so"", RTLD_LAZY);
+           if (!h) {
+               fprintf(stderr, ""dlopen failed: %s\n"", dlerror());
+               return 1;
+           }
+
+           dlerror(); // clear any existing error
+
+           // function pointer type for sqrt(double) -> double
+           typedef double (*sqrt_fn)(double);
+
+           sqrt_fn my_sqrt = (sqrt_fn)dlsym(h, ""sqrt"");
+           const char *err = dlerror();
+           if (err) {
+               fprintf(stderr, ""dlsym failed: %s\n"", err);
+               dlclose(h);
+               return 1;
+           }
+
+           double x = 2.0;
+           double y = my_sqrt(x);
+           printf(""sqrt(%g) = %.17g\n"", x, y);
+
+           dlclose(h);
+           return 0;
+       }
+       """""";
+
+julia> run(pipeline(`$(cc) -x c -fPIC -shared -o libccalltest.so -lm -`; stdin=devnull));
+
+julia> run(pipeline(`$(cc) -x c -L. -lccalltest -o test -`; stdin=IOBuffer(program)));
+
+julia> run(`./test`);
+sqrt(2) = 1.4142135623730951
+
+julia> @ccall ""./libccalltest.so"".sqrt(2.0::Cdouble)::Cdouble
+ERROR: could not load symbol ""sqrt"":
+dlsym(0x392efeb41, sqrt): symbol not found
+Stacktrace:
+ [1] top-level scope
+   @ ./REPL[10]:1
+```
+So yes, we shouldn't be stricter than what normal C applications can do.  Thanks for fixing it!"
+14,RQ,Request Clarification,majority,3,ANN-MR01=CN(Medium); ANN-SG01=RQ(High); ANN-ZN43=RQ(High),vapor/vapor,3225,vapor/vapor#3225,"Interesting that the API checker is flagging this as different — the parentheses are implied in the same spot on the old version, aren't they?"
+15,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),DiceDB/dice,527,DiceDB/dice#527,"Maybe this can be made clearer in this fashion:
+
+```suggestion
+	    // Process remaining keys in the JSON body
+            for key, val := range jsonBody {
+                switch v := val.(type) {
+                case string:
+                    // Handle unary operations like 'nx' where value is ""true""
+                    if v == ""true"" {
+                        args = append(args, key)
+                    } else {
+                        args = append(args, v)
+                    }
+                case map[string]interface{}, []interface{}:
+                    // Marshal nested JSON structures back into a string
+                    jsonValue, err := json.Marshal(v)
+                    if err != nil {
+                        return nil, err
+                    }
+                    args = append(args, string(jsonValue))
+                default:
+                    // Append other types as strings
+                    args = append(args, fmt.Sprintf(""%v"", v))
+                }
+            }
+```"
+16,OB,Report an Observation,majority,3,ANN-MR01=OB(Medium); ANN-SG01=RC(High); ANN-ZN43=OB(Medium),smicallef/spiderfoot,553,smicallef/spiderfoot#553,"Likewise, for affiliates, companies shouldn't be reported."
+17,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),usememos/memos,694,usememos/memos#694,"```suggestion
+		c.Response().WriteHeader(http.StatusOK)
+```"
+19,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),hashicorp/nomad,26773,hashicorp/nomad#26773,"```suggestion
+	t.Run(""400 query param with unknown node"", func(t *testing.T) {
+```"
+21,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),danielmiessler/fabric,1943,danielmiessler/fabric#1943,"The test suite should include cases for special float values such as NaN, positive infinity, and negative infinity to ensure they are handled correctly and don't cause undefined behavior or panics."
+22,RQ,Request Clarification,unanimous,3,ANN-MR01=RQ(High); ANN-SG01=RQ(High); ANN-ZN43=RQ(High),neherlab/covid19_scenarios,406,neherlab/covid19_scenarios#406,"This line was changed recently, can somebody explain why? We can't use import in this file for now without adding some webpack loader configuration."
+23,RQ,Request Clarification,unanimous,3,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(Medium),microsoft/gctoolkit,129,microsoft/gctoolkit#129,"What if a list has multiple null values and we want to sort it? Would this work? e.g.
+
+        var list = new ArrayList<DateTimeStamp>();
+        list.add(stamp1);
+        list.add(null);
+        list.add(null);
+
+        var sorted = list.stream().sorted().collect(Collectors.toList());
+        System.out.println(""sorted = "" + sorted);
+
+
+
+
+I don't have a use case for this, though."
+24,RC,Request a Change,confidence,3,ANN-MR01=RQ(Medium); ANN-SG01=RC(High); ANN-ZN43=SP(Medium),microsoft/gctoolkit,275,microsoft/gctoolkit#275,Should debug log not be at DEBUG?
+25,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),NVIDIAGameWorks/kaolin-wisp,75,NVIDIAGameWorks/kaolin-wisp#75,"```suggestion
+import wandb
+
+```
+(missing import)"
+26,CN,Concern / Uncertainty,majority,3,ANN-MR01=CN(High); ANN-SG01=CN(Medium); ANN-ZN43=EX(Medium),humanlayer/humanlayer,742,humanlayer/humanlayer#742,"The Fedora/RHEL section lacks pre-installation checks unlike the Arch and Debian sections. This will always attempt installation even if packages are already present, leading to unnecessary sudo prompts."
+27,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),dotnet/roslyn,80498,dotnet/roslyn#80498,"Consider using TryGetValue instead of ContainsKey + getter.
+
+Perhaps moving the logging inside GetServerEnvironmentVariables would be even better?"
+28,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),unoplatform/uno,21625,unoplatform/uno#21625,"The `CancellationTokenSource` should be readonly to prevent accidental reassignment and ensure thread-safe disposal.
+```suggestion
+	private readonly CancellationTokenSource _ct = new();
+```"
+29,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),fastify/fastify,5837,fastify/fastify#5837,"```suggestion
+      t.assert.deepStrictEqual(body.toString(), JSON.stringify({ hello: 'world' }))
+```"
+33,RQ,Request Clarification,majority,3,ANN-MR01=RQ(Medium); ANN-SG01=RC(High); ANN-ZN43=RQ(High),expo/expo,40705,expo/expo#40705,Can you add a comment on why we have to delay emitting the event?
+34,CN,Concern / Uncertainty,majority,3,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=RC(High),grpc/grpc,41610,grpc/grpc#41610,"Note: this compares strings in lexicographical order, so it's prone to errors like so:
+
+```console
+bash-5.3$ [[ ""15.0.2"" > ""15.0.12"" ]] && echo 1
+1
+```
+
+In this case it's more-or-less OK since we're only have single digits in minor and patch places."
+35,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),mingrammer/diagrams,482,mingrammer/diagrams#482,"We should consider a case of `self.label` is an empty string. In this case, the label string will be ended with a new line, and it looks like a bug. I'd like to suggest some solutions.
+
+```python
+if self._diagram.autolabel:
+    self.label = :""\n"".join(filter(None, [self.__class__.__name__, self.label]))
+
+# or
+
+if self._diagram.autolabel:
+    prefix = self.__class__.__name__
+    if self.label:
+        self.label = prefix + ""\n"" + self.label
+    else:
+        self.label = prefix"
+36,SP,Suggest / Propose,majority,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),nuttyartist/notes,376,nuttyartist/notes#376,I think it might be better to put the mnemonic on M of Markdown. In general it should better to not need a separate key for enable/disable or show/hide.
+39,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),tokio-rs/axum,1462,tokio-rs/axum#1462,"```suggestion
+/// // of whether it's for a nested route or not
+```"
+43,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),netty/netty,15448,netty/netty#15448,make this final by using a local variable in the static initializer and setting the field only once
+44,RQ,Request Clarification,unanimous,3,ANN-MR01=RQ(High); ANN-SG01=RQ(High); ANN-ZN43=RQ(Medium),toss/es-toolkit,1101,toss/es-toolkit#1101,"Oh, isn't this test case in lodash?"
+47,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),microsoft/semantic-kernel,12309,microsoft/semantic-kernel#12309,"```suggestion
+            logger.LogTrace(""ContextualFunctionProvider: Functions search results for context {Context} with a maximum limit of {MaxCount}: {Results}"",
+```"
+48,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),scikit-learn/scikit-learn,33202,scikit-learn/scikit-learn#33202,"```suggestion
+    Non-regression test for issue #33194.
+    """"""
+```
+nit"
+49,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),go-gitea/gitea,34535,go-gitea/gitea#34535,"That's an improper name.
+
+It is in the `modules/git` package, does `modules/git.getBase` make a clear meaning?"
+50,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),LazyVim/LazyVim,5464,LazyVim/LazyVim#5464,"```suggestion
+        twiggy_language_server = {
+```
+should do it because it doesn't contain any invalid string characters to be enclosed in square brackets. Underscores are valid in strings."
+51,RC,Request a Change,majority,3,ANN-MR01=SP(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),imgcook/imove,106,imgcook/imove#106,"Here, we recommend you to remove your code of console.log. Because our custom console component intercepts the global console method, all the code here will cause trouble, resulting in the output of this data when execute the single node."
+52,RQ,Request Clarification,unanimous,3,ANN-MR01=RQ(High); ANN-SG01=RQ(High); ANN-ZN43=RQ(High),parcel-bundler/parcel,9814,parcel-bundler/parcel#9814,Where will that `__globalThis` be referenced?
+53,SP,Suggest / Propose,majority,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),pathwaycom/pathway,132,pathwaycom/pathway#132,"```suggestion
+        reranker: pw.UDF | None = None,
+        rerank_topk: int | None = None,
+```
+Let's relax type of reranker. The best would be to have a Reranker class, that all others inherit from, but otherwise this will allow other rerankers to be implemented"
+55,CN,Concern / Uncertainty,majority,3,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=OB(Medium),pandas-dev/pandas,59601,pandas-dev/pandas#59601,"When the column starts as a PyArrow dtype and returns dictionaries, it seems questionable to me whether we should return the corresponding PyArrow dtype. The other option is a NumPy array of object dtype. But both seem like reasonable results and I imagine the PyArrow is likely to be more convenient for the user who is using PyArrow dtypes."
+56,OB,Report an Observation,majority,3,ANN-MR01=OB(Medium); ANN-SG01=CN(High); ANN-ZN43=OB(High),pydantic/pydantic-ai,3918,pydantic/pydantic-ai#3918,"This isn't right; partial validation will still only return valid objects, it may just have partial input JSON."
+57,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),bilibili/kratos,3690,bilibili/kratos#3690,"Creating a new map for currentNodes on every Pick() call could impact performance in high-throughput scenarios. Consider optimizing this by only performing cleanup when the node list changes, rather than on every pick operation.
+```suggestion
+	// Check if the node list has changed
+	if len(p.lastNodes) != len(nodes) || !equalNodes(p.lastNodes, nodes) {
+		// Update lastNodes
+		p.lastNodes = make([]selector.WeightedNode, len(nodes))
+		copy(p.lastNodes, nodes)
+
+		// Create a set of current node addresses for cleanup
+		currentNodes := make(map[string]bool)
+		for _, node := range nodes {
+			currentNodes[node.Address()] = true
+		}
+
+		// Clean up stale entries from currentWeight map
+		for address := range p.currentWeight {
+			if !currentNodes[address] {
+				delete(p.currentWeight, address)
+			}
+		}
+```"
+58,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),axios/axios,6539,axios/axios#6539,"```suggestion
+        assert.strictEqual(response.request.res.responseUrl, 'http://localhost:' + String(GOOD_PORT) + '/localhost:' + String(BAD_PORT));
+```"
+59,EX,Provide an Explanation,majority,3,ANN-MR01=AK(High); ANN-SG01=EX(High); ANN-ZN43=EX(High),jlowin/fastmcp,3013,jlowin/fastmcp#3013,"This is correct btw, not an LLM oversight. We only want scopes for the appreg resource when we fetch or refresh tokens."
+60,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RQ(High),grpc/grpc,41178,grpc/grpc#41178,"This makes sense, but let's be extra clear on what ""loading"" means. I don't want it to be misinterpreted as ""being imported"" or attributed to any other importing/initializing side-effects."
+61,EX,Provide an Explanation,unanimous,3,ANN-MR01=EX(High); ANN-SG01=EX(High); ANN-ZN43=EX(High),LazyVim/LazyVim,3749,LazyVim/LazyVim#3749,"Please note that this workaround ☝️  is not needed with neotest-golang, which is why I removed it. You can just use this: https://github.com/LazyVim/LazyVim/blob/dde4a9dcdf49719c67642d09847dbaf7f9c7a156/lua/lazyvim/plugins/extras/test/core.lua#L121"
+62,SP,Suggest / Propose,majority,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),toss/es-toolkit,647,toss/es-toolkit#647,"```suggestion
+export function once<F extends () => any>(func: F): () => ReturnType<F> {
+```
+I think `func` should be a function accepting no arguments."
+63,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),mozilla/pdf.js,19598,mozilla/pdf.js#19598,"Wdyt about slightly changing the the #parse, #subparse arguments into (cs, options) ?
+In the different calls to these functions only the cs is changing and the other ones are constant."
+65,RC,Request a Change,majority,3,ANN-MR01=EX(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),vitejs/vite,21403,vitejs/vite#21403,"We think that the description doesn't help users much as the user won't be able to choose the templates only with that description and would need to open the website anyway. We also prefer to avoid maintaining the description.
+As a conclusion, we think we should not add the description, but have the links."
+66,RC,Request a Change,majority,3,ANN-MR01=SP(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),facebook/jest,13875,facebook/jest#13875,"Is this CLI only option? I think it should be added only to `Argv` type below. Good example could be `runInBand`.
+
+`InitialOptions` is exported as `Config` from `'jest'` package. This type users can use for `jest.config.js` default export.
+
+https://github.com/facebook/jest/blob/68e702526c1489abc669ddb2f6364f880848bd77/packages/jest/src/index.ts#L19"
+67,CN,Concern / Uncertainty,unanimous,3,ANN-MR01=CN(Medium); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),zyedidia/micro,3783,zyedidia/micro#3783,"I took this logic from `SetCmd()`.
+
+```go
+err := SetGlobalOption(option, value)
+	if err == config.ErrInvalidOption {
+		err := h.Buf.SetOption(option, value)
+		if err != nil {
+			InfoBar.Error(err)
+		}
+	} else if err != nil {
+		InfoBar.Error(err)
+	}
+```
+
+But now I wonder if making this fallback makes sense at all?
+
+SetGlobalOption is just a SetGlobalOptionNative wrapper.
+SetGlobalOptionNative have a fallback for local settings itself. https://github.com/zyedidia/micro/blob/3a7705a0909e74fd50554cbdc946767a7dd7c801/internal/action/command.go#L636-L641
+
+Maybe I am missing something but I don't see a way where config.ErrInvalidOption is returned and makes sense to call `Buf.SetOption*()`"
+68,CN,Concern / Uncertainty,majority,3,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=AK(High),catchorg/Catch2,2831,catchorg/Catch2#2831,"tc.cache_variables will pass -DXXX=ON/OFF to the command line, but tc.variables will store those variables in conan_toolchain.cmake instead. Depending when project() is called by CMake, it may affect this behavior. Passing python boolean is also totally fine, CMake is smart to understand these values, unless if you do something like `IF(STREQUAL ""${BUILD_TESTING}"" ""ON"")`"
+70,SP,Suggest / Propose,majority,3,ANN-MR01=SP(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=SP(Medium),OpenDevin/OpenDevin,12557,OpenDevin/OpenDevin#12557,Is this really necessary anymore?
+71,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,25966,directus/directus#25966,"Assuming we rename the bottom 2,  should we need all these? `RATE_LIMITER_.+` would catch all these
+```suggestion
+  'RATE_LIMITER_.+',
+```"
+72,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),ai16z/eliza,5490,ai16z/eliza#5490,"[nitpick] Similarly, define a generic type for `plan` and the shape of its `steps` property instead of using `any` to enhance maintainability and type safety."
+74,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),jlowin/fastmcp,3066,jlowin/fastmcp#3066,"I think this could be simplified to `if self.allowed_redirect_uri_patterns:`
+
+As written, for example, [""""] would not trip the condition since any(['']) is False."
+75,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),firecracker-microvm/firecracker,5282,firecracker-microvm/firecracker#5282,"nit: I believe `map` should return an iterator, so no need to collect it into a list before iterating"
+77,SP,Suggest / Propose,majority,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),danielmiessler/fabric,1633,danielmiessler/fabric#1633,"[nitpick] The regex pattern could be simplified and made more readable by combining similar patterns. Consider using `^\d+$|^\d{1,2}:\d{2}(:\d{2})?(\\.\d{3})?$` to handle all timestamp variations more concisely.
+```suggestion
+var timestampRegex = regexp.MustCompile(`^\d+$|^\d{1,2}:\d{2}(:\d{2})?(\\.\d{3})?$`)
+```"
+79,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),madMAx43v3r/chia-plotter,54,madMAx43v3r/chia-plotter#54,Should define a dummy `GETPID` here then.
+80,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),huggingface/candle,2012,huggingface/candle#2012,"The backward is actually easy to implement here, we should just do nothing as there is no gradient flowing back on such a discrete operator."
+81,EX,Provide an Explanation,unanimous,3,ANN-MR01=EX(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(High),frdel/agent-zero,1127,frdel/agent-zero#1127,We will not need this as the log number will be available on the result item.
+82,RC,Request a Change,majority,3,ANN-MR01=RC(Low); ANN-SG01=SP(High); ANN-ZN43=RC(High),davidfowl/TodoApi,49,davidfowl/TodoApi#49,"```suggestion
+// Add Serilog requests logging
+```"
+83,SP,Suggest / Propose,majority,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),th-ch/youtube-music,3593,th-ch/youtube-music#3593,"I suggest using `.then` to avoid unnecessary promise invocations
+
+```suggestion
+          `    ...(await ${snakeToCamel(name)}Plugin().then((plg) => (plg['${checkMode}'] ? { ""${name}"": plg } : {}))),`,
+```"
+84,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),ai16z/eliza,5495,ai16z/eliza#5495,"Add an `aria-live=""polite""` or similar attribute to this container so screen readers announce text as it progressively appears.
+```suggestion
+    <Markdown className={className} variant={variant} aria-live=""polite"">
+```"
+87,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),utmapp/UTM,3568,utmapp/UTM#3568,"I was thinking maybe using a `CGColor` might be a good idea for two reasons:
+- SwiftUI's `ColorPicker` can take a binding to a `CGColor`
+- It would be compatible with both platforms, the `PlatformColor` stuff wouldn't be needed
+
+But the problem is that `CGColor` isn't an object, so passing it around is harder. And also I'm not sure if `CGColor` can be used with a keyed archiver to save it.
+
+I think it wouldn't be worth the extra trouble, since it isn't that much code in the `Binding` that converts a `NSColor` to the SwiftUI `Color` type."
+91,RQ,Request Clarification,unanimous,3,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),ionic-team/ionic-framework,25746,ionic-team/ionic-framework#25746,"Is there any way we can avoid a `setTimeout` here? Would request animation frame wrapping this callback work instead?
+
+If not, can we document why the set timeout is used and why the value of `50` was selected? 
+
+Edit: This also looks like maybe copy & paste from the tab bar. Can they share this behavior and also can we investigate what drove a the setTimeout & duration?"
+92,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),realm/realm-swift,643,realm/realm-swift#643,Why not just add these new conditions to nsnumber_is_like_float since this is the only caller of that method?
+93,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),madMAx43v3r/chia-plotter,54,madMAx43v3r/chia-plotter#54,"that won't compile, how about: `#define GETPID() int(-1)`"
+95,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),spotify/luigi,1993,spotify/luigi#1993,"Rename the argument from `worker` to `worker_id`. Hmm, or maybe not. I'm not sure if we should choose clarity over consistency. I'll let you decide but I think I prefer `worker_id`."
+96,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),th-ch/youtube-music,3789,th-ch/youtube-music#3789,"```suggestion
+import { createRenderer } from '@/utils';
+
+import type { YoutubePlayer } from '@/types/youtube-player';
+import type { RendererContext } from '@/types/contexts';
+import type { CustomOutputPluginConfig } from './index';
+```"
+98,RQ,Request Clarification,majority,3,ANN-MR01=RQ(Medium); ANN-SG01=RQ(High); ANN-ZN43=VF(High),hashicorp/nomad,25340,hashicorp/nomad#25340,"Let me know what you think about leaving it like this, or if it's better to rework how the cores are stored in the `struct`."
+100,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),madMAx43v3r/chia-plotter,988,madMAx43v3r/chia-plotter#988,This check needs to be above line `stage_dir = tmp_dir;`
+102,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),AvaloniaUI/Avalonia,3597,AvaloniaUI/Avalonia#3597,What do you think about caching args instance in a static and reusing that? Would save us several thousands allocations when starting the app and loading more complex controls.
+105,RC,Request a Change,majority,3,ANN-MR01=SP(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),AmbientRun/Ambient,636,AmbientRun/Ambient#636,"I think it would be better to fail and return an error, rather than just printing text and exiting with SUCCESS.
+
+Something like `=> anyhow::bail!(""Unknown file type"")` etc.
+
+Silent errors that proceed anyways can be very frustrating since you easily miss a single line in the terminal if the rest of the command proceeds."
+107,EX,Provide an Explanation,majority,3,ANN-MR01=EX(High); ANN-SG01=EX(Medium); ANN-ZN43=SP(High),nushell/nushell,16668,nushell/nushell#16668,I think that is one of the gray areas where the `matches!` form maybe has a benefit of making it more obvious what we care about first namely that we match the right hand side (and then you read all the covered patterns)
+108,RQ,Request Clarification,majority,3,ANN-MR01=RQ(Medium); ANN-SG01=RQ(High); ANN-ZN43=VF(High),th-ch/youtube-music,3592,th-ch/youtube-music#3592,Is the use of MutationObserver strictly necessary in this part?
+109,SP,Suggest / Propose,majority,3,ANN-MR01=RQ(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),DiceDB/dice,1328,DiceDB/dice#1328,"Shall we add a test for below case?
+```
+redis> SET k1 v1
+""OK""
+redis> GEOPOS k1 v1
+(error) WRONGTYPE Operation against a key holding the wrong kind of value
+```"
+110,SP,Suggest / Propose,majority,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),bilibili/kratos,3789,bilibili/kratos#3789,"Maybe ""r"" is a better choice than ""c"" for the shorthand parameter."
+111,CN,Concern / Uncertainty,majority,3,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=RQ(High),awslabs/multi-agent-orchestrator,277,awslabs/multi-agent-orchestrator#277,Not sure if removing region was intentional or not.
+112,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),google/iosched,376,google/iosched#376,This is no longer necessary. This is now available on Google Maven. Replace `snapshot` with `alpha02`.
+114,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),microsoft/gctoolkit,269,microsoft/gctoolkit#269,"```suggestion
+        // Load our local Aggregation that will not be registered for the given log file
+```"
+115,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),tauri-apps/tauri,13294,tauri-apps/tauri#13294,"this check is incorrect, we check if they are the node_modules or src-tauri folders, neither are the cargo target path. In other words, we just need the is_dir check here like it was before."
+116,EX,Provide an Explanation,majority,3,ANN-MR01=SP(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(High),utmapp/UTM,3568,utmapp/UTM#3568,"I don't think using a default value would be necessary here, since default colors are set when migrating the configuration, and also in the `Binding` in the configuration view."
+119,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),ionic-team/ionic-framework,25380,ionic-team/ionic-framework#25380,"```suggestion
+    const { presentation } = this;
+    return presentation === 'date' || presentation === 'date-time' || presentation === 'time-date';
+```"
+120,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),diesel-rs/diesel,4927,diesel-rs/diesel#4927,Rather use `impl Iterator<Item =& I> + use<'_>` to make the type opaque
+121,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),JuliaLang/julia,60502,JuliaLang/julia#60502,"```suggestion
+        <li><p> code block inside a list with more than one blank line with indentation works</p>
+```"
+122,CR,Coordinate the Review,unanimous,3,ANN-MR01=CR(Medium); ANN-SG01=CR(High); ANN-ZN43=CR(High),android/compose-samples,665,android/compose-samples#665,George had [some suggestions](https://docs.google.com/presentation/d/10uVkLRx7justQUvXvaNMGh8mIFZbMGzTYkYw_xWgySc/edit#slide=id.gebc207a217_0_207) for Owl staggered grid to reduce allocations that might apply here. I haven't had a chance to look at them in depth yet—I'm ok to keep this approach at the cost of some perf if it improves readability significantly.
+123,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),DiceDB/dice,170,DiceDB/dice#170,"Assuming Docs is a link to documentation - 
+We don't have a docs portal yet. Should we skip this atm? Any placeholders that we won't address in short term is smell for me.
+Its easy enough to add it later in one go for all once we do something for docs."
+124,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),moeru-ai/airi,245,moeru-ai/airi#245,"```suggestion
+  // Use standard deviation of radii to check for circularity to determine if points form a circle
+```"
+125,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),Rapptz/discord.py,7962,Rapptz/discord.py#7962,"```suggestion
+    url_view.add_item(discord.ui.Button(label='Go to Message', style=discord.ButtonStyle.url, url=message.jump_url))
+```
+
+Title case nit again."
+126,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),raspberrypi/pico-sdk,2182,raspberrypi/pico-sdk#2182,lets make these (and the ones below) `#if HAS_REDUNDANCY_COPROCESSOR`
+127,CN,Concern / Uncertainty,unanimous,3,ANN-MR01=CN(Medium); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),spotify/luigi,1994,spotify/luigi#1994,"Hey, if you remove the kwarg `attempts` here, won't you affect other surrounding code that assumes it to be `3`??"
+128,SP,Suggest / Propose,majority,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),ai16z/eliza,5490,ai16z/eliza#5490,"[nitpick] Consider replacing `any` with a generic type parameter for `plan` and `updates` to improve type safety, e.g., `<T> updateActionPlan(plan: T, updates: Partial<T>): T`.
+```suggestion
+  private updateActionPlan<T>(plan: T, updates: Partial<T>): T {
+    return { ...plan, ...updates };
+  }
+
+  private updateActionStep<T, S>(plan: T & { steps: S[] }, index: number, stepUpdates: Partial<S>): T {
+    return {
+      ...plan,
+      steps: plan.steps.map((step: S, i: number) => 
+```"
+129,SP,Suggest / Propose,majority,3,ANN-MR01=RQ(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),ionic-team/ionic-framework,25905,ionic-team/ionic-framework#25905,"Question for this configuration used in both tests - were you observing horizontal clipping of the screenshot viewport? 
+
+Based on the screenshot captures, I think this can likely be removed if not.
+
+```ts
+await page.setIonViewport();
+```
+
+The `resizeViewportWidth` option was introduced for 1 item test we have, where the rendered contents are larger than the device width (some legacy test that renders on like a landscape tablet viewport width)."
+130,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),netty/netty,15941,netty/netty#15941,"This should be removed... The handler is responsible to release.
+
+```suggestion
+```"
+131,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),a16z-infra/ai-getting-started,53,a16z-infra/ai-getting-started#53,It would be better to use `await` here
+132,OB,Report an Observation,majority,3,ANN-MR01=RC(High); ANN-SG01=OB(Medium); ANN-ZN43=OB(Medium),neherlab/covid19_scenarios,272,neherlab/covid19_scenarios#272,"No need to cast to a string here.  This results in the LocalStorage value being `""true""`, rather than `true`.  If this value is changed to `""false""` (as opposed to `false`), the ui reducer cast to a boolean actually doesn't work as expected, because `Boolean('false')` is actually `true`.  The UI reducer as is here will actually return `true` for anything except `null`/`undefined`/`''` (the initial state), because any string that isn't empty is truthy.
+
+I'm signing off because the behavior functions as expected, and requires someone to manually change the LocalStorage value for it to misbehave."
+133,OB,Report an Observation,unanimous,3,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=OB(High),moeru-ai/airi,451,moeru-ai/airi#451,Interesting that we do prompt injecting.
+134,CN,Concern / Uncertainty,unanimous,3,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(High),utmapp/UTM,193,utmapp/UTM#193,"Are you sure this is the right check? From a cursory glance it seems like you're using the wrong receiver…also, can you not just use `@selector`?"
+137,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),charmbracelet/glow,679,charmbracelet/glow#679,"Here `info` can be nil on error.
+```suggestion
+	info, err := os.Stat(cfg.Path)
+	if err == nil {
+	      if info.IsDir() {
+		      m.state = stateShowStash
+	      } else {
+		      m.state = stateShowDocument
+		      m.pager.currentDocument = markdown{
+			      localPath: cfg.Path,
+			      Note:      stripAbsolutePath(cfg.Path, """"),
+			      Modtime:   info.ModTime(),
+		      }
+	      }
+	}
+```"
+138,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),vespa-engine/vespa,35303,vespa-engine/vespa#35303,"Nit: typo in `attriute`.
+
+Also, if this tests that we can load attribute vector files with single guard bits (as opposed to testing attribute vector file loading ""in general""), consider renaming the test case to indicate this"
+139,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),vespa-engine/vespa,35640,vespa-engine/vespa#35640,"The exception thrown here is missing the original exception as the cause, which would make debugging difficult. Consider including the exception `e` as the cause parameter in the RuntimeException constructor.
+```suggestion
+                throw new RuntimeException(""Could not get children of "" + path.getAbsolute(), e);
+```"
+140,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),remix-run/react-router,12544,remix-run/react-router#12544,"```suggestion
+      <FrameworkContext.Provider value={frameworkContextRef.current}>
+```"
+142,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),nushell/nushell,14310,nushell/nushell#14310,"Just one thing, I think you can make a separate `assert!`.  It's easier to know which assertion failed."
+144,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),nuttyartist/notes,120,nuttyartist/notes#120,void DBManager::importNote(const NoteExport& noteExport)
+145,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),diegomura/react-pdf,1567,diegomura/react-pdf#1567,"please, remove all useless properties like `value`, `hyphenated`, `flagged` from test data"
+146,RQ,Request Clarification,unanimous,3,ANN-MR01=RQ(Medium); ANN-SG01=RQ(High); ANN-ZN43=RQ(High),Shaunwei/RealChar,160,Shaunwei/RealChar#160,"qq, is it possible to set limit on how much token it will use?"
+147,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),ai16z/eliza,5359,ai16z/eliza#5359,"The repeated pattern for collecting comma-separated inputs (actions, providers, evaluators, services) could be extracted into a reusable helper function to reduce duplication and improve maintainability."
+150,SP,Suggest / Propose,confidence,3,ANN-MR01=RQ(Medium); ANN-SG01=CN(Medium); ANN-ZN43=SP(High),kubernetes/kubernetes,136588,kubernetes/kubernetes#136588,"I saw the panic in the job. Why can `node` be nil?
+
+We might better fix callers which pass nil instead of working around that here."
+152,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),directus/directus,25114,directus/directus#25114,"```suggestion
+	let ip = req['ip'] ?? proxyAddr(req, getTrustValue(env['IP_TRUST_PROXY'] as any));
+```"
+155,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),dotnet/roslyn,82028,dotnet/roslyn#82028,"nit: It not trivial to tell which `null` the warning is about. Consider using `default` for the others, or maybe use `(string?)null` for the interesting one?"
+156,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),tauri-apps/tauri,11315,tauri-apps/tauri#11315,"```suggestion
+  let icon_path = if !settings.windows().icon_path.as_os_str().is_empty() {
+```"
+158,VF,Request Validation,majority,3,ANN-MR01=VF(Medium); ANN-SG01=VF(Medium); ANN-ZN43=SP(High),scottbez1/smartknob,143,scottbez1/smartknob#143,"Hmmmm, I think this can be as high as 13 bit resolution on the S3? https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/ledc.html#ledc-api-supported-range-frequency-duty-resolution
+
+Might be nice to pull the bit depth out as a constant so the code is the same with just some constants changed,  e.g.
+```
+    ledcSetup(LEDC_CHANNEL_LCD_BACKLIGHT, 5000, SK_BACKLIGHT_BIT_DEPTH);
+    ledcAttachPin(PIN_LCD_BACKLIGHT, LEDC_CHANNEL_LCD_BACKLIGHT);
+    ledcWrite(LEDC_CHANNEL_LCD_BACKLIGHT, (1 << SK_BACKLIGHT_BIT_DEPTH) - 1);
+```
+and set SK_BACKLIGHT_BIT_DEPTH to 16 and 13 for the different envs in platformio.ini (or even just set it at the top of this file based on CONFIG_IDF_TARGET_ESP32S3).
+
+
+
+I think `DisplayTask::setBrightness` probably also needs to be updated as well to handle the reduced bit depth. I'm thinking keeping the brightness API as 16-bit (to keep the hardware differences encapsulated) and then map the 16-bit values to the supported bit depth, e.g.
+```
+brightness_ = brightness >> (16 - SK_BACKLIGHT_BIT_DEPTH);
+```
+
+
+Any chance you could test this change, since I don't have an S3-based SmartKnob View (yet)?"
+159,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),microsoft/PowerToys,39039,microsoft/PowerToys#39039,"I will suggest to move this one to LaunchApp method.
+As the result, if there is other calling LaunchApp other than this ""First time RetryMethod"", then we can stop."
+162,RQ,Request Clarification,majority,3,ANN-MR01=SP(Medium); ANN-SG01=RQ(High); ANN-ZN43=RQ(High),microsoft/vscode,297107,microsoft/vscode#297107,is the UI here different? (wondering if we can move the existing pane into a helper)
+163,RC,Request a Change,majority,3,ANN-MR01=SP(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),lucide-icons/lucide,3005,lucide-icons/lucide#3005,"Shouldn't this be inside the nextTick function?
+```suggestion
+  nextTick(() => {
+    absoluteStrokeWidth.value = STYLE_DEFAULTS.absoluteStrokeWidth
+  });
+```"
+164,CN,Concern / Uncertainty,majority,3,ANN-MR01=CN(Medium); ANN-SG01=CN(Medium); ANN-ZN43=OB(High),Kholid060/automa,1522,Kholid060/automa#1522,"My workflow keeps running repeatedly while it should be once per day (by checking variables in workflow). Then I found in Storage tab, the variables are prefixed with duplicated ""$$"". So, I guess this is the cause.
+
+In previous code, the variable's name was sliced: https://github.com/AutomaApp/automa/pull/1522/files#diff-e2be43c3a6d1b35564d0d2980d83866ffef90cca2e66eded0a5ac7b47db31a08L509"
+165,OB,Report an Observation,majority,3,ANN-MR01=OB(Medium); ANN-SG01=EX(High); ANN-ZN43=OB(High),grpc/grpc,41667,grpc/grpc#41667,"Heads up: for better or worse, we set the line length to 80 characters - it'll come up after we run the CI.
+
+https://google.github.io/styleguide/pyguide.html#32-line-length"
+166,CN,Concern / Uncertainty,majority,3,ANN-MR01=RQ(High); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),nushell/nushell,14856,nushell/nushell#14856,"Is it possible that the first block found not the inner most one?
+
+I have no idea how they are ordered at all, just some random thought."
+167,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),netty/netty,15439,netty/netty#15439,"With the `EmbeddedChannel` the initializer always get triggered off `handlerAdded`, so I think we can get away with just directly adding the one handler to the pipeline, and forego the `ChannelInitializer`."
+168,RQ,Request Clarification,majority,3,ANN-MR01=RC(High); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),raspberrypi/pico-sdk,866,raspberrypi/pico-sdk#866,"These are the same as the values in `pico.h`, which you're `#include`-ing at the bottom of this file anyway?"
+169,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),android/compose-samples,1365,android/compose-samples#1365,"NIT: I'd add a comment why this uses `shareIn` operator as when someone reads it in the future, they will think ""this is unnecessary"" and remove it :)"
+170,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),Kyome22/RunCat_for_windows,177,Kyome22/RunCat_for_windows#177,"The name `ChargeToolStripMenu` is uncomfortable, so rename it to `CreateMenuFromEnum`."
+173,CN,Concern / Uncertainty,unanimous,3,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),microsoft/gctoolkit,288,microsoft/gctoolkit#288,We seem to be duplicating this code block in a lot of places..
+175,SP,Suggest / Propose,majority,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),ggerganov/llama.cpp,16129,ggerganov/llama.cpp#16129,"I think it's better to keep this function as it is and read the verbosity level from an environment variable, for example `GGML_RPC_DEBUG`. The idea is to keep the API clean from verbosity/log related settings.
+
+This way, in order to see the internal `ggml-rpc` debug logs, you can run:
+
+```bash
+GGML_RPC_DEBUG=1 rpc-server ... --verbose
+```"
+176,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),tauri-apps/tauri,7871,tauri-apps/tauri#7871,"```suggestion
+      /// Gets the first tray icon registered,
+```"
+178,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),grpc/grpc,41610,grpc/grpc#41610,You probably wanted to include `15.0.0` in this range too.
+179,SP,Suggest / Propose,majority,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),unoplatform/uno,22205,unoplatform/uno#22205,"The error handling for udata_setCommonData only checks if errorCode is greater than 0, silently ignoring warning codes (negative values). This is inconsistent with the CheckErrorCode method (lines 179-190) which logs warnings when status is less than 0. Consider using CheckErrorCode for consistent error handling, or at minimum add a comment explaining why warnings from udata_setCommonData should be silently ignored."
+181,RC,Request a Change,majority,3,ANN-MR01=CN(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(Medium),microsoft/PowerToys,27173,microsoft/PowerToys#27173,"I'm puzzled by this condition `App.IsElevated || !launchAdmin`. Should it be launchAdmin (without !)?
+
+Edit: And swap the constants"
+185,VF,Request Validation,majority,3,ANN-MR01=CN(Medium); ANN-SG01=VF(High); ANN-ZN43=VF(High),realm/realm-swift,1091,realm/realm-swift#1091,@finnschiermer : Is this guaranteed to work for shared groups?
+186,OB,Report an Observation,confidence,3,ANN-MR01=VF(Medium); ANN-SG01=CN(Medium); ANN-ZN43=OB(High),matterport/Mask_RCNN,962,matterport/Mask_RCNN#962,"`gt_masks` gets filtered above, so by the time you get to this point, N != MAX_GT_INSTANCES."
+188,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),android/compose-samples,749,android/compose-samples#749,I think we can keep this as `ReplyTheme` (otherwise the naming for other things should probably also change eg. `replyM3DarkColorScheme` which would be a bit messy IMO)
+189,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),bilibili/kratos,2377,bilibili/kratos#2377,Would it be better to declare as a variable?
+192,RC,Request a Change,majority,3,ANN-MR01=SP(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),LadybirdBrowser/ladybird,6609,LadybirdBrowser/ladybird#6609,"This repeatedly calls `will_change()` which is quite expensive, and then does a linear search through its properties list.
+
+One way to improve that would be to add some kind of `has_any_property(...)` method that takes a list of all the properties we care about. But that would mean checking the property and will-change in different places (plus `will-change` shouldn't have many entries usually). So I think the best thing to do would be to store `computed_values.will_change()` in a variable and use that."
+193,CN,Concern / Uncertainty,majority,3,ANN-MR01=RC(High); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),microsoft/semantic-kernel,13390,microsoft/semantic-kernel#13390,"@rogerbarreto, this comment looks like a copy/paste error.
+
+This use of reflection is also highly undesirable. Seems like the removal of this without a replacement may have been an oversight (I've asked), or maybe Patch is somehow supposed to be used to achieve the same thing. It'd be good to undo this as soon as there's something better."
+194,RC,Request a Change,majority,3,ANN-MR01=SP(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),topoteretes/cognee,1464,topoteretes/cognee#1464,@turazashvili Can we add this error message into the `CloudApiKeyMissingError`? Let's reuse that error so we stay consistent in the future. You can be sure that this error will be returned only in local mode.
+195,AK,Acknowledge,majority,3,ANN-MR01=AK(High); ANN-SG01=EX(Medium); ANN-ZN43=AK(High),denoland/deno,29327,denoland/deno#29327,Sweet. Thanks! This also makes it slightly easier to remove in the future because we'll just need to do a find all references for this type.
+196,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),lucide-icons/lucide,2668,lucide-icons/lucide#2668,"```suggestion
+import type { SVGProps, ForwardRefExoticComponent, RefAttributes } from 'react';
+```"
+198,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),AmbientRun/Ambient,699,AmbientRun/Ambient#699,"I'd suggest mentioning both the pros and cons for both of these comments (i.e. debug is ""larger and slower but easier to debug"" and release is ""smaller and faster but harder to debug""), just so that you don't have to look at the other option to see the downside"
+199,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),grpc/grpc,33656,grpc/grpc#33656,retry_closure also needs to be deleted explicitly since its a permanent closure. Otherwise it'll be a memory leak. Maybe it can be a self deleting closure instead of a permanent closure ?  Or maybe the timer needs to be cancelled and closure needs to be deleted in the destructor
+201,RQ,Request Clarification,majority,3,ANN-MR01=RQ(High); ANN-SG01=RC(Medium); ANN-ZN43=RQ(High),wagtail/wagtail,12967,wagtail/wagtail#12967,"What is this actually testing?
+
+Do we need some assertions here?
+
+Same for the test above."
+206,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(Medium),diesel-rs/diesel,4829,diesel-rs/diesel#4829,I think these are not required as we don't need to be backward compatible with the old PR version
+207,RC,Request a Change,majority,3,ANN-MR01=CR(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),netty/netty,13468,netty/netty#13468,Same as https://github.com/netty/netty/pull/13477/files#r1257573482 but with `netty_` prefix.
+209,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),toss/es-toolkit,1498,toss/es-toolkit#1498,"Type safety issue: when `keys` is `readonly string[]`, the key might not exist on `T`, but TypeScript won't catch this error because `result` is typed as `T`. The delete operation should handle this safely, potentially with a type assertion or by checking if the key exists in the object.
+```suggestion
+    if (key in result) {
+      delete result[key];
+    }
+```"
+212,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),VinciGit00/Scrapegraph-ai,536,VinciGit00/Scrapegraph-ai#536,"`handle_model` may raise unhandled errors if provided with unsupported models and providers. It should be enclosed in a `try/except` block, and / or a specific condition (`if model_name...` with the remaining four providers) should be added"
+215,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),AmbientRun/Ambient,874,AmbientRun/Ambient#874,Maybe move out this `ambient_version` call upwards and use it for both this and `cargo_toml`?
+217,RC,Request a Change,majority,3,ANN-MR01=SP(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),vapor/vapor,1657,vapor/vapor#1657,We should make this type private and just publicize `ResponseEncodable`.
+219,RQ,Request Clarification,majority,3,ANN-MR01=RQ(High); ANN-SG01=RQ(Medium); ANN-ZN43=VF(High),charmbracelet/glow,621,charmbracelet/glow#621,"It's great that you found how to add things to viper directly.
+
+One question anyway.
+
+Does it respect the order?
+
+Meaning if you have charm env + xdg env
+
+Which one would be used ?
+
+Did you check?"
+220,CN,Concern / Uncertainty,majority,3,ANN-MR01=OB(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),spotify/luigi,2818,spotify/luigi#2818,This seems to be a breaking change though.
+221,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),ai16z/eliza,5416,ai16z/eliza#5416,"[nitpick] Path normalization is applied both here and earlier when computing `entryPoint`; consider centralizing the slash-normalization in one place to reduce duplication.
+```suggestion
+    // Normalize paths for platform compatibility
+    const pathToImport = normalizePath(importPath);
+```"
+222,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),pydantic/pydantic-ai,3974,pydantic/pydantic-ai#3974,Let's mention that this defaults to downloading from a CDN
+223,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),mingrammer/diagrams,592,mingrammer/diagrams#592,We can do it by just `return direction in self.__directions`.
+224,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),davidfowl/TodoApi,49,davidfowl/TodoApi#49,"Since this is only used in this the UseSerilog call, it might be cleaner to Bind the configuration here.
+
+```suggestion
+        var serilogOptions = new SerilogOptions();
+        builder.Configuration.GetSection(sectionName).Bind(serilogOptions);
+```
+
+Then we can remove some noise from the `UseSerilog` stuff below. Which btw isn't wrong, it just seems like there's no value in using options here."
+225,CN,Concern / Uncertainty,majority,3,ANN-MR01=CN(High); ANN-SG01=CN(Medium); ANN-ZN43=VF(High),zyedidia/micro,3618,zyedidia/micro#3618,"`RegisterGlobalOption()` takes native value, whose type is not necessarily a string, right?"
+227,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),trpc/trpc,4374,trpc/trpc#4374,"```suggestion
+  });
+
+  test('useInfiniteQuery() is **not** exposed if there is not cursor', () => {
+    ignoreErrors(async () => {
+      // @ts-expect-error 'cursor' is required
+      factory.trpc.postById.useInfiniteQuery;
+      const ssg = createServerSideHelpers({
+        router: factory.appRouter,
+        ctx: {},
+      });
+
+      // good
+      await ssg.paginatedPosts.fetchInfinite({ limit: 1 });
+
+      // @ts-expect-error 'cursor' is required
+      await ssg.postById.fetchInfinite({ limit: 1 });
+    });
+  });"
+228,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),danielmiessler/fabric,1907,danielmiessler/fabric#1907,"This uses a native HTML < select > element instead of the `Select` component used throughout the rest of the file. Current:
+
+```html
+< select
+  on:change={handleSessionSelect}
+  class=""w-full mt-2 px-3 py-2 text-sm bg-primary-800/30 border-none rounded-md hover:bg-primary-800/40 transition-colors text-white focus:ring-1 focus:ring-white/20 focus:outline-none""
+>
+```
+
+Should be:
+
+```html
+<Select
+  on:change={handleSessionSelect}
+  class=""mt-2 bg-primary-800/30 border-none hover:bg-primary-800/40 transition-colors""
+>
+```"
+229,RC,Request a Change,majority,3,ANN-MR01=SP(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),diesel-rs/diesel,3035,diesel-rs/diesel#3035,"We should allow nullable `jsonb` values here too. That's possible by the following change:
+
+```suggestion
+   T::SqlType: JsonbOrNullableJsonb,
+{
+}
+#[doc(hidden)]
+/// Marker trait used to implement `PgJsonbExpressionMethods` on the appropriate types.
+pub trait JsonbOrNullableJsonb {}
+
+impl JsonbOrNullableJsonb for Jsonb {}
+impl JsonbOrNullableJsonb for Nullable<Jsonb> {}
+```"
+230,OB,Report an Observation,majority,3,ANN-MR01=OB(High); ANN-SG01=EX(High); ANN-ZN43=OB(High),diegomura/react-pdf,2172,diegomura/react-pdf#2172,"While the current type does limit `children` to a single `string`, the error message is convoluted.
+> No overload matches this call.
+  Overload 1 of 2, '(props: PropsWithChildren\<NoteProps> | Readonly\<PropsWithChildren\<NoteProps>>): Note', gave the following error.
+    Type 'Element' is not assignable to type 'string & ReactNode'.
+      Type 'ReactElement\<any, any>' is not assignable to type 'string & ReactPortal'.
+        Type 'ReactElement\<any, any>' is not assignable to type 'string'.
+  Overload 2 of 2, '(props: PropsWithChildren\<NoteProps>, context: any): Note', gave the following error.
+    Type 'Element' is not assignable to type 'string & ReactNode'.
+
+vs the new error
+> No overload matches this call.
+  Overload 1 of 2, '(props: NoteProps | Readonly\<NoteProps>): Note', gave the following error.
+    Type 'Element' is not assignable to type 'string'.
+  Overload 2 of 2, '(props: NoteProps, context: any): Note', gave the following error.
+    Type 'Element' is not assignable to type 'string'."
+231,AK,Acknowledge,unanimous,3,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),spotify/luigi,1800,spotify/luigi#1800,"Oh, ok sure I think that's perfectly reasonable."
+233,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),VinciGit00/Scrapegraph-ai,846,VinciGit00/Scrapegraph-ai#846,can you import the ScrapegraphAI's chromium loader?
+234,RQ,Request Clarification,majority,3,ANN-MR01=RC(High); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),catchorg/Catch2,1510,catchorg/Catch2#1510,Where is the `#define CATCH_CONFIG_CPP17_OPTIONAL` gone?
+237,OB,Report an Observation,majority,3,ANN-MR01=OB(Medium); ANN-SG01=SP(High); ANN-ZN43=OB(High),tokio-rs/axum,3078,tokio-rs/axum#3078,"This isn't unsafe
+```suggestion
+```"
+238,RQ,Request Clarification,majority,3,ANN-MR01=CN(High); ANN-SG01=RQ(High); ANN-ZN43=RQ(High),axios/axios,6192,axios/axios#6192,i dont understand what you may be trying to achieve with this param? i am unaware of the URL class taking in a parameter like this.
+239,CN,Concern / Uncertainty,majority,3,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=EX(Medium),AmbientRun/Ambient,433,AmbientRun/Ambient#433,"I'm not sure that they will always have _all_ of these components, which was why it was implemented as it was."
+240,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),imartinez/privateGPT,211,imartinez/privateGPT#211,"According to the documentation, this loader works differently:
+
+`loader = GCSFileLoader(project_name=""aist"", bucket=""testing-hwc"", blob=""fake.docx"")`
+
+Also requires a new dependency: 
+pip install google-cloud-storage
+
+Same applies for `GCSDirectoryLoader`"
+243,EX,Provide an Explanation,unanimous,3,ANN-MR01=EX(High); ANN-SG01=EX(High); ANN-ZN43=EX(High),frdel/agent-zero,977,frdel/agent-zero#977,"The reason of this function being here is that we currently prevent file editing for files over 1MB (our limit), but we don't know preemptively if a file is binary for example."
+246,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),parcel-bundler/parcel,7435,parcel-bundler/parcel#7435,"I think we should also add this to make sure it's actually importing from React (using a Regex because `react/jsx-runtime` is a substring of `preact/jsx-runtime`).
+
+```suggestion
+    let file = await outputFS.readFile(b.getBundles()[0].filePath, 'utf8');
+    assert(/\Wreact\/jsx-runtime\W/.test(file));
+    assert(file.includes('_jsxRuntime.jsx(""div""'));
+```"
+247,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),TheAlgorithms/Java,4148,TheAlgorithms/Java#4148,An exception must be thrown because there is no -1st Leonardo Number
+248,CN,Concern / Uncertainty,unanimous,3,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(High),smicallef/spiderfoot,1687,smicallef/spiderfoot#1687,"Is the user overrides this in the UI, they will get lost the next time SpiderFoot is restarted, right?"
+249,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),raspberrypi/pico-sdk,1816,raspberrypi/pico-sdk#1816,CYW43_IRQ_PIN -> CYW43_CLOCK_PIN
+250,EX,Provide an Explanation,unanimous,3,ANN-MR01=EX(High); ANN-SG01=EX(High); ANN-ZN43=EX(High),remix-run/react-router,10811,remix-run/react-router#10811,"These should have been private all along, but since the entire class was a ""private"" implementation detail I think I glossed over the field specifiers.  Marking them private ensures the type below doesn't include them."
+251,CN,Concern / Uncertainty,majority,3,ANN-MR01=OB(High); ANN-SG01=CN(High); ANN-ZN43=CN(High),directus/directus,24778,directus/directus#24778,It looks like this margin-top never applies.
+252,SP,Suggest / Propose,majority,3,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=RQ(High),Kyome22/RunCat_for_windows,242,Kyome22/RunCat_for_windows#242,Is there no API that converts numbers into strings with units? The macOS version uses an API called [ByteCountFormatter](https://developer.apple.com/documentation/foundation/bytecountformatter).
+254,CR,Coordinate the Review,majority,3,ANN-MR01=CR(High); ANN-SG01=CN(Medium); ANN-ZN43=CR(Medium),remix-run/react-router,14154,remix-run/react-router#14154,I'm probably missing some headers here. I'll look tomorrow
+258,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),danielmiessler/fabric,1603,danielmiessler/fabric#1603,"[nitpick] Creating a new `http.Client` on each call may incur unnecessary overhead; consider reusing a shared client instance.
+```suggestion
+	resp, err := c.httpClient.Do(req)
+```"
+260,EX,Provide an Explanation,unanimous,3,ANN-MR01=EX(High); ANN-SG01=EX(High); ANN-ZN43=EX(High),expo/expo,23514,expo/expo#23514,"The reason we extracted the argument logic in the other commands was so that we could setup unit tests. Given this command is tied to a native build, it isn’t a spectacular candidate for e2e testing."
+262,RQ,Request Clarification,majority,3,ANN-MR01=CN(High); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),Kyome22/RunCat_for_windows,242,Kyome22/RunCat_for_windows#242,The text is garbled. Why is that?
+264,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),lucide-icons/lucide,2596,lucide-icons/lucide#2596,"```suggestion
+      return `The icon was combined with another icon that shares the same use case, use {@link ${componentName}} instead.${removalNotice}`;
+```"
+265,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),ggerganov/llama.cpp,15641,ggerganov/llama.cpp#15641,"```suggestion
+
+        ggml_build_forward_expand(gf, mctx_cur->cpy_k(ctx0, k_cur, k_idxs, il));
+```"
+268,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),electron-userland/electron-builder,8890,electron-userland/electron-builder#8890,"nit: Can we import `import * as fs from ""fs/promises""` instead of accessing it directly through `fs.promises`? (It'll help me later when I need to regex find+migrate from fs-extra to `fs/promises` (where we're able to at least)"
+269,OB,Report an Observation,unanimous,3,ANN-MR01=OB(High); ANN-SG01=OB(Medium); ANN-ZN43=OB(High),huggingface/candle,1488,huggingface/candle#1488,"Two cents here, this is ""strided unary"", not ""binary"" :-)"
+270,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),denoland/deno,29330,denoland/deno#29330,😢 can we use `Deno.errors.<something>` here? This seems super brittle
+271,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),Kyome22/RunCat_for_windows,224,Kyome22/RunCat_for_windows#224,"`MessageBox.Show` is a UI-related operation, right? Please separate the UI logic from the business logic. At the very least, I'd prefer not to have UI-related code directly in `Program.cs`."
+272,RC,Request a Change,majority,3,ANN-MR01=RQ(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),tokio-rs/axum,1637,tokio-rs/axum#1637,Either we should explain what tungstenite is (the websocket library axum uses internally) or say that axum handles pings.
+273,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),vitejs/vite,19981,vitejs/vite#19981,"```suggestion
+  /** @internal */
+  hostname: Hostname
+```
+I'd like to mark this as a internal type."
+274,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),TheAlgorithms/Java,4431,TheAlgorithms/Java#4431,"```suggestion
+    private FindMaxRecursion() {
+```"
+276,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),TheAlgorithms/Java,5222,TheAlgorithms/Java#5222,"```suggestion
+            Arguments.of("""", ""abc"", Set.of()), //
+            Arguments.of("""", """", Set.of()), //
+            Arguments.of(""a"", ""b"", Set.of()), //
+            Arguments.of(""abc"", ""bcd"", Set.of()), //
+```
+And please remove the `//` at the end of each line."
+279,RC,Request a Change,confidence,3,ANN-MR01=EX(Medium); ANN-SG01=CN(Low); ANN-ZN43=RC(High),tokio-rs/axum,2308,tokio-rs/axum#2308,Same thing here about `async fn` vs. `fn -> impl Future`.
+280,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),microsoft/semantic-kernel,12309,microsoft/semantic-kernel#12309,"```suggestion
+        logger.LogInformation(""ContextualFunctionProvider: Number of function to vectorize: {Count}"", vectorizationInfo.Count);
+```"
+281,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),raspberrypi/pico-sdk,1178,raspberrypi/pico-sdk#1178,should be a `uint8_t` ; will give compiler warnings
+283,CR,Coordinate the Review,majority,3,ANN-MR01=CR(High); ANN-SG01=AT(Medium); ANN-ZN43=CR(High),frdel/agent-zero,1127,frdel/agent-zero#1127,"I think we forgot to add this in the default implementation in setMessages(). 
+I will modify dev branch to return more unified format from message handlers, the log number will be there."
+284,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),pydantic/pydantic-ai,3696,pydantic/pydantic-ai#3696,"There doesn't seem to be a particular reason why this needs to add to an existing list, so I'd prefer to just have it return a list that we can then combine at the call site"
+286,SP,Suggest / Propose,majority,3,ANN-MR01=SP(Medium); ANN-SG01=RQ(High); ANN-ZN43=SP(High),catchorg/Catch2,2487,catchorg/Catch2#2487,"Are there compilers that support wmain but don't have __cdecl? If so, we'd need to chain to another define, such as:
+
+```c++
+#ifndef CDECL
+#ifdef MSVC
+#define CDECL __cdecl
+#else
+#define CDECL
+#endif
+#endif
+```"
+287,RQ,Request Clarification,majority,3,ANN-MR01=CN(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),hashicorp/nomad,25903,hashicorp/nomad#25903,"I suppose this is what ya meant by
+
+> (This also fixes a bug I discovered in https://github.com/hashicorp/nomad/pull/25902)
+
+?"
+288,CN,Concern / Uncertainty,majority,3,ANN-MR01=EX(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),awslabs/multi-agent-orchestrator,277,awslabs/multi-agent-orchestrator#277,"Now you are forcing the condition of having `options.region` or the `AWS_REGION` env. It is certainly my fault for not understanding the entire codebase, but if that is not the explicit intention, you are probably creating a regression."
+289,RQ,Request Clarification,majority,3,ANN-MR01=SP(Medium); ANN-SG01=RQ(High); ANN-ZN43=RQ(High),LadybirdBrowser/ladybird,7269,LadybirdBrowser/ladybird#7269,"I have not looked deeply in the event loop before, but is it guaranteed that we don't hit poll again before running any of the deferred_invoke tasks?
+
+Since otherwise I suppose we might also deadlock no other fd's in the poll loop have any event on them before we hit the poll loop, and the deferred tasks are not run by that point we get stuck at this point: https://github.com/LadybirdBrowser/ladybird/blob/89dbdd3411a3037ec31dcd96c15a47f062c7f48f/Libraries/LibCore/EventLoopImplementationUnix.cpp#L353 not ever running the deferred tasks
+
+Seems like we might hit that if you deferred_invoke and then immediately pump: https://github.com/LadybirdBrowser/ladybird/blob/89dbdd3411a3037ec31dcd96c15a47f062c7f48f/Libraries/LibCore/EventLoopImplementationUnix.cpp#L307"
+290,EX,Provide an Explanation,majority,3,ANN-MR01=AT(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(High),hiyouga/LLaMA-Factory,6598,hiyouga/LLaMA-Factory#6598,"the labels and attention mask have been already padded, besides, the torch's behavior of padding differs from the transformers due to the existence of `pad_to_multiple_of` https://github.com/hiyouga/LLaMA-Factory/blob/382e932228d1bcfcdee0a25ee3f1977226f1c433/src/llamafactory/train/sft/workflow.py#L60"
+291,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),ggerganov/llama.cpp,19529,ggerganov/llama.cpp#19529,"```suggestion
+
+    test_template(t, ""indent with default width"",
+        ""{{ data|indent() }}"",
+        {{ ""data"", ""foo\nbar"" }},
+        ""foo\n    bar""
+    );
+
+    test_template(t, ""indent with no newline"",
+        ""{{ data|indent }}"",
+        {{ ""data"", ""foo"" }},
+        ""foo""
+    );
+
+    test_template(t, ""indent with trailing newline"",
+        ""{{ data|indent(blank=true) }}"",
+        {{ ""data"", ""foo\n"" }},
+        ""foo\n    ""
+    );
+```"
+293,RQ,Request Clarification,unanimous,3,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),nuttyartist/notes,238,nuttyartist/notes#238,"Not sure why we need this? Was it also related to it breaking the SQL query, so possibly resolved with `bindValue`?"
+295,EX,Provide an Explanation,majority,3,ANN-MR01=EX(High); ANN-SG01=EX(High); ANN-ZN43=AK(High),zyedidia/micro,3259,zyedidia/micro#3259,"So, I was wrong about this one too: since #3066 we already ensure that exactly one file will be included.
+
+This `len(files) >= len(includes)` check is now not strictly necessary, but it provides a simple optimization (to exit the loop earlier), so we can keep it."
+296,RC,Request a Change,majority,3,ANN-MR01=VF(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),TheAlgorithms/Java,5034,TheAlgorithms/Java#5034,This not not covered by any test. Please add one.
+297,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),chartjs/Chart.js,10106,chartjs/Chart.js#10106,"Align already has the `'start' | 'center' | 'end'` in it, so would be cleaner if it was just
+```suggestion
+    align: Align | 'inner';
+```
+
+For the rest looks good"
+298,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),directus/directus,26511,directus/directus#26511,"As discussed, ideally we should have `isConnected`, `isAuthenticated`, and `isReady` to indicate connection, authentication, and full readiness. Each should also have corresponding events to support listening over polling when applicable."
+299,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),mindsdb/mindsdb,11372,mindsdb/mindsdb#11372,"the 'port' pararemeter is already added in line 67
+maybe it has be removed from line 67"
+300,EX,Provide an Explanation,majority,3,ANN-MR01=OB(High); ANN-SG01=EX(High); ANN-ZN43=EX(High),kozmer/log4j-shell-poc,30,kozmer/log4j-shell-poc#30,"FYI, adding a `main()` function prevents variables like `parser` and `args` from being globals."
+301,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),dotnet/aspnetcore,64737,dotnet/aspnetcore#64737,"This comes with increased download size. Please quantify the download size difference.
+Please also make it opt-in (IL trimable), not always included. 
+Probably behind existing `<MetricsSupport>true</MetricsSupport>`."
+302,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),Pythagora-io/gpt-pilot,179,Pythagora-io/gpt-pilot#179,why do we need this imports if no other code changes are made in this file?
+303,RQ,Request Clarification,unanimous,3,ANN-MR01=RQ(High); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),appsmithorg/appsmith,41256,appsmithorg/appsmith#41256,Why do we have `any` here? Can this not be `HTMLElement`?
+304,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),files-community/Files,15771,files-community/Files#15771,"```suggestion
+					_logger.LogWarning(e, $""Could not resolve drive letter '{path}' to a valid drive."");
+```"
+307,CN,Concern / Uncertainty,majority,3,ANN-MR01=CN(Medium); ANN-SG01=CN(Medium); ANN-ZN43=RQ(High),wagoodman/dive,18,wagoodman/dive#18,I don't understand why you never process the root. Does this mean that the line `/` in the file system never shoes up in the output?
+309,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),vllm-project/aibrix,1777,vllm-project/aibrix#1777,"can we use `fmt.Sprintf(""%s-roleset-"", stormService.Name)` instead of `""+""`?"
+310,SP,Suggest / Propose,majority,3,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=RQ(High),locustio/locust,2465,locustio/locust#2465,I think this is less readable than the old way. Does it really need to change or is it unrelated to the issue you are trying to fix?
+313,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),casey/just,1248,casey/just#1248,"```suggestion
+    if self.depth == 256 {
+```"
+314,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),UnityTechnologies/open-project-1,348,UnityTechnologies/open-project-1#348,This should probably be in `OnStateEnter`
+315,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(Medium),rustfs/rustfs,1306,rustfs/rustfs#1306,"Defaulting to '127.0.0.1' when `remote_addr` is None could bypass IP-based restrictions in policies. This represents a potential security issue where failed socket address extraction silently falls back to localhost, which may be implicitly trusted. Consider whether this default is appropriate or if the request should be rejected when the remote address cannot be determined."
+316,CN,Concern / Uncertainty,majority,3,ANN-MR01=CN(High); ANN-SG01=CN(Medium); ANN-ZN43=SP(High),vercel-labs/ai,12048,vercel-labs/ai#12048,"are these all bun specific? some seem more generic. If they are more generic, I am wondering if we can generalize more (vs having bun specific code / method names)"
+318,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(Medium),pcottle/learnGitBranching,493,pcottle/learnGitBranching#493,"a lot of this will break if the langCode has a `""` for some reason. maybe we can uri encode or use jquery to set the attributes? will be cleaner than doing string concats"
+319,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),dask/dask,11311,dask/dask#11311,"It seems like we could generalize this to things like `reshape` too, so perhaps `array.chunksize-tolerance` instead?"
+321,OB,Report an Observation,unanimous,3,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=OB(Medium),godotengine/godot,62188,godotengine/godot#62188,"This was previously wrapped in `#ifdef TOOLS_ENABLED`, but I think it's fine to leave it, because `get_edited_scene_root()` just returns null in non-editor builds."
+323,OB,Report an Observation,unanimous,3,ANN-MR01=OB(Medium); ANN-SG01=OB(High); ANN-ZN43=OB(High),firecracker-microvm/firecracker,4796,firecracker-microvm/firecracker#4796,this is already covered by a different test
+324,AT,Action Taken,unanimous,3,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(High),godotengine/godot,56238,godotengine/godot#56238,I've removed this code (introduced in #6504 and 3bea3256f5def126b2b6d639ed70c4ddc3990344) because it was made redundant when it was properly fixed in #18428.
+325,AT,Action Taken,unanimous,3,ANN-MR01=AT(High); ANN-SG01=AT(Medium); ANN-ZN43=AT(High),psf/black,2661,psf/black#2661,I've fixed some syntax errors in this file (e.g a name pattern can't be followed by anything else) to ensure everything is also parsable by the python parser.
+327,AT,Action Taken,unanimous,3,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(High),ManimCommunity/manim,4381,ManimCommunity/manim#4381,I have removed this part of the code that was marked as deprecated.
+328,AT,Action Taken,unanimous,3,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(High),eslint/eslint,20457,eslint/eslint#20457,I've moved the `!node.async` and `!node.generator` checks into `getArrayMethodName`.
+330,AK,Acknowledge,unanimous,3,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),etcd-io/etcd,20693,etcd-io/etcd#20693,"Good catch! 
+
+This change makes sense."
+331,AK,Acknowledge,unanimous,3,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),facebook/react,35204,facebook/react#35204,"makes sense, thanks for the explanation"
+334,AK,Acknowledge,unanimous,3,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(Medium),qdrant/qdrant,6946,qdrant/qdrant#6946,Good catch to use test function as a part of a real one!!
+336,CR,Coordinate the Review,unanimous,3,ANN-MR01=CR(High); ANN-SG01=CR(High); ANN-ZN43=CR(Medium),meilisearch/meilisearch,3269,meilisearch/meilisearch#3269,@dichotommy can you review this message that occurs when inference fails due to multiple candidate fields?
+338,CR,Coordinate the Review,unanimous,3,ANN-MR01=CR(Medium); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),ollama/ollama,167,ollama/ollama#167,CC @pdevine in case you have feedback on the config structure
+340,CR,Coordinate the Review,unanimous,3,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(High),facebook/react,28116,facebook/react#28116,I'll turn these on in experimental in follow up PRs.
+341,VF,Request Validation,unanimous,3,ANN-MR01=VF(High); ANN-SG01=VF(High); ANN-ZN43=VF(High),tokio-rs/tokio,4310,tokio-rs/tokio#4310,Can you add a test for this method?
+342,VF,Request Validation,unanimous,3,ANN-MR01=VF(High); ANN-SG01=VF(High); ANN-ZN43=VF(Medium),etcd-io/etcd,21106,etcd-io/etcd#21106,Could you add a test for that?
+344,VF,Request Validation,unanimous,3,ANN-MR01=VF(High); ANN-SG01=VF(High); ANN-ZN43=VF(Medium),pandas-dev/pandas,61743,pandas-dev/pandas#61743,Could you add a test where `element` has a `np.nan` value too?
+345,VF,Request Validation,unanimous,3,ANN-MR01=VF(High); ANN-SG01=VF(High); ANN-ZN43=VF(Medium),diesel-rs/diesel,4254,diesel-rs/diesel#4254,Could you add a test case with a None input?
