@@ -58,6 +58,9 @@ payload = (
 
 SITE_DIR.mkdir(exist_ok=True)
 for template, output in TARGETS:
+    if not template.exists():
+        print(f"Skipped {output.name}: {template} not found")
+        continue
     html = template.read_text(encoding="utf-8").replace("/*__ITEMS__*/", payload)
     output.write_text(html, encoding="utf-8")
     print(f"Wrote {output} with {len(items)} items ({output.stat().st_size / 1024:.0f} KB)")

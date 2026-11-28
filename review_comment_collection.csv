@@ -14484,3 +14484,1164 @@ def _resize_other_dimensions(x: Array, longest_group: int, axis: int, chunks: tu
 +def _resize_other_dimensions(x: Array, longest_group, axis, chunks):
 +    assert chunks == ""auto"", ""Only auto is supported for now""
 +    chunksize_tolerance = config.get(""array.shuffle.chunksize-tolerance"")",116,True
+320,microsoft/terminal,17022,https://github.com/microsoft/terminal/pull/17022,Buffer Restore: Fix serializing >32KiB,"I forgot to `buffer.clear()` after a write. Whoops.
+
+This includes 2 additional, smaller improvements that I just happened
+to notice: The `GenRTF` code calls `to_string` despite using `fmt`.",src/buffer/out/textBuffer.cpp,C++,,,"FYI the type of `fontHeightPoints` is `int`, so there should be no difference in behavior here.",,,"@@ -2375,7 +2375,7 @@ std::string TextBuffer::GenRTF(const CopyRequest& req,
+ 
+         // \fsN: specifies font size in half-points. E.g. \fs20 results in a font
+         // size of 10 pts. That's why, font size is multiplied by 2 here.
+-        fmt::format_to(std::back_inserter(contentBuilder), FMT_COMPILE(""\\fs{}""), std::to_string(2 * fontHeightPoints));
++        fmt::format_to(std::back_inserter(contentBuilder), FMT_COMPILE(""\\fs{}""), 2 * fontHeightPoints);",95,True
+321,godotengine/godot,62188,https://github.com/godotengine/godot/pull/62188,"Move ""Create Debug Tangents"" on MeshInstance3D into an editor plugin",This closes https://github.com/godotengine/godot/issues/50158,scene/3d/mesh_instance_3d.cpp,C++,"The old method can be removed I think.
+EDIT:
+Or make it's ok to keep it if it's not available in that inspector menu.",KoBeWi,"This was previously wrapped in `#ifdef TOOLS_ENABLED`, but I think it's fine to leave it, because `get_edited_scene_root()` just returns null in non-editor builds.",,,"@@ -457,15 +457,23 @@ void MeshInstance3D::create_debug_tangents() {
+ 		MeshInstance3D *mi = memnew(MeshInstance3D);
+ 		mi->set_mesh(am);
+ 		mi->set_name(""DebugTangents"");
+-		add_child(mi, true);
+-#ifdef TOOLS_ENABLED
++		return mi;
++	}
+ 
+-		if (is_inside_tree() && this == get_tree()->get_edited_scene_root()) {
+-			mi->set_owner(this);
+-		} else {
+-			mi->set_owner(get_owner());
+-		}
+-#endif
++	return nullptr;
++}
++
++void MeshInstance3D::create_debug_tangents() {
++	MeshInstance3D *mi = create_debug_tangents_node();
++	if (!mi) {
++		return;
++	}
++
++	add_child(mi, true);
++	if (is_inside_tree() && this == get_tree()->get_edited_scene_root()) {",163,True
+322,astral-sh/ruff,22208,https://github.com/astral-sh/ruff/pull/22208,[ty] Fix `super()` with TypeVar-annotated `self` and `cls` parameter,"## Summary
+
+This PR fixes `super()` handling when the first parameter (`self` or `cls`) is annotated with a TypeVar, like `Self`. 
+
+Previously, `super()` would incorrectly resolve TypeVars to their bounds before creating the `BoundSuperType`. So if you had `self: Self` where `Self` is bounded by `Parent`, we'd process `Parent` as a `NominalInstance` and end up with `SuperOwnerKind::Instance(Parent)`.
+
+As a result:
+
+```python
+class Parent:
+    @classmethod
+    def create(cls) -> Self:
+        return cls()
+
+class Child(Parent):
+    @classmethod
+    def create(cls) -> Self:
+        return super().create()  # Error: Argument type `Self@create` does not satisfy upper bound `Parent`
+```
+
+We now track two additional variants on `SuperOwnerKind` for TypeVar owners:
+
+- `InstanceTypeVar`: for instance methods where self is a TypeVar (e.g., `self: Self`).
+- `ClassTypeVar`: for classmethods where `cls` is a `TypeVar` wrapped in `type[...]` (e.g., `cls: type[Self]`).
+
+Closes https://github.com/astral-sh/ty/issues/2122.
+",crates/ty_python_semantic/src/types/bound_super.rs,Rust,"```suggestion
+            None => ClassType::object(db),
+```",AlexWaygood,"This was already present, just moved up...",,,"@@ -285,49 +323,132 @@ impl<'db> BoundSuperType<'db> {
+         let delegate_to =
+             |type_to_delegate_to| BoundSuperType::build(db, pivot_class_type, type_to_delegate_to);
+ 
+-        let delegate_with_error_mapped =
+-            |type_to_delegate_to, error_context: Option<TypeVarInstance<'db>>| {
+-                delegate_to(type_to_delegate_to).map_err(|err| match err {
+-                    BoundSuperError::AbstractOwnerType {
+-                        owner_type: _,
+-                        pivot_class: _,
+-                        typevar_context: _,
+-                    } => BoundSuperError::AbstractOwnerType {
+-                        owner_type,
+-                        pivot_class: pivot_class_type,
+-                        typevar_context: error_context,
+-                    },
+-                    BoundSuperError::FailingConditionCheck {
+-                        pivot_class,
+-                        owner: _,
+-                        typevar_context: _,
+-                    } => BoundSuperError::FailingConditionCheck {
+-                        pivot_class,
+-                        owner: owner_type,
+-                        typevar_context: error_context,
+-                    },
+-                    BoundSuperError::InvalidPivotClassType { pivot_class } => {
+-                        BoundSuperError::InvalidPivotClassType { pivot_class }
++        // We don't use `Classbase::try_from_type` here because:
++        // - There are objects that may validly be present in a class's bases list
++        //   but are not valid as pivot classes, e.g. `typing.ChainMap`
++        // - There are objects that are not valid in a class's bases list
++        //   but are valid as pivot classes, e.g. unsubscripted `typing.Generic`",42,True
+323,firecracker-microvm/firecracker,4796,https://github.com/firecracker-microvm/firecracker/pull/4796,Kick vsock during VM resume,"## Changes
+Kick vsock when resuming VM. This ensures that if VM is restored from a snapshot, guest gets a notification to read a queue with `TRANSPORT_RESET_EVENT` inside. This will trigger guest to close all vsock connections. This is expected behavior as vsock devices does not support bringing connections over the snapshot boundary.
+
+## Reason
+Fixes #4736
+
+## License Acceptance
+
+By submitting this pull request, I confirm that my contribution is made under
+the terms of the Apache 2.0 license. For more information on following Developer
+Certificate of Origin and signing off your commits, please check
+[`CONTRIBUTING.md`][3].
+
+## PR Checklist
+
+- [ ] If a specific issue led to this PR, this PR closes the issue.
+- [ ] The description of changes is clear and encompassing.
+- [ ] Any required documentation changes (code and docs) are included in this
+  PR.
+- [ ] API changes follow the [Runbook for Firecracker API changes][2].
+- [ ] User-facing changes are mentioned in `CHANGELOG.md`.
+- [ ] All added/changed functionality is tested.
+- [ ] New `TODO`s link to an issue.
+- [ ] Commits meet
+  [contribution quality standards](https://github.com/firecracker-microvm/firecracker/blob/main/CONTRIBUTING.md#contribution-quality-standards).
+
+______________________________________________________________________
+
+- [ ] This functionality cannot be added in [`rust-vmm`][1].
+
+[1]: https://github.com/rust-vmm
+[2]: https://github.com/firecracker-microvm/firecracker/blob/main/docs/api-change-runbook.md
+[3]: https://github.com/firecracker-microvm/firecracker/blob/main/CONTRIBUTING.md
+",tests/integration_tests/functional/test_vsock.py,Python,does this test need this?,roypat,this is already covered by a different test,Same here,ShadowCurse,"@@ -215,3 +218,93 @@ def test_vsock_transport_reset(
+     check_host_connections(path, blob_path, blob_hash)
+     metrics = vm2.flush_metrics()
+     validate_fc_metrics(metrics)
++
++
++def test_vsock_transport_reset_g2h(
++    uvm_nano, microvm_factory, bin_vsock_path, test_fc_session_root_path
++):
++    """"""
++    Vsock transport reset test.
++    """"""
++    test_vm = uvm_nano
++    test_vm.add_net_iface()
++    test_vm.api.vsock.put(vsock_id=""vsock0"", guest_cid=3, uds_path=f""/{VSOCK_UDS_PATH}"")
++    test_vm.start()
++    test_vm.wait_for_up()
++
++    # Generate the random data blob file.
++    blob_path, blob_hash = make_blob(test_fc_session_root_path)
++    vm_blob_path = ""/tmp/vsock/test.blob""
++
++    # Set up a tmpfs drive on the guest, so we can copy the blob there.
++    # Guest-initiated connections (echo workers) will use this blob.
++    _copy_vsock_data_to_guest(test_vm.ssh, blob_path, vm_blob_path, bin_vsock_path)
++
++    host_socket_path = os.path.join(
++        test_vm.path, f""{VSOCK_UDS_PATH}_{ECHO_SERVER_PORT}""
++    )
++    host_socat_commmand = [
++        ""socat"",
++        ""-dddd"",
++        f""UNIX-LISTEN:{host_socket_path},fork"",
++        ""STDOUT"",
++    ]
++    host_socat = subprocess.Popen(
++        host_socat_commmand, stdout=subprocess.PIPE, stderr=subprocess.PIPE
++    )
++
++    # Give some time for host socat to create socket
++    time.sleep(0.5)
++    assert Path(host_socket_path).exists()
++    test_vm.create_jailed_resource(host_socket_path)
++
++    # Create a socat process in the guest which will connect to the host socat
++    guest_socat_commmand = f""tmux new -d 'socat - vsock-connect:2:{ECHO_SERVER_PORT}'""
++    test_vm.ssh.run(guest_socat_commmand)
++
++    # socat should be running in the guest now
++    code, _, _ = test_vm.ssh.run(""pidof socat"")
++    assert code == 0
++
++    # Create snapshot.
++    snapshot = test_vm.snapshot_full()
++    test_vm.resume()
++
++    # After `create_snapshot` + 'restore' calls, connection should be dropped
++    code, _, _ = test_vm.ssh.run(""pidof socat"")
++    assert code == 1
++
++    # Kill host socat as it is not useful anymore
++    host_socat.kill()
++    host_socat.communicate()
++
++    # Terminate VM.
++    metrics = test_vm.flush_metrics()
++    validate_fc_metrics(metrics)
++    test_vm.kill()
++
++    # Load snapshot.
++    vm2 = microvm_factory.build()
++    vm2.spawn()
++    vm2.restore_from_snapshot(snapshot, resume=True)
++    vm2.wait_for_up()
++
++    # After snap restore all vsock connections should be
++    # dropped. This means guest socat should exit same way
++    # as it did after snapshot was taken.
++    code, _, _ = vm2.ssh.run(""pidof socat"")
++    assert code == 1
++
++    # Start guest echo server.
++    path = start_guest_echo_server(vm2)
++
++    # Check that vsock device still works.
++    # Test guest-initiated connections.
++    path = os.path.join(vm2.path, make_host_port_path(VSOCK_UDS_PATH, ECHO_SERVER_PORT))
++    check_guest_connections(vm2, path, vm_blob_path, blob_hash)
++
++    # Test host-initiated connections.
++    path = os.path.join(vm2.jailer.chroot_path(), VSOCK_UDS_PATH)
++    check_host_connections(path, blob_path, blob_hash)
++    metrics = vm2.flush_metrics()
++    validate_fc_metrics(metrics)",43,True
+324,godotengine/godot,56238,https://github.com/godotengine/godot/pull/56238,Fix Actions mapped to triggers not using the full range,"Currently, `Input::joy_axis()` takes a `struct JoyAxisValue` as a parameter. This `struct` contains the variable `min` which is either set to `0` or `-1` to indicate whether the variable `value` is in the range `0` to `1` or `-1` to `1` respectively. This leads one to assume that triggers with a natural range of `0` to `1` should be setting `min` to `0` to indicate that it's a trigger. However, `min` is not used to signal that the axis is a trigger. Instead, all values are simply converted to a value between `-1` and `1`. The reason is that on the `linuxbsd` platform, there is no way to tell whether an axis is a trigger. If there is an SDL mapping, the SDL mapping can be used to determine which axes are triggers.
+
+This PR removes the misleading `struct JoyAxisValue` and ensures that all platforms calling `Input::joy_axis()` simply send a `float` between `-1` and `1` for all axes. Then, after the SDL mapping identifies the triggers, trigger axes' values are converted to a value between `0` and `1`.
+
+Fixes #44178",core/input/input.cpp,C++,,,I've removed this code (introduced in #6504 and 3bea3256f5def126b2b6d639ed70c4ddc3990344) because it was made redundant when it was properly fixed in #18428.,,,"@@ -915,40 +915,25 @@ void Input::joy_button(int p_device, JoyButton p_button, bool p_pressed) {
+ 	// no event?
+ }
+ 
+-void Input::joy_axis(int p_device, JoyAxis p_axis, const JoyAxisValue &p_value) {
++void Input::joy_axis(int p_device, JoyAxis p_axis, float p_value) {
+ 	_THREAD_SAFE_METHOD_;
+ 
+ 	ERR_FAIL_INDEX((int)p_axis, (int)JoyAxis::MAX);
+ 
+ 	Joypad &joy = joy_names[p_device];
+ 
+-	if (joy.last_axis[(size_t)p_axis] == p_value.value) {
++	if (joy.last_axis[(size_t)p_axis] == p_value) {
+ 		return;
+ 	}
+ 
+-	//when changing direction quickly, insert fake event to release pending inputmap actions
+-	float last = joy.last_axis[(size_t)p_axis];
+-	if (p_value.min == 0 && (last < 0.25 || last > 0.75) && (last - 0.5) * (p_value.value - 0.5) < 0) {
+-		JoyAxisValue jx;
+-		jx.min = p_value.min;
+-		jx.value = p_value.value < 0.5 ? 0.6 : 0.4;
+-		joy_axis(p_device, p_axis, jx);
+-	} else if (ABS(last) > 0.5 && last * p_value.value <= 0) {
+-		JoyAxisValue jx;
+-		jx.min = p_value.min;
+-		jx.value = last > 0 ? 0.1 : -0.1;
+-		joy_axis(p_device, p_axis, jx);
+-	}
+-
+-	joy.last_axis[(size_t)p_axis] = p_value.value;
+-	float val = p_value.min == 0 ? -1.0f + 2.0f * p_value.value : p_value.value;
++	joy.last_axis[(size_t)p_axis] = p_value;",157,True
+325,psf/black,2661,https://github.com/psf/black/pull/2661,Fix line generation for `match match:` / `case case:`,Fixes #2660,tests/data/pattern_matching_extras.py,Python,"I am not sure if this is the correct solution; it originates from the assumptions that for each `match_statement`/`case_statement` node, there will be only one valid `match`/`case` keyword for the context. So we simply yield a line; and for all following encounters of child nodes, we process them as usual.",isidentical,I've fixed some syntax errors in this file (e.g a name pattern can't be followed by anything else) to ensure everything is also parsable by the python parser.,,,"@@ -23,10 +23,10 @@
+ 
+ def func(match: case, case: match) -> case:
+     match Something():
+-        case another:
+-            ...
+         case func(match, case):
+             ...
++        case another:",158,True
+326,syncthing/syncthing,9078,https://github.com/syncthing/syncthing/pull/9078,gui: Fix body padding infinitely increasing due to overlapping modals (ref #9063),"gui: Fix body padding infinitely increasing due to overlapping modals (ref #9063)
+
+Opening and hiding multiple modals at the same time as well as opening a
+modal before fully hiding the previous one can lead to the body padding
+infinitely increasing by the scrollbar width each time, with the only
+way to fix it being refreshing the GUI.
+
+Therefore, always try to ensure to open and hide multiple modals one by
+one, and also that the previous modal has fully been hidden before
+proceeding to open the next one. The most common case when this problem
+happens is when saving config changes which displays a GUI blocking
+modal that overlaps, e.g. with folder or device modals that have not
+been hidden yet.
+
+Ref: https://github.com/twbs/bootstrap/issues/3902#issuecomment-191910058
+
+Signed-off-by: Tomasz Wilczyński <twilczynski@naver.com>",gui/default/syncthing/core/syncthingController.js,JavaScript,"Just for the record, the order here has been changed on purpose. It doesn't make sense to show the next modal first, and only then hide the previous one. Plus, doing so would also cause the body padding increase bug. Not that it matters much when the GUI is going to reload after the restart anyway.",tomasz1986,I have removed this completely as no longer needed (and replaced by the `showModal` and `hideModal` functions).,,,"@@ -2538,13 +2553,11 @@ angular.module('syncthing.core')
+             $scope.config.folders = folderList($scope.folders);
+             recalcLocalStateTotal();
+ 
+-            $scope.saveConfig();
++            $scope.saveConfig().then(function () {
++                hideModal('#editFolder');
++            });
+         };
+ 
+-        function hideFolderModal() {
+-            $('#editFolder').modal('hide');
+-        }",111,True
+327,ManimCommunity/manim,4381,https://github.com/ManimCommunity/manim/pull/4381,Add type annotations to `text_mobject.py`,"## Overview: What does this pull request change?
+
+<!-- Thank you again for contributing! Do not modify the lines below, they are for reviewers. -->
+## Reviewer Checklist
+- [ ] The PR title is descriptive enough for the changelog, and the PR is labeled correctly
+- [ ] If applicable: newly added non-private functions and classes have a docstring including a short summary and a PARAMETERS section
+- [ ] If applicable: newly added functions and classes are tested
+",manim/mobject/text/text_mobject.py,Python,"## Potentially uninitialized local variable
+
+Local variable 'code' may be used before it is initialized.
+
+[Show more details](https://github.com/ManimCommunity/manim/security/code-scanning/1801)",github-advanced-security[bot],I have removed this part of the code that was marked as deprecated.,,,"@@ -628,49 +645,25 @@ def _gen_chars(self):
+                 submobjects_char_index += 1
+         return chars
+ 
+-    def _find_indexes(self, word: str, text: str):
++    def _find_indexes(self, word: str, text: str) -> list[tuple[int, int]]:
+         """"""Finds the indexes of ``text`` in ``word``.""""""
+         temp = re.match(r""\[([0-9\-]{0,}):([0-9\-]{0,})\]"", word)
+         if temp:
+             start = int(temp.group(1)) if temp.group(1) != """" else 0
+             end = int(temp.group(2)) if temp.group(2) != """" else len(text)
+             start = len(text) + start if start < 0 else start
+             end = len(text) + end if end < 0 else end
+-            return [(start, end)]
++            return [
++                (start, end),
++            ]
+         indexes = []
+         index = text.find(word)
+         while index != -1:
+             indexes.append((index, index + len(word)))
+             index = text.find(word, index + len(word))
+         return indexes
+ 
+-    @deprecated(
+-        since=""v0.14.0"",
+-        until=""v0.15.0"",
+-        message=""This was internal function, you shouldn't be using it anyway."",
+-    )
+-    def _set_color_by_t2c(self, t2c=None):
+-        """"""Sets color for specified strings.""""""
+-        t2c = t2c if t2c else self.t2c
+-        for word, color in list(t2c.items()):
+-            for start, end in self._find_indexes(word, self.text):
+-                self.chars[start:end].set_color(color)
+-
+-    @deprecated(
+-        since=""v0.14.0"",
+-        until=""v0.15.0"",
+-        message=""This was internal function, you shouldn't be using it anyway."",
+-    )
+-    def _set_color_by_t2g(self, t2g=None):
+-        """"""Sets gradient colors for specified
+-        strings. Behaves similarly to ``set_color_by_t2c``.
+-        """"""
+-        t2g = t2g if t2g else self.t2g
+-        for word, gradient in list(t2g.items()):
+-            for start, end in self._find_indexes(word, self.text):
+-                self.chars[start:end].set_color_by_gradient(*gradient)
+-
+-    def _text2hash(self, color: ManimColor):",67,True
+328,eslint/eslint,20457,https://github.com/eslint/eslint/pull/20457,feat: handle `Array.fromAsync` in `array-callback-return`,"<!--
+    Thank you for contributing!
+
+    ESLint adheres to the [OpenJS Foundation Code of Conduct](https://eslint.org/conduct).
+-->
+
+#### Prerequisites checklist
+
+- [x] I have read the [contributing guidelines](https://github.com/eslint/eslint/blob/HEAD/CONTRIBUTING.md).
+
+#### What is the purpose of this pull request? (put an ""X"" next to an item)
+
+<!--
+    The following template is intentionally not a markdown checkbox list for the reasons
+    explained in https://github.com/eslint/eslint/pull/12848#issuecomment-580302888
+-->
+
+[ ] Documentation update
+[ ] Bug fix ([template](https://raw.githubusercontent.com/eslint/eslint/HEAD/templates/bug-report.md))
+[ ] New rule ([template](https://raw.githubusercontent.com/eslint/eslint/HEAD/templates/rule-proposal.md))
+[X] Changes an existing rule ([template](https://raw.githubusercontent.com/eslint/eslint/HEAD/templates/rule-change-proposal.md))
+[ ] Add autofix to a rule
+[ ] Add a CLI option
+[ ] Add something to the core
+[ ] Other, please explain:
+
+<!--
+    If the item you've checked above has a template, please paste the template questions below and answer them. (If this pull request is addressing an issue, you can just paste a link to the issue here instead.)
+-->
+
+Fixes #20438
+
+<!--
+    Please ensure your pull request is ready:
+
+    - Read the pull request guide (https://eslint.org/docs/latest/contribute/pull-requests)
+    - Include tests for this change
+    - Update documentation for this change (if appropriate)
+-->
+
+<!--
+    The following is required for all pull requests:
+-->
+
+#### What changes did you make? (Give an overview)
+
+This PR updates the `no-array-callback` rule to report callbacks of `Array.fromAsync`.
+
+#### Is there anything you'd like reviewers to focus on?
+
+<!-- markdownlint-disable-file MD004 -->
+",lib/rules/array-callback-return.js,JavaScript,`Array.fromAsync` and `Array.prototype.flatMap` have no typed array equivalents.,fasttime,I've moved the `!node.async` and `!node.generator` checks into `getArrayMethodName`.,,,"@@ -386,15 +411,18 @@ module.exports = {
+ 				let methodName = null;
+ 
+ 				if (TARGET_NODE_TYPE.test(node.type)) {
+-					methodName = getArrayMethodName(node);
++					methodName = getArrayMethodName(
++						node,
++						options.checkArrayFromAsync,
++					);
+ 				}
+ 
+ 				funcInfo = {
+ 					arrayMethodName: methodName,
+ 					upper: funcInfo,
+ 					codePath,
+ 					hasReturn: false,
+-					shouldCheck: methodName && !node.async && !node.generator,
++					shouldCheck: !!methodName,",84,True
+329,nvm-sh/nvm,765,https://github.com/nvm-sh/nvm/pull/765,Detect shell type from $SHELL variable instead of .$SHELLrc files,"As per commit message.
+I am using zsh on Ubuntu, but I am keeping also the default `.bashrc` that gets shipped with Ubuntu in my home folder. As of now, the nvm ""loading"" configuration gets added to `$HOME/.bashrc` because the check on `.bashrc` is encountered before the check on `.zshrc`.
+
+`basename` is part of the GNU coreutils so it should be widely available and this should work also on other OSes.
+## Testing the various shells
+
+(`sh` is `dash` on my system)
+### Launch from zsh
+
+```
+[~/extra/nvm/nvm]$ cat ./install.sh | sh
+=> Downloading nvm from git to '/home/cristian/.nvm'
+=> Cloning into '/home/cristian/.nvm'...
+remote: Counting objects: 3693, done.
+remote: Total 3693 (delta 0), reused 0 (delta 0), pack-reused 3693
+Receiving objects: 100% (3693/3693), 827.00 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (2132/2132), done.
+Checking connectivity... done.
+* (detached from v0.25.4)
+
+=> Appending source string to /home/cristian/.zshrc
+=> Close and reopen your terminal to start using nvm
+```
+### Launch from bash
+
+```
+$ bash
+cristian@wash:~/extra/nvm/nvm$ cat ./install.sh | sh
+=> Downloading nvm from git to '/home/cristian/.nvm'
+=> Cloning into '/home/cristian/.nvm'...
+remote: Counting objects: 3693, done.
+remote: Total 3693 (delta 0), reused 0 (delta 0), pack-reused 3693
+Receiving objects: 100% (3693/3693), 827.00 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (2132/2132), done.
+Checking connectivity... done.
+* (detached from v0.25.4)
+
+=> Source string already in /home/cristian/.zshrc
+=> Close and reopen your terminal to start using nvm
+```
+### Launch from ksh
+
+```
+$ ksh
+$ cat ./install.sh | sh
+=> Downloading nvm from git to '/home/cristian/.nvm'
+=> Cloning into '/home/cristian/.nvm'...
+remote: Counting objects: 3693, done.
+remote: Total 3693 (delta 0), reused 0 (delta 0), pack-reused 3693
+Receiving objects: 100% (3693/3693), 827.00 KiB | 1.41 MiB/s, done.
+Resolving deltas: 100% (2132/2132), done.
+Checking connectivity... done.
+* (detached from v0.25.4)
+
+=> Source string already in /home/cristian/.zshrc
+=> Close and reopen your terminal to start using nvm
+```
+### Launch from sh
+
+```
+$ sh
+$ cat ./install.sh | sh
+=> Downloading nvm from git to '/home/cristian/.nvm'
+=> Cloning into '/home/cristian/.nvm'...
+remote: Counting objects: 3693, done.
+remote: Total 3693 (delta 0), reused 0 (delta 0), pack-reused 3693
+Receiving objects: 100% (3693/3693), 827.00 KiB | 0 bytes/s, done.
+Resolving deltas: 100% (2132/2132), done.
+Checking connectivity... done.
+* (detached from v0.25.4)
+  master
+
+=> Source string already in /home/cristian/.zshrc
+=> Close and reopen your terminal to start using nvm
+```
+",install.sh,Shell,"Would you mind adding:
+
+```
+local DETECTED_PROFILE
+local SHELLTYPE
+```
+
+and re-rebasing, to avoid global var pollution?
+",ljharb,Done in https://github.com/creationix/nvm/commit/bc91bc5c1f9ae41b2e4364810312636d02eb0d23.,,,"@@ -117,16 +117,36 @@ install_nvm_as_script() {
+ # Otherwise, an empty string is returned
+ #
+ nvm_detect_profile() {
+-  if [ -f ""$PROFILE"" ]; then
+-    echo ""$PROFILE""
+-  elif [ -f ""$HOME/.bashrc"" ]; then
+-    echo ""$HOME/.bashrc""
+-  elif [ -f ""$HOME/.bash_profile"" ]; then
+-    echo ""$HOME/.bash_profile""
+-  elif [ -f ""$HOME/.zshrc"" ]; then
+-    echo ""$HOME/.zshrc""
+-  elif [ -f ""$HOME/.profile"" ]; then
+-    echo ""$HOME/.profile""
++
++  DETECTED_PROFILE=''",90,True
+330,etcd-io/etcd,20693,https://github.com/etcd-io/etcd/pull/20693,Reject watch request with -1 revision to prevent invalid resync behavior on uncompacted etcd and make rangeEvents safe against negative revision.,"Continuing @henrybear327 work on https://github.com/etcd-io/etcd/pull/20663, using https://github.com/etcd-io/etcd/compare/main...serathius:etcd:robustness-reproduable I managed to find a new watch issue.
+
+tldr; Watch opened on rev `-1` will break watch synchronization and cause unsynchronized watchers to skip events, breaking reliable/resumable.
+
+Found that opening a watch on revision `-1` will be accepted and cause resync to break. There is no validation for negative revision in the watch code, instead revision is just check against `>=compactRev`. This is usually good enough, however if there was no compaction executed, etcd uses `compactRev` equal to -1. That means that request with revision -2 and lower are rejected, but revision -1 passes. The problem is that the watch with minRev equal `-1` will be passed to `rangeEvents` function that doesn't support negative revisions. If negative revision is passed to `rangeEvents` it will be converted into incorrect range, and return empty result. So all watches during resynchronization when there is watch with rev `-1` will not receive any events still will be marked as synchronized. 
+
+This is a short term fix to mitigate issue. Long term I expect we should do something better than using `-1` to mark etcd uncompacted. Using special values is never a good idea.
+
+/cc @ahrtr @fuweid @siyuanfoundation ",server/storage/mvcc/watchable_store.go,Go,,,"Good catch! 
+
+This change makes sense.",,,"@@ -447,6 +447,9 @@ func rangeEventsWithReuse(lg *zap.Logger, b backend.Backend, evs []mvccpb.Event,
+ 
+ // rangeEvents returns events in range [minRev, maxRev).
+ func rangeEvents(lg *zap.Logger, b backend.Backend, minRev, maxRev int64) []mvccpb.Event {
++	if minRev < 0 {
++		minRev = 0
++	}",40,True
+331,facebook/react,35204,https://github.com/facebook/react/pull/35204,[compiler] Distingush optional/extraneous deps,"
+In ValidateExhaustiveDependencies, I previously changed to allow extraneous dependencies as long as they were non-reactive. Here we make that more precise, and distinguish between values that are definitely referenced in the memo function but optional as dependencies vs values that are not even referenced in the memo function. The latter now error as extraneous even if they're non-reactive. This also turned up a case where constant-folded primitives could show up as false positives of the latter category, so now we track manual deps which quality for constant folding and don't error on them.
+
+---
+[//]: # (BEGIN SAPLING FOOTER)
+Stack created with [Sapling](https://sapling-scm.com). Best reviewed with [ReviewStack](https://reviewstack.dev/facebook/react/pull/35204).
+* #35213
+* #35201
+* __->__ #35204",compiler/packages/babel-plugin-react-compiler/src/Validation/ValidateExhaustiveDependencies.ts,TypeScript,"Nice, this switches us back to special casing non-reactive deps allowed by `exhaustive-deps` rule.
+
+This code should now bail out (right)?
+```js
+hook useHook() {
+  const obj = {};
+  return useMemo(() => obj, []);
+}
+```",mofeiZ,"makes sense, thanks for the explanation",,,"@@ -243,32 +239,40 @@ export function validateExhaustiveDependencies(
+         ) {
+           hasMatchingManualDependency = true;
+           matched.add(manualDependency);
+-          if (!isRequiredDependency) {
+-            extra.push(manualDependency);
+-          }
+         }
+       }
+-      if (isRequiredDependency && !hasMatchingManualDependency) {
+-        missing.push(inferredDependency);
++      const isOptionalDependency =
++        !reactive.has(inferredDependency.identifier.id) &&
++        (isStableType(inferredDependency.identifier) ||
++          isPrimitiveType(inferredDependency.identifier));
++      if (hasMatchingManualDependency || isOptionalDependency) {
++        continue;
+       }
++      missing.push(inferredDependency);
+     }
+ 
+     for (const dep of startMemo.deps ?? []) {
+       if (matched.has(dep)) {
+         continue;
+       }
++      if (dep.root.kind === 'NamedLocal' && dep.root.constant) {
++        CompilerError.simpleInvariant(
++          !dep.root.value.reactive &&
++            isPrimitiveType(dep.root.value.identifier),
++          {
++            reason: 'Expected constant-folded dependency to be non-reactive',
++            loc: dep.root.value.loc,
++          },
++        );
++        /*
++         * Constant primitives can get constant-folded, which means we won't
++         * see a LoadLocal for the value within the memo function.
++         */",39,True
+332,moby/moby,18041,https://github.com/moby/moby/pull/18041,Added flag to ignore fluentd connect error on container start,"Added flag to ignore fluentd connect error during container start. The default is to fail the container start as with current log-drivers do.
+
+Added also a flag to set the buffer limit for fluent client as that controls how much data the client will buffer while trying to reconnect.
+
+Fixes #15757
+Implements the flag as log-opt as requested in PR #17182
+
+Signed-of-by: Jussi Nummelin jussi.nummelin@gmail.com
+",daemon/logger/fluentd/fluentd.go,Go,"It doesn't seem like much, until you have 100+ containers all buffering 8MB due to an outage.
+I think we should change it for our use-case here.
+",cpuguy83,"Makes sense, I'll update the PR soon.",,,"@@ -24,10 +24,12 @@ type fluentd struct {
+ }
+ 
+ const (
+-	name             = ""fluentd""
+-	defaultHostName  = ""localhost""
+-	defaultPort      = 24224
+-	defaultTagPrefix = ""docker""
++	name                             = ""fluentd""
++	defaultHostName                  = ""localhost""
++	defaultPort                      = 24224
++	defaultTagPrefix                 = ""docker""
++	defaultIgnoreConnectErrorOnStart = false           // So that we do not break existing behaviour
++	defaultBufferLimit               = 8 * 1024 * 1024 // 8M buffer by default",37,True
+333,google/benchmark,832,https://github.com/google/benchmark/pull/832,Make some functions const,"and ThreadManager ctor explicit.
+
+Reported by CppCheck.",src/thread_manager.h,C/C++,,,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,But that's exactly what the explicit keyword states!,orgads,"@@ -11,7 +11,7 @@ namespace internal {
+ 
+ class ThreadManager {
+  public:
+-  ThreadManager(int num_threads)
++  explicit ThreadManager(int num_threads)",93,True
+334,qdrant/qdrant,6946,https://github.com/qdrant/qdrant/pull/6946,Clean up `GraphLayers::search_entry_on_level` a bit,,lib/segment/src/index/hnsw_index/graph_layers.rs,Rust,"Because this function is a wrapper now, instead of greedy search, we do a call of nested `search_entry_on_level`, where we do preallocation: `links.reserve(limit);`.
+But I see the preallocated size is different now.",IvanPleshkov,Good catch to use test function as a part of a real one!!,,,"@@ -124,55 +124,33 @@ pub trait GraphLayersBase {
+         points_scorer: &mut FilteredScorer,
+         is_stopped: &AtomicBool,
+     ) -> CancellableResult<ScoredPointOffset> {
+-        let mut links: Vec<PointOffsetType> = Vec::with_capacity(2 * self.get_m(0));
+-
++        let mut links_buffer = Vec::new();
+         let mut current_point = ScoredPointOffset {
+             idx: entry_point,
+             score: points_scorer.score_point(entry_point),
+         };
+         for level in rev_range(top_level, target_level) {
+             check_process_stopped(is_stopped)?;
+-
+-            let limit = self.get_m(level);
+-
+-            let mut changed = true;
+-            while changed {
+-                changed = false;
+-
+-                links.clear();
+-                self.links_map(current_point.idx, level, |link| {
+-                    links.push(link);
+-                });
+-
+-                points_scorer
+-                    .score_points(&mut links, limit)
+-                    .for_each(|score_point| {
+-                        if score_point.score > current_point.score {
+-                            changed = true;
+-                            current_point = score_point;
+-                        }
+-                    });
+-            }
++            current_point =
++                self.search_entry_on_level(current_point, level, points_scorer, &mut links_buffer);
+         }
+         Ok(current_point)
+     }
+ 
+-    #[cfg(test)]
+-    #[cfg(feature = ""gpu"")]",57,True
+335,typst/typst,2970,https://github.com/typst/typst/pull/2970,Add stroke for text,"fix #2474 and related to #394
+
+This PR add a `stroke` field to `text` and allow add strokes for **outline** glyphs. The paint order is `stroke` then `fill` so stokes won't cover `fill`
+
+What's missing:
+
+- [x] stroke + gradient/pattern. ~~I don't know if it should be covered in this PR or not. Honestly I'm not pretty familiar with that~~ This has been fixed by @Dherse !
+- [x] stroke in pdf. ~~It seems harder than i expected. perhaps we need to actually draw a path. Call for help from pdf experts!~~ It works but the rendering order is fill-stroke so the strokes will cover fills. fill-stroke will be impled in following PRs
+
+Credit: this pr is based on @rapiz1's [branch](https://github.com/rapiz1/typst/tree/fakebold)",crates/typst-render/src/lib.rs,Rust,"```suggestion
+```",laurmaedje,@Dherse could you review the stroking code here? I think you are most familiar with how the transforms work and how arguments to `to_sk_paint` should be configured.,"Sure, I'll make a local copy and have a looksy 👍 ",Dherse,"@@ -387,6 +392,44 @@ fn render_outline_glyph(
+         let scale = text.size.to_f32() / text.font.units_per_em() as f32;
+ 
+         let mut pixmap = None;
++
++        let rule = sk::FillRule::default();",164,True
+336,meilisearch/meilisearch,3269,https://github.com/meilisearch/meilisearch/pull/3269,Simplify primary key inference,"# Pull Request
+
+## Related issue
+Related to https://github.com/meilisearch/meilisearch/issues/3233
+
+## What does this PR do?
+- Integrates https://github.com/meilisearch/milli/pull/752 in meilisearch
+- Remove `Serialize` and `Deserialize` from `error::Code` as it is unused.
+- No longer filter on `milli` logs when `--log-level` is ""info"".
+  - `milli` only has the newly-added inference log at the `info` level (from greping `info` in the codebase)
+  - the default value for `--log-level` is ""INFO"" and not ""info"" since `v0.30` so the filter is not active by default.
+- updates milli to v0.38.0
+
+## PR checklist
+Please check if your PR fulfills the following requirements:
+- [x] Does this PR fix an existing issue, or have you listed the changes applied in the PR description (and why they are needed)?
+- [x] Have you read the contributing guidelines?
+- [x] Have you made sure that the title is accurate and descriptive of the changes?
+
+Thank you so much for contributing to Meilisearch!
+",meilisearch/tests/documents/add_documents.rs,Rust,"@dichotommy, can you review this message that occurs when inference fails due to no candidate field?",dureuill,@dichotommy can you review this message that occurs when inference fails due to multiple candidate fields?,"> such as 'id' and 'object_id'
+
+Are these fields used as an example here, or are they the fields the engine found as potential candidates for this index?
+```suggestion
+        ""message"": ""The primary key inference failed as the engine found 3 fields ending with `id` in their names, such as 'id' and 'object_id'. Please specify the primary key manually using the `primaryKey` query parameter."",
+```",maryamsulemani97,"@@ -896,16 +896,104 @@ async fn error_primary_key_inference() {
+     index.wait_task(0).await;
+     let (response, code) = index.get_task(0).await;
+     assert_eq!(code, 200);
+-    assert_eq!(response[""status""], ""failed"");
+ 
+-    let expected_error = json!({
+-        ""message"": r#""The primary key inference process failed because the engine did not find any fields containing `id` substring in their name. If your document identifier does not contain any `id` substring, you can set the primary key of the index.""#,
+-        ""code"": ""primary_key_inference_failed"",
++    insta::assert_json_snapshot!(response, { "".duration"" => ""[duration]"", "".enqueuedAt"" => ""[date]"", "".startedAt"" => ""[date]"", "".finishedAt"" => ""[date]"" },
++    @r###""
++    {
++      ""uid"": 0,
++      ""indexUid"": ""test"",
++      ""status"": ""failed"",
++      ""type"": ""documentAdditionOrUpdate"",
++      ""canceledBy"": null,
++      ""details"": {
++        ""receivedDocuments"": 1,
++        ""indexedDocuments"": 1
++      },
++      ""error"": {
++        ""message"": ""The primary key inference process failed because the engine did not find any field ending with `id` in its name. Please specify the primary key manually using the `primaryKey` query parameter."",
++        ""code"": ""primary_key_no_candidate_found"",
+         ""type"": ""invalid_request"",
+-        ""link"": ""https://docs.meilisearch.com/errors#primary_key_inference_failed""
+-    });
++        ""link"": ""https://docs.meilisearch.com/errors#primary_key_no_candidate_found""
++      },
++      ""duration"": ""[duration]"",
++      ""enqueuedAt"": ""[date]"",
++      ""startedAt"": ""[date]"",
++      ""finishedAt"": ""[date]""
++    }
++    ""###);
+ 
+-    assert_eq!(response[""error""], expected_error);
++    let documents = json!([
++        {
++            ""primary_id"": ""12"",
++            ""object_id"": ""42"",
++            ""id"": ""124"",
++            ""title"": ""11"",
++            ""desc"": ""foobar""
++        }
++    ]);
++
++    index.add_documents(documents, None).await;
++    index.wait_task(1).await;
++    let (response, code) = index.get_task(1).await;
++    assert_eq!(code, 200);
++
++    insta::assert_json_snapshot!(response, { "".duration"" => ""[duration]"", "".enqueuedAt"" => ""[date]"", "".startedAt"" => ""[date]"", "".finishedAt"" => ""[date]"" },
++    @r###""
++    {
++      ""uid"": 1,
++      ""indexUid"": ""test"",
++      ""status"": ""failed"",
++      ""type"": ""documentAdditionOrUpdate"",
++      ""canceledBy"": null,
++      ""details"": {
++        ""receivedDocuments"": 1,
++        ""indexedDocuments"": 1
++      },
++      ""error"": {
++        ""message"": ""The primary key inference process failed because the engine found 3 fields ending with `id` in their name, such as 'id' and 'object_id'. Please specify the primary key manually using the `primaryKey` query parameter."",",106,True
+337,typst/typst,3446,https://github.com/typst/typst/pull/3446,Add `number-align` to `math.equation` [Better Equation Numbering Pt.2],"... so the equation number can be put at the either end of the equation block.
+
+As discussed in Discord, this is an uncontroversial, good first step towards a fuller-grown equation numbering solution.
+
+The argument `number-align` imitates that of [figure caption](https://typst.app/docs/reference/model/figure/#definitions-caption-position), [enum](https://typst.app/docs/reference/model/enum/#parameters-number-align), and [page](https://typst.app/docs/reference/layout/page/#parameters-number-align).",crates/typst/src/math/equation.rs,Rust,,,Let's wait until the tables PR is merged (shouldn't take long) and then this can be migrated to `OuterHAlignment`: https://github.com/typst/typst/blob/207a3f4f5cebe3e2cfef2b31c52474f09aed7961/crates/typst/src/layout/align.rs#L324-L333,,,"@@ -76,6 +77,30 @@ pub struct EquationElem {
+     #[borrowed]
+     pub numbering: Option<Numbering>,
+ 
++    /// The alignment of the equation numbering.
++    ///
++    /// By default, the number is put at the `{end}` of the equation block. Both
++    /// `{start}` and `{end}` respects text direction; for absolute positioning,
++    /// use `{left}` or `{right}`.
++    ///
++    /// ```example
++    /// #set math.equation(numbering: ""(1)"", number-align: start)
++    ///
++    /// With natural units, we know:
++    /// $ E^2 = m^2 + p^2 $
++    /// ```
++    #[default(HAlignment::End)]
++    #[parse({
++        let option: Option<Spanned<HAlignment>> = args.named(""number-align"")?;
++        if let Some(Spanned { v: align, span }) = option {
++            if align == HAlignment::Center {
++                bail!(span, ""equation number cannot be `center`-aligned"");
++            }
++        }
++        option.map(|spanned| spanned.v)
++    })]
++    pub number_align: HAlignment,",234,True
+338,ollama/ollama,167,https://github.com/ollama/ollama/pull/167,partial decode ggml bin for more info,,server/images.go,Go,this is a nice package rename,jmorganca,CC @pdevine in case you have feedback on the config structure,"I think this is good, although I'm wondering if we should make the struct one level deeper to accomodate other non-LLM models in the future (e.g. other foundation models, etc.). Alternatively we keep them at this level (which is probably OK too given any model is going to have a family/type/filetype) but they are instead a format that we specify.",pdevine,"@@ -83,9 +84,14 @@ type LayerReader struct {
+ }
+ 
+ type ConfigV2 struct {
++	ModelFamily llm.ModelFamily `json:""model_family""`
++	ModelType   llm.ModelType   `json:""model_type""`",61,True
+339,home-assistant/core,161893,https://github.com/home-assistant/core/pull/161893,Ensure Renault buttons are supported by the vehicle,"<!--
+  You are amazing! Thanks for contributing to our project!
+  Please, DO NOT DELETE ANY TEXT from this template! (unless instructed).
+-->
+## Breaking change
+<!--
+  If your PR contains a breaking change for existing users, it is important
+  to tell them what breaks, how to make it work again and why we did this.
+  This piece of text is published with the release notes, so it helps if you
+  write it towards our users, not us.
+  Note: Remove this section if this PR is NOT a breaking change.
+-->
+
+
+## Proposed change
+<!--
+  Describe the big picture of your changes here to communicate to the
+  maintainers why we should accept this pull request. If it fixes a bug
+  or resolves a feature request, be sure to link to that issue in the
+  additional information section.
+-->
+
+~Adding support for activating the horn and lights for Renault integration~
+
+Ensure vehicle supports the corresponding endpoint before adding the buttons.
+
+## Type of change
+<!--
+  What type of change does your PR introduce to Home Assistant?
+  NOTE: Please, check only 1! box!
+  If your PR requires multiple boxes to be checked, you'll most likely need to
+  split it into multiple PRs. This makes things easier and faster to code review.
+-->
+
+- [ ] Dependency upgrade
+- [ ] Bugfix (non-breaking change which fixes an issue)
+- [ ] New integration (thank you!)
+- [ ] New feature (which adds functionality to an existing integration)
+- [ ] Deprecation (breaking change to happen in the future)
+- [ ] Breaking change (fix/feature causing existing functionality to break)
+- [x] Code quality improvements to existing code or addition of tests
+
+## Additional information
+<!--
+  Details are important, and help maintainers processing your PR.
+  Please be sure to fill out additional details, if applicable.
+-->
+
+- This PR fixes or closes issue: fixes #
+- This PR is related to issue: 
+- Link to documentation pull request: 
+- Link to developer documentation pull request: 
+- Link to frontend pull request: 
+
+## Checklist
+<!--
+  Put an `x` in the boxes that apply. You can also fill these out after
+  creating the PR. If you're unsure about any of them, don't hesitate to ask.
+  We're here to help! This is simply a reminder of what we are going to look
+  for before merging your code.
+
+  AI tools are welcome, but contributors are responsible for *fully*
+  understanding the code before submitting a PR.
+-->
+
+- [x] I understand the code I am submitting and can explain how it works.
+- [x] The code change is tested and works locally.
+- [x] Local tests pass. **Your PR cannot be merged unless tests pass**
+- [x] There is no commented out code in this PR.
+- [x] I have followed the [development checklist][dev-checklist]
+- [x] I have followed the [perfect PR recommendations][perfect-pr]
+- [x] The code has been formatted using Ruff (`ruff format homeassistant tests`)
+- [ ] Tests have been added to verify that the new code works.
+- [x] Any generated code has been carefully reviewed for correctness and compliance with project standards.
+
+If user exposed functionality or configuration variables are added/changed:
+
+- [ ] Documentation added/updated for [www.home-assistant.io][docs-repository]
+
+If the code communicates with devices, web services, or third-party tools:
+
+- [ ] The [manifest file][manifest-docs] has all fields filled out correctly.  
+      Updated and included derived files by running: `python3 -m script.hassfest`.
+- [ ] New or updated dependencies have been added to `requirements_all.txt`.  
+      Updated by running `python3 -m script.gen_requirements_all`.
+- [ ] For the updated dependencies a diff between library versions and ideally a link to the changelog/release notes is added to the PR description.
+
+<!--
+  This project is very active and we have a high turnover of pull requests.
+
+  Unfortunately, the number of incoming pull requests is higher than what our
+  reviewers can review and merge so there is a long backlog of pull requests
+  waiting for review. You can help here!
+  
+  By reviewing another pull request, you will help raise the code quality of
+  that pull request and the final review will be faster. This way the general
+  pace of pull request reviews will go up and your wait time will go down.
+  
+  When picking a pull request to review, try to choose one that hasn't yet
+  been reviewed.
+
+  Thanks for helping out!
+-->
+
+To help with the load of incoming pull requests:
+
+- [ ] I have reviewed two other [open pull requests][prs] in this repository.
+
+[prs]: https://github.com/home-assistant/core/pulls?q=is%3Aopen+is%3Apr+-author%3A%40me+-draft%3Atrue+-label%3Awaiting-for-upstream+sort%3Acreated-desc+review%3Anone+-status%3Afailure
+
+<!--
+  Thank you for contributing <3
+
+  Below, some useful links you could explore:
+-->
+[dev-checklist]: https://developers.home-assistant.io/docs/development_checklist/
+[manifest-docs]: https://developers.home-assistant.io/docs/creating_integration_manifest/
+[quality-scale]: https://developers.home-assistant.io/docs/integration_quality_scale_index/
+[docs-repository]: https://github.com/home-assistant/home-assistant.io
+[perfect-pr]: https://developers.home-assistant.io/docs/review-process/#creating-the-perfect-pr
+",homeassistant/components/renault/button.py,Python,"This should also check `vehicle.details.supports_endpoint`
+```suggestion
+        is_supported=lambda vehicle: (
+            vehicle.details.supports_endpoint(""actions/charge-stop"")
+            and vehicle.details.uses_electricity()
+        ),
+```",epenet,"Keep for a follow-up PR
+```suggestion
+```",,,"@@ -55,18 +55,31 @@ async def async_press(self) -> None:
+     RenaultButtonEntityDescription(
+         async_press=lambda x: x.vehicle.set_ac_start(21, None),
+         key=""start_air_conditioner"",
++        is_supported=lambda vehicle: vehicle.details.supports_endpoint(""actions/hvac-start""),
+         translation_key=""start_air_conditioner"",
+     ),
+     RenaultButtonEntityDescription(
+         async_press=lambda x: x.vehicle.set_charge_start(),
+         key=""start_charge"",
+-        requires_electricity=True,
++        is_supported=lambda vehicle: vehicle.details.uses_electricity(),
+         translation_key=""start_charge"",
+     ),
+     RenaultButtonEntityDescription(
+         async_press=lambda x: x.vehicle.set_charge_stop(),
+         key=""stop_charge"",
+-        requires_electricity=True,
++        is_supported=lambda vehicle: vehicle.details.uses_electricity(),
+         translation_key=""stop_charge"",
+     ),
++    RenaultButtonEntityDescription(
++        async_press=lambda x: x.vehicle.start_horn(),
++        key=""start_horn"",
++        is_supported=lambda vehicle: vehicle.details.supports_endpoint(""actions/horn-start""),
++        translation_key=""start_horn"",
++    ),
++    RenaultButtonEntityDescription(
++        async_press=lambda x: x.vehicle.start_lights(),
++        key=""start_lights"",
++        is_supported=lambda vehicle: vehicle.details.supports_endpoint(""actions/lights-start""),
++        translation_key=""start_lights"",
++    ),",43,True
+340,facebook/react,28116,https://github.com/facebook/react/pull/28116,Clean up experimental flags,"## Overview
+
+Adds a new global to disambiguate experimental flags that we intend to land when we can make breaking changes.
+",packages/shared/ReactFeatureFlags.js,JavaScript,,,I'll turn these on in experimental in follow up PRs.,,,"@@ -134,6 +134,40 @@ export const retryLaneExpirationMs = 5000;
+ export const syncLaneExpirationMs = 250;
+ export const transitionLaneExpirationMs = 5000;
+ 
++// -----------------------------------------------------------------------------
++// Ready for next major.
++//
++// __NEXT_MAJOR__ is an alias for __EXPERIMENTAL__.
++// -----------------------------------------------------------------------------
++
++// Not ready to break experimental yet.
++export const disableLegacyContext = false;
++
++// Not ready to break experimental yet.
++// Disable javascript: URL strings in href for XSS protection.
++export const disableJavaScriptURLs = false;
++
++// Not ready to break experimental yet.
++// Modern <StrictMode /> behaviour aligns more with what components
++// components will encounter in production, especially when used With <Offscreen />.
++// TODO: clean up legacy <StrictMode /> once tests pass WWW.
++export const useModernStrictMode = false;",52,True
+341,tokio-rs/tokio,4310,https://github.com/tokio-rs/tokio/pull/4310,sync: add `watch::Sender::send_modify` method,`send_modify` allows to modify inner value without having to allocate new value which can be expensive if the inner value is for example struct that holds a lot of data.,tokio/src/sync/watch.rs,Rust,This would still poison the lock. You have to drop it before you resume unwinding.,Darksonn,Can you add a test for this method?,,,"@@ -437,27 +438,40 @@ impl<T> Sender<T> {
+         Ok(())
+     }
+ 
+-    /// Sends a new value via the channel, notifying all receivers and returning
+-    /// the previous value in the channel.
++    /// Modifies watched value, notifying all receivers.
+     ///
+-    /// This can be useful for reusing the buffers inside a watched value.
+-    /// Additionally, this method permits sending values even when there are no
+-    /// receivers.
++    /// This can useful for modifying the watched value, without
++    /// having to allocate a new instance. Additionally, this
++    /// method permits sending values even when there are no receivers.
+     ///
+     /// # Examples
+-    ///
+     /// ```
+     /// use tokio::sync::watch;
+     ///
+-    /// let (tx, _rx) = watch::channel(1);
+-    /// assert_eq!(tx.send_replace(2), 1);
+-    /// assert_eq!(tx.send_replace(3), 2);
++    /// struct State {
++    ///     counter: usize,
++    /// }
++    /// let (state_tx, state_rx) = watch::channel(State { counter: 0 });
++    /// state_tx.send_modify(|state| state.counter += 1);
++    /// assert_eq!(state_rx.borrow().counter, 1);
+     /// ```
+-    pub fn send_replace(&self, value: T) -> T {
+-        let old = {
++    pub fn send_modify<F>(&self, func: F)
++    where
++        F: FnOnce(&mut T),
++    {",35,True
+342,etcd-io/etcd,21106,https://github.com/etcd-io/etcd/pull/21106,"etcdutl: fix hashkv ""no lessor to attach lease"" panic","For etcdutl tool, use SimpleLessor to fix the bug. 
+
+#21105 ",etcdutl/etcdutl/hashkv_command.go,Go,,,Could you add a test for that?,"Added, please review again",evertrain,"@@ -55,7 +56,7 @@ type HashKV struct {
+ 
+ func calculateHashKV(dbPath string, rev int64) (HashKV, error) {
+ 	b := backend.NewDefaultBackend(zap.NewNop(), dbPath, backend.WithTimeout(FlockTimeout))
+-	st := mvcc.NewStore(zap.NewNop(), b, nil, mvcc.StoreConfig{})
++	st := mvcc.NewStore(zap.NewNop(), b, &lease.FakeLessor{}, mvcc.StoreConfig{})",30,True
+343,rails/rails,56678,https://github.com/rails/rails/pull/56678,Disable console query cache by default,"This Pull Request has been created because to fix the rails console using the query cache by default since https://github.com/rails/rails/pull/56297 was merged. 
+
+Resolves #56473
+
+This Pull Request disables the query cache for the session. This behaviour is opt-out and can be disabled by the the `--query-cache` option, e.g. `bin/rails console -q`. Note the -q has no effect when `--skip-executor` options is used.
+
+### Checklist
+
+Before submitting the PR make sure the following are checked:
+
+* [X] This Pull Request is related to one change. Unrelated changes should be opened in separate PRs.
+* [X] Commit message has a detailed description of what changed and why. If this PR fixes a related issue include it in the commit message. Ex: `[Fix #issue-number]`
+* [X] Tests are added or updated if you fix a bug or add a feature.
+* [X] CHANGELOG files are updated for the changed libraries if there is a behavior change or additional feature. Minor bug fixes and documentation changes should not be included.
+",railties/test/application/console_test.rb,Ruby,,,Could you add a test for -q as well?,I don' think it's really worth it.,byroot,"@@ -191,6 +191,18 @@ def test_console_with_conditional_executor_can_be_disabled
+     write_prompt ""Rails.application.executor.active?"", ""false""
+   end
+ 
++  def test_console_query_cache_disabled_by_default
++    spawn_console
++
++    write_prompt ""ActiveRecord::Base.connection_pool.query_cache_enabled"", ""=> false""
++  end
++
++  def test_console_query_cache_option
++    spawn_console ""--query-cache""",36,True
+344,pandas-dev/pandas,61743,https://github.com/pandas-dev/pandas/pull/61743,BUG: Assigning boolean series with boolean indexer,"Supersedes #60127
+- [x] closes #57338 (Replace xxxx with the GitHub issue number)
+- [x] [Tests added and passed](https://pandas.pydata.org/pandas-docs/dev/development/contributing_codebase.html#writing-tests) if fixing a bug or adding a new feature
+- [ ] All [code checks passed](https://pandas.pydata.org/pandas-docs/dev/development/contributing_codebase.html#pre-commit).
+- [ ] Added [type annotations](https://pandas.pydata.org/pandas-docs/dev/development/contributing_codebase.html#type-hints) to new arguments/methods/functions.
+- [x] Added an entry in the latest `doc/source/whatsnew/vX.X.X.rst` file if fixing a bug or adding a new feature.
+",pandas/core/dtypes/cast.py,Python,"```suggestion
+```",mroeschke,Could you add a test where `element` has a `np.nan` value too?,I added in `test_can_hold_element.py`.,yuanx749,"@@ -1926,7 +1926,12 @@ def np_can_hold_element(dtype: np.dtype, element: Any) -> Any:
+                         # i.e. there are pd.NA elements
+                         raise LossySetitemError
+                 return element
++            # GH 57338 check boolean array set as object type
++            if tipo.kind == ""O"" and isinstance(element, np.ndarray):",62,True
+345,diesel-rs/diesel,4254,https://github.com/diesel-rs/diesel/pull/4254,`jsonb_pretty` function,Added th `jsonb_pretty` function under [Issue#4216](https://github.com/diesel-rs/diesel/issues/4216),diesel/src/pg/expression/functions.rs,Rust,,,Could you add a test case with a None input?,,,"@@ -1634,3 +1635,75 @@ define_sql_function! {
+         text_array: Arr,
+     ) -> Arr::Out;
+ }
++
++#[cfg(feature = ""postgres_backend"")]
++define_sql_function! {
++    /// Converts the given json value to pretty-printed, indented text
++    ///
++    /// # Example
++    ///
++    /// ```rust
++    /// # include!(""../../doctest_setup.rs"");
++    /// #
++    /// # fn main() {
++    /// #     #[cfg(feature = ""serde_json"")]
++    /// #     run_test().unwrap();
++    /// # }
++    /// #
++    /// # #[cfg(feature = ""serde_json"")]
++    /// # fn run_test() -> QueryResult<()> {
++    /// #     use diesel::dsl::jsonb_pretty;
++    /// #     use serde_json::json;
++    /// #     use diesel::sql_types::Jsonb;
++    /// #     let connection = &mut establish_connection();
++    /// let result = diesel::select(jsonb_pretty::<Jsonb, _>(json!([{""f1"":1,""f2"":null},2,null,3])))
++    ///     .get_result::<String>(connection)?;
++    ///
++    /// assert_eq!(r#""[
++    ///     {
++    ///         ""f1"": 1,
++    ///         ""f2"": null
++    ///     },
++    ///     2,
++    ///     null,
++    ///     3
++    /// ]""#, result);
++    ///
++    /// let result = diesel::select(jsonb_pretty::<Jsonb, _>(json!({""a"": 1, ""b"": ""cd""})))
++    ///     .get_result::<String>(connection)?;
++    ///
++    /// assert_eq!(r#""{
++    ///     ""a"": 1,
++    ///     ""b"": ""cd""
++    /// }""#, result);
++    ///
++    /// let result = diesel::select(jsonb_pretty::<Jsonb, _>(json!(""abc"")))
++    ///     .get_result::<String>(connection)?;
++    ///
++    /// assert_eq!(r#""""abc""""#, result);
++    ///
++    /// let result = diesel::select(jsonb_pretty::<Jsonb, _>(json!(22)))
++    ///     .get_result::<String>(connection)?;
++    ///
++    /// assert_eq!(r#""22""#, result);
++    ///
++    /// let result = diesel::select(jsonb_pretty::<Jsonb, _>(json!(false)))
++    ///     .get_result::<String>(connection)?;
++    ///
++    /// assert_eq!(r#""false""#, result);
++    ///
++    /// let result = diesel::select(jsonb_pretty::<Jsonb, _>(json!(null)))
++    ///     .get_result::<String>(connection)?;
++    ///
++    /// assert_eq!(r#""null""#, result);
++    ///
++    /// let result = diesel::select(jsonb_pretty::<Jsonb, _>(json!({})))
++    ///     .get_result::<String>(connection)?;
++    ///
++    /// assert_eq!(r#""{
++    /// }""#, result);
++    /// #     Ok(())",44,True
