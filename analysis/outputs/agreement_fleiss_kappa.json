@@ -1,0 +1,10 @@
+{
+  "n_annotators":3,
+  "n_items_used":326,
+  "n_items_single_label_excluded":0,
+  "equal_ratings_per_item":true,
+  "observed_agreement":0.698,
+  "expected_agreement":0.228,
+  "fleiss_kappa":0.609,
+  "interpretation":"substantial"
+}

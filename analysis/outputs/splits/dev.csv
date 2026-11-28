@@ -1,0 +1,215 @@
+item_id,label,label_name,method,n_annotators,annotations,repo_name,pr_number,pr_group,reviewer_comment
+1,CN,Concern / Uncertainty,unanimous,3,ANN-MR01=CN(High); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),topoteretes/cognee,1548,topoteretes/cognee#1548,Do we want to raise the exception? I feel its good but just to point it out. If the graph is empty the search will fail
+5,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),LazyVim/LazyVim,2198,LazyVim/LazyVim#2198,"Could you add: `vim.lsp.inlay_hint.enable(bufnr, true)` to have inlay hints enable by default, like with `rust-analyzer`. 
+
+This will only work with neovim's builtin inlay hints, which I think are only in nightly. That's why @trevarj was saying in the discussion ""it is probably not worth migrating until nvim 0.10""."
+13,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),mingrammer/diagrams,291,mingrammer/diagrams#291,"It should be `""Pve"": ""ProxmoxVE"",` and need to rerun `autogen.sh` to update alias for proxmox. This might be the last request change."
+20,SP,Suggest / Propose,majority,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),moeru-ai/airi,326,moeru-ai/airi#326,"```suggestion
+        {{ t('settings.vrm.scale-and-position.eye-tracking-mode.title') }}:
+```"
+30,EX,Provide an Explanation,confidence,3,ANN-MR01=AK(Medium); ANN-SG01=RC(Medium); ANN-ZN43=EX(High),pathwaycom/pathway,143,pathwaycom/pathway#143,This change should not be needed.
+38,EX,Provide an Explanation,unanimous,3,ANN-MR01=EX(High); ANN-SG01=EX(High); ANN-ZN43=EX(High),ggerganov/llama.cpp,16736,ggerganov/llama.cpp#16736,This branch should not be reached due to the capping above on line 117. But keeping it in case the capping logic gets changed in the future.
+41,RC,Request a Change,majority,3,ANN-MR01=SP(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),axios/axios,6362,axios/axios#6362,"Just in case, it would be better to wrap the entire condition, not just inside the else-if branch. It will fail if someone defines this prop as 
+```
+{
+  get() {
+    return null; // undefined // etc
+  },
+  set() {
+    throw Error('read-only');
+  }
+}
+```
+This is just a potentially improbable case, but still."
+42,SP,Suggest / Propose,majority,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),TheAlgorithms/C-Plus-Plus,2458,TheAlgorithms/C-Plus-Plus#2458,"I believe this can be initialized. It is also a good practice to do that (don't forget the triple `/`).
+```suggestion
+    int root = 0;                ///< root of the treap
+```"
+46,RQ,Request Clarification,majority,3,ANN-MR01=RQ(High); ANN-SG01=RQ(Medium); ANN-ZN43=CN(High),toss/es-toolkit,239,toss/es-toolkit#239,"It seems that lodash returns undefined even if the first element of the Array prototype is overwritten so I'm not sure if es-toolkit's `head` should support that or have a different compat version of it?
+
+###### Lodash's implementation
+```js
+function head(array) {
+    return array != null && array.length ? array[0] : undefined;
+}
+```"
+69,SP,Suggest / Propose,majority,3,ANN-MR01=CN(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),JuliaLang/julia,31836,JuliaLang/julia#31836,"Seems suboptimal to have this test inside the loop.   If it doesn't cost too much, why not just set `A[j, i]` unconditionally as @Jutho suggested?  I doubt that this function is performance-critical in any real application."
+76,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),netty/netty,15169,netty/netty#15169,maskGenerator should be used here instead
+78,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),kubernetes/kubernetes,134675,kubernetes/kubernetes#134675,restore `omitempty` just so this PR doesn't change encoding
+88,RQ,Request Clarification,unanimous,3,ANN-MR01=RQ(High); ANN-SG01=RQ(High); ANN-ZN43=RQ(High),chartjs/Chart.js,9949,chartjs/Chart.js#9949,Why replace the createContext function with the same logic as that is in the function?
+90,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),Avaiga/taipy,1974,Avaiga/taipy#1974,"```suggestion
+    Gui(page).run(title=""Menu - Simple"")
+```"
+94,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),BuilderIO/gpt-crawler,26,BuilderIO/gpt-crawler#26,"**Suggestion:** Refactor the code to avoid code duplication when waiting for selectors. You can create a helper function that accepts a selector and timeout as parameters and use it in both cases.
+```suggestion
+      async function waitForSelectorOrFallback(page: Page, selector: string, fallbackSelector: string, timeout: number) {
+        try {
+          await page.waitForSelector(selector, { timeout });
+        } catch (e) {
+          log.warning(`Selector ""${selector}"" not found, Falling back to ""${fallbackSelector}""`);
+          await page.waitForSelector(fallbackSelector, { timeout });
+        }
+      }
+
+      await waitForSelectorOrFallback(page, config.selector, ""body"", config.waitForSelectorTimeout ?? 1000);
+```"
+118,RQ,Request Clarification,unanimous,3,ANN-MR01=RQ(High); ANN-SG01=RQ(High); ANN-ZN43=RQ(High),VinciGit00/Scrapegraph-ai,558,VinciGit00/Scrapegraph-ai#558,why putting the key here if the node doesn't use it and hardcodes it as `screenshots`?
+135,CN,Concern / Uncertainty,unanimous,3,ANN-MR01=CN(Medium); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),pydantic/pydantic-ai,3133,pydantic/pydantic-ai#3133,This looks like a breaking change we shouldn't make
+149,CN,Concern / Uncertainty,majority,3,ANN-MR01=EX(High); ANN-SG01=CN(High); ANN-ZN43=CN(High),facebook/jest,13023,facebook/jest#13023,removing these exports is a breaking change
+151,RC,Request a Change,majority,3,ANN-MR01=RC(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),tiangolo/full-stack-fastapi-template,1396,tiangolo/full-stack-fastapi-template#1396,"```suggestion
+        f""{settings.API_V1_STR}/users/{uuid.uuid4()}"",
+```"
+154,RC,Request a Change,majority,3,ANN-MR01=CN(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),fastify/fastify,5915,fastify/fastify#5915,"we can't use `async` func as callback
+
+async/await or callback styel"
+171,RC,Request a Change,majority,3,ANN-MR01=SP(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),axios/axios,7011,axios/axios#7011,[Code pattern] please can we move this to the utils i think it would be better there
+172,RC,Request a Change,majority,3,ANN-MR01=CN(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),diesel-rs/diesel,4508,diesel-rs/diesel#4508,Given that this is a CLI application that expects the URL as explicit argument there is really not much what could be leaked here. So that change should be reverted.
+174,RQ,Request Clarification,majority,3,ANN-MR01=RQ(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RQ(High),humanlayer/humanlayer,500,humanlayer/humanlayer#500,"whats the purpose of this change? 
+
+
+```suggestion
+            <span>↑↓ j/k Navigate</span>
+```"
+180,SP,Suggest / Propose,majority,3,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RC(Medium),nushell/nushell,16380,nushell/nushell#16380,"Minor nit this addition cuts into the logical block of owned container types `PathBuf`/`String`/`Vec<u8>` (which would be the prime candidates via `Cow<'_,Path>`/ `Cow<'_,str>`/ `Cow<'_,[u8]>`
+
+It would make sense leaving the block intact (The general `Vec<T>` is already separated from the rest of those.)
+
+For the less Rust literate it may be worth adding a brief comment a la
+```suggestion
+// This blanket impl permits the use of `Cow<'_,str/[u8]>` etc. based on the implementations for `String`/`Vec<u8>` 
+impl<B> FromValue for Cow<'_, B>
+```"
+187,SP,Suggest / Propose,majority,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=RC(High),raspberrypi/pico-sdk,495,raspberrypi/pico-sdk#495,"One last nitpick - the other `recursive_mutex_xxxx` functions now specify e.g. ""true if the recursive mutex (now) owned"" in their doxygen, so perhaps it's worth using that phrasing here too?"
+200,CN,Concern / Uncertainty,majority,3,ANN-MR01=CN(High); ANN-SG01=RQ(Medium); ANN-ZN43=CN(Medium),smicallef/spiderfoot,1141,smicallef/spiderfoot#1141,"If the entity isn't a proxy, etc. will this still result in an event? It should not - i.e. we only want events here if the entity is a proxy, etc."
+203,SP,Suggest / Propose,majority,3,ANN-MR01=CN(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),expo/expo,41863,expo/expo#41863,So on older versions you need to use stack searchbar but it can have placement that puts it in the footer location? Maybe these should be unified somehow...
+211,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),firecracker-microvm/firecracker,4618,firecracker-microvm/firecracker#4618,"Considering `msr_chunks` is a `Vec<Vec<...>>` to do an easier comparison you can flatten the vector into just `Vec<...>` and do a simple loop over 2 vectors.
+```Rust
+let flat_msr_chunks = msr_chunks.iter().flatten().cloned().collect();
+let correct_msrs = [
+                (MSR_TSC_AUX, 1),
+                (MSR_IA32_TSC_DEADLINE, 42),
+                (MSR_IA32_TSC, 42)
+            ];
+for (a, b) in flat_msr_chunks.iter().zip(correct_msrs.iter()) {
+  assert_eq!(a.index, b.index);
+  assert_eq!(a.data, b.data);
+}
+```"
+213,VF,Request Validation,majority,3,ANN-MR01=VF(Medium); ANN-SG01=SP(Medium); ANN-ZN43=VF(High),mozilla/pdf.js,19340,mozilla/pdf.js#19340,"*Possibly a dumb question, but:* Do we still need `this.#instantiationFailed`, since it seems that `this.#modulePromise` will now correctly contain a *rejected* promise on failure which could help to simplify the code?
+
+```diff
+diff --git a/src/core/jpx.js b/src/core/jpx.js
+index 0e654935e..38215d86b 100644
+--- a/src/core/jpx.js
++++ b/src/core/jpx.js
+@@ -29,8 +29,6 @@ class JpxImage {
+
+   static #handler = null;
+
+-  static #instantiationFailed = false;
+-
+   static #modulePromise = null;
+
+   static #wasmUrl = null;
+@@ -68,22 +66,13 @@ class JpxImage {
+     bytes,
+     { numComponents = 4, isIndexedColormap = false, smaskInData = false } = {}
+   ) {
+-    if (this.#instantiationFailed) {
+-      throw new JpxError(""OpenJPEG failed to instantiate."");
+-    }
++    this.#modulePromise ||= OpenJPEG({
++      warn,
++      instantiateWasm: this.#instantiateWasm.bind(this),
++    });
+
+-    let module, ptr;
+-    try {
+-      this.#modulePromise ||= OpenJPEG({
+-        warn,
+-        instantiateWasm: this.#instantiateWasm.bind(this),
+-      });
+-
+-      module = await this.#modulePromise;
+-    } catch (e) {
+-      this.#instantiationFailed = true;
+-      throw e;
+-    }
++    const module = await this.#modulePromise;
++    let ptr;
+
+     try {
+       const size = bytes.length;
+```"
+232,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),pathwaycom/pathway,143,pathwaycom/pathway#143,"The `output_path` mixture is unused in this test, so it breaks `flake8`. Please remove it."
+236,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),lucide-icons/lucide,2522,lucide-icons/lucide#2522,"What about doing `return Boolean(className.trim()) && array.indexOf(className) === index;` instead?
+
+That way you don't get something weird if you do `mergeClasses('lucide', ' ', 'lucide-circle')`.
+
+Not sure about the performance impact tho."
+241,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),mindsdb/mindsdb,11904,mindsdb/mindsdb#11904,"first_table_limit must be rounded here, instead of line 113
+Otherwise check in line 122 may be wrong (for example `len([1,2,3]) < 3.1` )"
+242,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),topoteretes/cognee,1021,topoteretes/cognee#1021,"```suggestion
+    rules.
+```"
+245,RC,Request a Change,majority,3,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),mingrammer/diagrams,268,mingrammer/diagrams#268,It should be `class RocketChat`. I left a similar request on your previous PRs.
+259,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),alievk/avatarify,338,alievk/avatarify#338,"The error @alievk mentioned comes from here, `$DOCKER_DEPRECATION_WARNING` should be the right syntax. 
+Imho it'd be cleaner to directly echo in line 109."
+266,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),moeru-ai/airi,100,moeru-ai/airi#100,"this is too lengthy (and you'll need to repeat the values every time), consider using `xor`?
+e.g.
+```js
+return (isAnimating.value ^ props.isReverse) ? 'text-white' : props.textColor
+```
+
+additionally, you might consider using this way:
+```js
+const from = { position: ..., opacity: ..., ... }
+const to = { ... }
+
+const cssProps = computed(() => (isAnimating.value ^ props.isReverse) ? from : to)
+```
+to further reduce repeated calculations"
+267,SP,Suggest / Propose,unanimous,3,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),unoplatform/uno,21926,unoplatform/uno#21926,"[nitpick] The reset logic only handles the case where `m != 0` and `appKitMask == 0` (internal state thinks buttons are down, but AppKit says none are). Consider also handling the opposite case where `m == 0` and `appKitMask != 0` (AppKit reports buttons down but internal state thinks none are). This could happen if tracking missed some MouseDown events. In this case, you might want to trust AppKit and update internal counters accordingly, though this is more complex since you'd need to determine which specific buttons are down.
+```suggestion
+    if (appKitMask != 0) {
+        // If we think no buttons are down, but AppKit says some are down, we likely missed a MouseDown.
+        // We trust AppKit and update our counters to match AppKit's state.
+        for (int i = 0; i < 8; i++) {
+            if ((appKitMask & (1 << i)) != 0) {
+                sDepth[i] = 1;
+            } else {
+                sDepth[i] = 0;
+            }
+        }
+        return appKitMask;
+    }
+```"
+277,RC,Request a Change,unanimous,3,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),android/compose-samples,509,android/compose-samples#509,These 'thresholds' seem to be in pixel values? Should they be defined in `dp`s then converted to pixels?
+282,RC,Request a Change,majority,3,ANN-MR01=SP(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),zyedidia/micro,3910,zyedidia/micro#3910,"IMHO this refactoring only makes it slightly less readable, not more readable. I'd rather just make the following change (on top of the 1st commit):
+
+```go
+--- a/cmd/micro/micro.go
++++ b/cmd/micro/micro.go
+@@ -243,7 +243,7 @@ func LoadInput(args []string) []*buffer.Buffer {
+ 			buffers = append(buffers, buffer.NewBufferFromStringWithCommand(string(input), filename, btype, command))
+ 		} else {
+ 			// Option 3, just open an empty buffer
+-			buffers = append(buffers, buffer.NewBufferFromStringWithCommand(string(input), filename, btype, command))
++			buffers = append(buffers, buffer.NewBufferFromStringWithCommand("""", filename, btype, command))
+ 		}
+ 	}
+ 
+```
+
+i.e. make the code even more explicit, not less explicit."
+294,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),sveltejs/svelte,13527,sveltejs/svelte#13527,"```suggestion
+			// Inert effects are currently outroing and will be removed once the transition is finished
+			if ((current.e.f & INERT) === 0) {
+```"
+306,OB,Report an Observation,majority,3,ANN-MR01=OB(High); ANN-SG01=OB(Medium); ANN-ZN43=RC(High),logto-io/logto,8316,logto-io/logto#8316,ditto: using passkeySignIn instead of passkey to avoid `WebAuthn` vs `Passkey` confusion
+308,RC,Request a Change,unanimous,3,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),launchbadge/sqlx,3312,launchbadge/sqlx#3312,These four lines (506-510) can be deleted since they're an implementation detail anyway.
+320,OB,Report an Observation,unanimous,3,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=OB(High),microsoft/terminal,17022,microsoft/terminal#17022,"FYI the type of `fontHeightPoints` is `int`, so there should be no difference in behavior here."
+326,AT,Action Taken,unanimous,3,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(High),syncthing/syncthing,9078,syncthing/syncthing#9078,I have removed this completely as no longer needed (and replaced by the `showModal` and `hideModal` functions).
+332,AK,Acknowledge,unanimous,3,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),moby/moby,18041,moby/moby#18041,"Makes sense, I'll update the PR soon."
+335,CR,Coordinate the Review,unanimous,3,ANN-MR01=CR(High); ANN-SG01=CR(High); ANN-ZN43=CR(High),typst/typst,2970,typst/typst#2970,@Dherse could you review the stroking code here? I think you are most familiar with how the transforms work and how arguments to `to_sk_paint` should be configured.
+337,CR,Coordinate the Review,unanimous,3,ANN-MR01=CR(Medium); ANN-SG01=CR(High); ANN-ZN43=CR(High),typst/typst,3446,typst/typst#3446,Let's wait until the tables PR is merged (shouldn't take long) and then this can be migrated to `OuterHAlignment`: https://github.com/typst/typst/blob/207a3f4f5cebe3e2cfef2b31c52474f09aed7961/crates/typst/src/layout/align.rs#L324-L333

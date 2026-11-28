@@ -1,0 +1,11 @@
+label,name,times_used,fleiss_kappa,interpretation
+SP,Suggest / Propose,244,0.541,moderate
+CN,Concern / Uncertainty,82,0.547,moderate
+EX,Provide an Explanation,47,0.575,moderate
+RQ,Request Clarification,88,0.588,moderate
+OB,Report an Observation,43,0.611,substantial
+RC,Request a Change,371,0.627,substantial
+VF,Request Validation,29,0.645,substantial
+AK,Acknowledge,27,0.733,substantial
+CR,Coordinate the Review,27,0.848,almost perfect
+AT,Action Taken,20,0.898,almost perfect

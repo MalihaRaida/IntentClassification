@@ -1,0 +1,12 @@
+{
+  "total_items":326,
+  "classes_present":10,
+  "classes_empty":[
+
+  ],
+  "majority_class":"RC",
+  "minority_class":"AT",
+  "imbalance_ratio":22.83,
+  "normalized_entropy":0.769,
+  "is_imbalanced":true
+}

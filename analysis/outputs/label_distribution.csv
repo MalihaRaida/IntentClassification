@@ -1,0 +1,11 @@
+label,name,count,percent
+RC,Request a Change,137,42.0
+SP,Suggest / Propose,69,21.2
+RQ,Request Clarification,29,8.9
+CN,Concern / Uncertainty,28,8.6
+OB,Report an Observation,16,4.9
+EX,Provide an Explanation,15,4.6
+VF,Request Validation,9,2.8
+CR,Coordinate the Review,9,2.8
+AK,Acknowledge,8,2.5
+AT,Action Taken,6,1.8

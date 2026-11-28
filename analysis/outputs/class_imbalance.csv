@@ -1,0 +1,11 @@
+label,name,count,share,status,balanced_class_weight
+RC,Request a Change,137,0.42,majority,0.238
+SP,Suggest / Propose,69,0.212,ok,0.472
+RQ,Request Clarification,29,0.089,ok,1.124
+CN,Concern / Uncertainty,28,0.086,ok,1.164
+OB,Report an Observation,16,0.049,minority,2.038
+EX,Provide an Explanation,15,0.046,minority,2.173
+VF,Request Validation,9,0.028,minority,3.622
+CR,Coordinate the Review,9,0.028,minority,3.622
+AK,Acknowledge,8,0.025,minority,4.075
+AT,Action Taken,6,0.018,minority,5.433
