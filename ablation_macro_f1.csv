@@ -1,0 +1,9 @@
+model,run,C0,C1,C2,C3,C4
+BERT-base,fine-tuned,,0.278,0.226,0.176,
+CodeBERT-base,fine-tuned,,0.146,0.216,0.091,
+Llama-3.1-8B-Instruct,few_shot_k2_seed42,0.678,0.614,0.662,0.634,0.447
+Llama-3.1-8B-Instruct,zero_shot,0.645,0.606,0.660,0.618,0.577
+Qwen2.5-Coder-7B-Instruct,few_shot_k2_seed42,,0.598,0.616,0.633,0.572
+Qwen2.5-Coder-7B-Instruct,zero_shot,,0.672,0.658,0.680,0.584
+TF-IDF + Linear SVM,trained,0.341,0.349,0.341,0.347,0.347
+TF-IDF + Logistic Regression,trained,0.355,0.335,0.270,0.335,0.365

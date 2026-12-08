@@ -1,0 +1,100 @@
+{
+  "model": "microsoft/codebert-base",
+  "seed": 13,
+  "best_epoch": 15,
+  "dev_macro_f1": 0.42957142857142855,
+  "train_seconds": 5433.451154232025,
+  "hyperparameters": {
+    "seeds": [
+      13,
+      42,
+      87,
+      100,
+      2024
+    ],
+    "epochs": 20,
+    "patience": 4,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "max_length": 256,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "class_weights": true,
+    "fp16": true,
+    "save_model": false,
+    "model_name": "microsoft/codebert-base"
+  },
+  "n": 47,
+  "accuracy": 0.44680851063829785,
+  "macro_precision": 0.39005494505494503,
+  "macro_recall": 0.39263157894736844,
+  "macro_f1": 0.3721563460693895,
+  "weighted_precision": 0.48218377367313536,
+  "weighted_recall": 0.44680851063829785,
+  "weighted_f1": 0.44817275437071924,
+  "cohen_kappa": 0.3009153318077803,
+  "invalid_rate": 0.0,
+  "per_class": {
+    "RC": {
+      "precision": 0.7142857142857143,
+      "recall": 0.5263157894736842,
+      "f1": 0.6060606060606061,
+      "support": 19
+    },
+    "SP": {
+      "precision": 0.3076923076923077,
+      "recall": 0.4,
+      "f1": 0.34782608695652173,
+      "support": 10
+    },
+    "RQ": {
+      "precision": 0.42857142857142855,
+      "recall": 0.75,
+      "f1": 0.5454545454545454,
+      "support": 4
+    },
+    "CN": {
+      "precision": 0.2,
+      "recall": 0.25,
+      "f1": 0.2222222222222222,
+      "support": 4
+    },
+    "EX": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1": 0.3333333333333333,
+      "support": 2
+    },
+    "AK": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "CR": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "VF": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 2
+    },
+    "OB": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 3
+    },
+    "AT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1
+    }
+  }
+}

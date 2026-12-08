@@ -1,0 +1,83 @@
+{
+  "best_params": {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__char__ngram_range": "(2, 5)",
+    "features__word__min_df": "1",
+    "features__word__ngram_range": "(1, 2)"
+  },
+  "dev_macro_f1": 0.42632850241545894,
+  "train_seconds": 0.24950075149536133,
+  "n": 47,
+  "accuracy": 0.5957446808510638,
+  "macro_precision": 0.4737903225806452,
+  "macro_recall": 0.31333333333333335,
+  "macro_f1": 0.34099999999999997,
+  "weighted_precision": 0.582875772134523,
+  "weighted_recall": 0.5957446808510638,
+  "weighted_f1": 0.5363120567375886,
+  "cohen_kappa": 0.40978189028420353,
+  "invalid_rate": 0.0,
+  "per_class": {
+    "RC": {
+      "precision": 0.6129032258064516,
+      "recall": 1.0,
+      "f1": 0.76,
+      "support": 19
+    },
+    "SP": {
+      "precision": 0.375,
+      "recall": 0.3,
+      "f1": 0.3333333333333333,
+      "support": 10
+    },
+    "RQ": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "support": 4
+    },
+    "CN": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "support": 4
+    },
+    "EX": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "AK": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "CR": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "VF": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 2
+    },
+    "OB": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1": 0.5,
+      "support": 3
+    },
+    "AT": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    }
+  }
+}

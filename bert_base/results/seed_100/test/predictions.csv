@@ -1,0 +1,132 @@
+item_id,text,gold,pred,correct
+8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,SP,True
+18,"`url` is not being ignored by rollup currently but would be very easy to add.
+I know it's odd for node code, but I try to keep files ""isomorphic"" (if that really applies here) by using ES6 imports",EX,EX,True
+32,"The `useI18n` import and `t` constant are defined but never used in this component. The template uses `$t()` directly instead. Consider removing these unused imports to keep the code clean.
+
+```typescript
+// Remove these lines:
+import {useI18n} from 'vue-i18n'
+
+const {t} = useI18n()
+```
+```suggestion
+
+
+const route = useRoute()
+```",RC,RC,True
+40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,RQ,False
+45,"Please add a one-line description of what the variable is for (**see the example below**).
+
+```c++
+int64_t data = 0;       ///< The value/key of the node.
+```
+
+
+__
+[![sema-logo](https://app.semasoftware.com/img/sema-tray-logo.gif)](https://semasoftware.com/gh) &nbsp;**Summary:** :hammer_and_wrench: This code needs a fix&nbsp; | &nbsp;**Tags:** Inelegant",RC,AK,False
+73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,EX,False
+85,"When a scanner error occurs in streaming mode after some chunks have already been sent, returning with c.JSON will mix JSON error responses with the newline-delimited streaming format, potentially confusing clients. Consider sending errors in the same streaming format when prompt.Stream is true, or documenting this edge case behavior.",SP,RC,False
+86,"This still won't work for macOS. To get a persistent bookmark, you need to get it from the helper process, which at this point isn't launched yet.
+
+We can make it so it saves the settings only for iOS (which doesn't have this requirement) but it would be inconsistent with macOS. Or we can refactor the code so it will always call `[self.system accessDataWithBookmark]`.",SP,EX,False
+89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False
+101,For my education: why is `v_prime` and `D` (respectively) not also passed to `get_namespace`? Is it worth a comment for future readers?,RQ,RQ,True
+103,"```suggestion
+   * in which case, the actual time usually does not have to be precise. For frame accurate seeking, use the [`currentTime`](#currenttime) property.
+```
+Let's need to add those pauses in the above so that the natural flow of readability is maintained.",RC,RC,True
+104,mention the reason why we used `GetNoTouch` function in the code as a comment.,RC,RC,True
+113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,CN,False
+117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,EX,False
+136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False
+141,"Are you doing ""Icon - Button - Path"" instead of ""Icon - Path - Button"" for a reason? I like the latter because it's more consistent with existing UI (path - button).",RQ,CN,False
+143,Consider initializing and setting the default configuration of the provider when the XML element is not present. This removes the need for setting up the default instance on `ContainerCluster` constructor and the need for removing that component in `setDefaultThreadpoolProvider`,RC,RC,True
+148,"Not sure about this naming, I understand what you mean in the context of this PR but otherwise not sure I would get it personally",CN,AK,False
+153,"""Previously"" won't mean anything once merged, this should be reformulated to not refer to something that won't last",RC,RC,True
+157,"Different fields depending on whether an API key is used or not? Isn't an API key always required for HIBP? This logic is probably legacy, for back when HIBP had two modes of operation (API key or no API key), but that isn't supported anymore AFAIK.",CN,CN,True
+160,You'll need to wire in context into this method and use that for logger `klog.FromContext(ctx).V(4).Info(...` or drop that line.,RC,RC,True
+161,"```suggestion
+  const [instance, updateInstance] = usePDF({ document: doc });
+
+```",RC,RC,True
+184,nit - Delete instead of commenting out,RC,RC,True
+191,"```suggestion
+ * const array = [
+ *   { category: 'fruit', name: 'apple' },
+ *   { category: 'fruit', name: 'banana' },
+ *   { category: 'vegetable', name: 'carrot' },
+ * ];
+ * uniqBy(array, item => item.category).length
+ * // 2
+```",RC,RC,True
+202,"The format is always the same, so we can share it:
+
+```c++
+QTextCharFormat highlightFormat;
+highlightFormat.setBackground(Qt::yellow);
+
+QList<QTextEdit::ExtraSelection> extraSelections;
+while (m_textEdit->find(searchString))
+    extraSelections.append({ highlightFormat, m_textEdit->textCursor() });",RC,RC,True
+204,What do we want to do about the batch size? Have it as another input for run_tasks? Add this as a Kwargs param? @borisarzentar @hajdul88,RQ,SP,False
+208,"```suggestion
+    ) -> Optional[str]:
+```
+Translator.translate() returns `Optional[str]`, so shouldn't this also return that?",RC,RC,True
+210,"Just to be consistent with the rest of the codebase, can you please make this `!= null`?",RC,RQ,False
+214,"Can be changed to:
+```js
+import * as packageJson from './package.json' assert {type: ""json""};
+```
+
+But then the rollup file needs to be excluded from eslint, not sure what the better/nicer solution is
+
+Might be fixable with extra eslint config: https://github.com/eslint/eslint/discussions/15305#discussioncomment-2508948",SP,RC,False
+218,">PreferGenericOverNonGeneric [](http://example.com/codeflow?start=24&length=27)
+
+@copilot Change local function name to camelCased  #Closed",RC,RC,True
+235,"```suggestion
+        /// Gets the color of the window background.
+        /// Even though this is not a setting yet, it's retrieved from a ""Settings"" class to be aligned with other preview handlers that contain this setting.
+        /// It's possible it can be converted into a setting in the future.
+```",RC,RC,True
+244,"<img width=""713"" alt=""Screenshot 2025-06-24 at 5 57 14 AM"" src=""https://github.com/user-attachments/assets/3b2784cf-332a-4eef-9254-9d315a2b8ef7"" />
+<img width=""911"" alt=""Screenshot 2025-06-24 at 5 57 30 AM"" src=""https://github.com/user-attachments/assets/916623c1-4210-4113-adb9-580fad564675"" />
+
+In TUI it shows the whole Query as the first user message in expanded view and then just the truncated portion on session list. I think for me it makes more sense to see the whole of the messages in the conversation view. Would add an extra step to need to go and expand any individual message to remember/see what was typed/written vs just scrolling past it.",SP,SP,True
+255,"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",SP,EX,False
+257,"```suggestion
+        // Spawn a task to handle the connection. That way we can serve multiple connections
+```",RC,RC,True
+261,"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",SP,RC,False
+263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,EX,False
+275,"Change code to this, no need for passing via method.
+```
+model_mean = get_options('model').get('mean')
+model_deviation = get_options('model').get('deviation')
+crop_frame = (crop_frame - model_mean) / model_deviation
+```",RC,RC,True
+278,FYI This is equivalent to a `::T` return type annotation.,EX,RC,False
+305,What's with this extra string addition?,RQ,RQ,True
+311,rename `setdefaultDownloadsPath` to `setDefaultDownloadsPath` to follow camelCase pattern,RC,RC,True
+312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,RC,False
+317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False
+322,"This was already present, just moved up...",OB,CN,False
+329,Done in https://github.com/creationix/nvm/commit/bc91bc5c1f9ae41b2e4364810312636d02eb0d23.,AT,EX,False
+333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,EX,False
+339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False
+343,Could you add a test for -q as well?,VF,VF,True

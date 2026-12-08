@@ -1,0 +1,215 @@
+item_id,text,gold,pred,correct
+1,Do we want to raise the exception? I feel its good but just to point it out. If the graph is empty the search will fail,CN,RQ,False
+5,"Could you add: `vim.lsp.inlay_hint.enable(bufnr, true)` to have inlay hints enable by default, like with `rust-analyzer`. 
+
+This will only work with neovim's builtin inlay hints, which I think are only in nightly. That's why @trevarj was saying in the discussion ""it is probably not worth migrating until nvim 0.10"".",RC,SP,False
+13,"It should be `""Pve"": ""ProxmoxVE"",` and need to rerun `autogen.sh` to update alias for proxmox. This might be the last request change.",RC,RC,True
+20,"```suggestion
+        {{ t('settings.vrm.scale-and-position.eye-tracking-mode.title') }}:
+```",SP,RC,False
+30,This change should not be needed.,EX,OB,False
+38,This branch should not be reached due to the capping above on line 117. But keeping it in case the capping logic gets changed in the future.,EX,RC,False
+41,"Just in case, it would be better to wrap the entire condition, not just inside the else-if branch. It will fail if someone defines this prop as 
+```
+{
+  get() {
+    return null; // undefined // etc
+  },
+  set() {
+    throw Error('read-only');
+  }
+}
+```
+This is just a potentially improbable case, but still.",RC,RC,True
+42,"I believe this can be initialized. It is also a good practice to do that (don't forget the triple `/`).
+```suggestion
+    int root = 0;                ///< root of the treap
+```",SP,RC,False
+46,"It seems that lodash returns undefined even if the first element of the Array prototype is overwritten so I'm not sure if es-toolkit's `head` should support that or have a different compat version of it?
+
+###### Lodash's implementation
+```js
+function head(array) {
+    return array != null && array.length ? array[0] : undefined;
+}
+```",RQ,RC,False
+69,"Seems suboptimal to have this test inside the loop.   If it doesn't cost too much, why not just set `A[j, i]` unconditionally as @Jutho suggested?  I doubt that this function is performance-critical in any real application.",SP,SP,True
+76,maskGenerator should be used here instead,RC,RC,True
+78,restore `omitempty` just so this PR doesn't change encoding,RC,RC,True
+88,Why replace the createContext function with the same logic as that is in the function?,RQ,RQ,True
+90,"```suggestion
+    Gui(page).run(title=""Menu - Simple"")
+```",RC,RC,True
+94,"**Suggestion:** Refactor the code to avoid code duplication when waiting for selectors. You can create a helper function that accepts a selector and timeout as parameters and use it in both cases.
+```suggestion
+      async function waitForSelectorOrFallback(page: Page, selector: string, fallbackSelector: string, timeout: number) {
+        try {
+          await page.waitForSelector(selector, { timeout });
+        } catch (e) {
+          log.warning(`Selector ""${selector}"" not found, Falling back to ""${fallbackSelector}""`);
+          await page.waitForSelector(fallbackSelector, { timeout });
+        }
+      }
+
+      await waitForSelectorOrFallback(page, config.selector, ""body"", config.waitForSelectorTimeout ?? 1000);
+```",RC,RC,True
+118,why putting the key here if the node doesn't use it and hardcodes it as `screenshots`?,RQ,RQ,True
+135,This looks like a breaking change we shouldn't make,CN,CN,True
+149,removing these exports is a breaking change,CN,CN,True
+151,"```suggestion
+        f""{settings.API_V1_STR}/users/{uuid.uuid4()}"",
+```",RC,RC,True
+154,"we can't use `async` func as callback
+
+async/await or callback styel",RC,RC,True
+171,[Code pattern] please can we move this to the utils i think it would be better there,RC,SP,False
+172,Given that this is a CLI application that expects the URL as explicit argument there is really not much what could be leaked here. So that change should be reverted.,RC,CN,False
+174,"whats the purpose of this change? 
+
+
+```suggestion
+            <span>↑↓ j/k Navigate</span>
+```",RQ,RC,False
+180,"Minor nit this addition cuts into the logical block of owned container types `PathBuf`/`String`/`Vec<u8>` (which would be the prime candidates via `Cow<'_,Path>`/ `Cow<'_,str>`/ `Cow<'_,[u8]>`
+
+It would make sense leaving the block intact (The general `Vec<T>` is already separated from the rest of those.)
+
+For the less Rust literate it may be worth adding a brief comment a la
+```suggestion
+// This blanket impl permits the use of `Cow<'_,str/[u8]>` etc. based on the implementations for `String`/`Vec<u8>` 
+impl<B> FromValue for Cow<'_, B>
+```",SP,RC,False
+187,"One last nitpick - the other `recursive_mutex_xxxx` functions now specify e.g. ""true if the recursive mutex (now) owned"" in their doxygen, so perhaps it's worth using that phrasing here too?",SP,SP,True
+200,"If the entity isn't a proxy, etc. will this still result in an event? It should not - i.e. we only want events here if the entity is a proxy, etc.",CN,RQ,False
+203,So on older versions you need to use stack searchbar but it can have placement that puts it in the footer location? Maybe these should be unified somehow...,SP,RQ,False
+211,"Considering `msr_chunks` is a `Vec<Vec<...>>` to do an easier comparison you can flatten the vector into just `Vec<...>` and do a simple loop over 2 vectors.
+```Rust
+let flat_msr_chunks = msr_chunks.iter().flatten().cloned().collect();
+let correct_msrs = [
+                (MSR_TSC_AUX, 1),
+                (MSR_IA32_TSC_DEADLINE, 42),
+                (MSR_IA32_TSC, 42)
+            ];
+for (a, b) in flat_msr_chunks.iter().zip(correct_msrs.iter()) {
+  assert_eq!(a.index, b.index);
+  assert_eq!(a.data, b.data);
+}
+```",SP,RC,False
+213,"*Possibly a dumb question, but:* Do we still need `this.#instantiationFailed`, since it seems that `this.#modulePromise` will now correctly contain a *rejected* promise on failure which could help to simplify the code?
+
+```diff
+diff --git a/src/core/jpx.js b/src/core/jpx.js
+index 0e654935e..38215d86b 100644
+--- a/src/core/jpx.js
++++ b/src/core/jpx.js
+@@ -29,8 +29,6 @@ class JpxImage {
+
+   static #handler = null;
+
+-  static #instantiationFailed = false;
+-
+   static #modulePromise = null;
+
+   static #wasmUrl = null;
+@@ -68,22 +66,13 @@ class JpxImage {
+     bytes,
+     { numComponents = 4, isIndexedColormap = false, smaskInData = false } = {}
+   ) {
+-    if (this.#instantiationFailed) {
+-      throw new JpxError(""OpenJPEG failed to instantiate."");
+-    }
++    this.#modulePromise ||= OpenJPEG({
++      warn,
++      instantiateWasm: this.#instantiateWasm.bind(this),
++    });
+
+-    let module, ptr;
+-    try {
+-      this.#modulePromise ||= OpenJPEG({
+-        warn,
+-        instantiateWasm: this.#instantiateWasm.bind(this),
+-      });
+-
+-      module = await this.#modulePromise;
+-    } catch (e) {
+-      this.#instantiationFailed = true;
+-      throw e;
+-    }
++    const module = await this.#modulePromise;
++    let ptr;
+
+     try {
+       const size = bytes.length;
+```",VF,SP,False
+232,"The `output_path` mixture is unused in this test, so it breaks `flake8`. Please remove it.",RC,RC,True
+236,"What about doing `return Boolean(className.trim()) && array.indexOf(className) === index;` instead?
+
+That way you don't get something weird if you do `mergeClasses('lucide', ' ', 'lucide-circle')`.
+
+Not sure about the performance impact tho.",SP,SP,True
+241,"first_table_limit must be rounded here, instead of line 113
+Otherwise check in line 122 may be wrong (for example `len([1,2,3]) < 3.1` )",RC,RC,True
+242,"```suggestion
+    rules.
+```",RC,RC,True
+245,It should be `class RocketChat`. I left a similar request on your previous PRs.,RC,RC,True
+259,"The error @alievk mentioned comes from here, `$DOCKER_DEPRECATION_WARNING` should be the right syntax. 
+Imho it'd be cleaner to directly echo in line 109.",RC,RC,True
+266,"this is too lengthy (and you'll need to repeat the values every time), consider using `xor`?
+e.g.
+```js
+return (isAnimating.value ^ props.isReverse) ? 'text-white' : props.textColor
+```
+
+additionally, you might consider using this way:
+```js
+const from = { position: ..., opacity: ..., ... }
+const to = { ... }
+
+const cssProps = computed(() => (isAnimating.value ^ props.isReverse) ? from : to)
+```
+to further reduce repeated calculations",SP,RC,False
+267,"[nitpick] The reset logic only handles the case where `m != 0` and `appKitMask == 0` (internal state thinks buttons are down, but AppKit says none are). Consider also handling the opposite case where `m == 0` and `appKitMask != 0` (AppKit reports buttons down but internal state thinks none are). This could happen if tracking missed some MouseDown events. In this case, you might want to trust AppKit and update internal counters accordingly, though this is more complex since you'd need to determine which specific buttons are down.
+```suggestion
+    if (appKitMask != 0) {
+        // If we think no buttons are down, but AppKit says some are down, we likely missed a MouseDown.
+        // We trust AppKit and update our counters to match AppKit's state.
+        for (int i = 0; i < 8; i++) {
+            if ((appKitMask & (1 << i)) != 0) {
+                sDepth[i] = 1;
+            } else {
+                sDepth[i] = 0;
+            }
+        }
+        return appKitMask;
+    }
+```",SP,SP,True
+277,These 'thresholds' seem to be in pixel values? Should they be defined in `dp`s then converted to pixels?,RC,RQ,False
+282,"IMHO this refactoring only makes it slightly less readable, not more readable. I'd rather just make the following change (on top of the 1st commit):
+
+```go
+--- a/cmd/micro/micro.go
++++ b/cmd/micro/micro.go
+@@ -243,7 +243,7 @@ func LoadInput(args []string) []*buffer.Buffer {
+ 			buffers = append(buffers, buffer.NewBufferFromStringWithCommand(string(input), filename, btype, command))
+ 		} else {
+ 			// Option 3, just open an empty buffer
+-			buffers = append(buffers, buffer.NewBufferFromStringWithCommand(string(input), filename, btype, command))
++			buffers = append(buffers, buffer.NewBufferFromStringWithCommand("""", filename, btype, command))
+ 		}
+ 	}
+ 
+```
+
+i.e. make the code even more explicit, not less explicit.",RC,SP,False
+294,"```suggestion
+			// Inert effects are currently outroing and will be removed once the transition is finished
+			if ((current.e.f & INERT) === 0) {
+```",RC,RC,True
+306,ditto: using passkeySignIn instead of passkey to avoid `WebAuthn` vs `Passkey` confusion,OB,RC,False
+308,These four lines (506-510) can be deleted since they're an implementation detail anyway.,RC,OB,False
+320,"FYI the type of `fontHeightPoints` is `int`, so there should be no difference in behavior here.",OB,OB,True
+326,I have removed this completely as no longer needed (and replaced by the `showModal` and `hideModal` functions).,AT,AT,True
+332,"Makes sense, I'll update the PR soon.",AK,AK,True
+335,@Dherse could you review the stroking code here? I think you are most familiar with how the transforms work and how arguments to `to_sk_paint` should be configured.,CR,RQ,False
+337,Let's wait until the tables PR is merged (shouldn't take long) and then this can be migrated to `OuterHAlignment`: https://github.com/typst/typst/blob/207a3f4f5cebe3e2cfef2b31c52474f09aed7961/crates/typst/src/layout/align.rs#L324-L333,CR,RC,False

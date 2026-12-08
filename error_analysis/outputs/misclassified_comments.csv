@@ -1,0 +1,768 @@
+run,model,setting,seed,item_id,text,gold,pred,correct,n_words,is_short (<=8 words),is_long (>40 words),multi_sentence (>=3),has_question_mark,has_code_block,has_suggestion_block,has_inline_code,has_url,has_mention,hedging,directive_modal,suggestion_marker,imperative_start,politeness,first_person,mixed_signals (question + directive/suggestion),annotator_disagreement (majority vote),annotator_agreement,annotations,repo_name,pr_number
+TF-IDF+LR,TF-IDF+LR,trained,,8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,RC,False,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,22795
+TF-IDF+LR,TF-IDF+LR,trained,,18,"`url` is not being ignored by rollup currently but would be very easy to add.
+I know it's odd for node code, but I try to keep files ""isomorphic"" (if that really applies here) by using ES6 imports",EX,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=EX(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(Medium),diegomura/react-pdf,457
+TF-IDF+LR,TF-IDF+LR,trained,,40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,SP,False,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),strapi/strapi,23421
+TF-IDF+LR,TF-IDF+LR,trained,,45,"Please add a one-line description of what the variable is for (**see the example below**).
+
+```c++
+int64_t data = 0;       ///< The value/key of the node.
+```
+
+
+__
+[![sema-logo](https://app.semasoftware.com/img/sema-tray-logo.gif)](https://semasoftware.com/gh) &nbsp;**Summary:** :hammer_and_wrench: This code needs a fix&nbsp; | &nbsp;**Tags:** Inelegant",RC,SP,False,44,False,True,True,False,True,False,False,True,False,False,False,False,True,True,False,False,False,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),TheAlgorithms/C-Plus-Plus,1992
+TF-IDF+LR,TF-IDF+LR,trained,,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+TF-IDF+LR,TF-IDF+LR,trained,,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,SP,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+TF-IDF+LR,TF-IDF+LR,trained,,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,OB,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+TF-IDF+LR,TF-IDF+LR,trained,,136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),mindsdb/mindsdb,9639
+TF-IDF+LR,TF-IDF+LR,trained,,141,"Are you doing ""Icon - Button - Path"" instead of ""Icon - Path - Button"" for a reason? I like the latter because it's more consistent with existing UI (path - button).",RQ,SP,False,28,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),utmapp/UTM,712
+TF-IDF+LR,TF-IDF+LR,trained,,143,Consider initializing and setting the default configuration of the provider when the XML element is not present. This removes the need for setting up the default instance on `ContainerCluster` constructor and the need for removing that component in `setDefaultThreadpoolProvider`,RC,EX,False,39,False,False,False,False,False,False,True,False,False,False,False,True,True,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),vespa-engine/vespa,35317
+TF-IDF+LR,TF-IDF+LR,trained,,157,"Different fields depending on whether an API key is used or not? Isn't an API key always required for HIBP? This logic is probably legacy, for back when HIBP had two modes of operation (API key or no API key), but that isn't supported anymore AFAIK.",CN,SP,False,48,False,True,True,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),smicallef/spiderfoot,1155
+TF-IDF+LR,TF-IDF+LR,trained,,202,"The format is always the same, so we can share it:
+
+```c++
+QTextCharFormat highlightFormat;
+highlightFormat.setBackground(Qt::yellow);
+
+QList<QTextEdit::ExtraSelection> extraSelections;
+while (m_textEdit->find(searchString))
+    extraSelections.append({ highlightFormat, m_textEdit->textCursor() });",RC,SP,False,31,False,False,True,False,True,False,False,False,False,False,False,False,False,False,True,False,True,majority,ANN-MR01=RC(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),nuttyartist/notes,240
+TF-IDF+LR,TF-IDF+LR,trained,,214,"Can be changed to:
+```js
+import * as packageJson from './package.json' assert {type: ""json""};
+```
+
+But then the rollup file needs to be excluded from eslint, not sure what the better/nicer solution is
+
+Might be fixable with extra eslint config: https://github.com/eslint/eslint/discussions/15305#discussioncomment-2508948",SP,RC,False,39,False,False,True,False,True,False,False,True,False,True,True,False,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),chartjs/Chart.js,10549
+TF-IDF+LR,TF-IDF+LR,trained,,235,"```suggestion
+        /// Gets the color of the window background.
+        /// Even though this is not a setting yet, it's retrieved from a ""Settings"" class to be aligned with other preview handlers that contain this setting.
+        /// It's possible it can be converted into a setting in the future.
+```",RC,SP,False,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),microsoft/PowerToys,26660
+TF-IDF+LR,TF-IDF+LR,trained,,244,"<img width=""713"" alt=""Screenshot 2025-06-24 at 5 57 14 AM"" src=""https://github.com/user-attachments/assets/3b2784cf-332a-4eef-9254-9d315a2b8ef7"" />
+<img width=""911"" alt=""Screenshot 2025-06-24 at 5 57 30 AM"" src=""https://github.com/user-attachments/assets/916623c1-4210-4113-adb9-580fad564675"" />
+
+In TUI it shows the whole Query as the first user message in expanded view and then just the truncated portion on session list. I think for me it makes more sense to see the whole of the messages in the conversation view. Would add an extra step to need to go and expand any individual message to remember/see what was typed/written vs just scrolling past it.",SP,RC,False,119,False,True,True,False,False,False,False,True,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),humanlayer/humanlayer,238
+TF-IDF+LR,TF-IDF+LR,trained,,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,EX,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+TF-IDF+LR,TF-IDF+LR,trained,,278,FYI This is equivalent to a `::T` return type annotation.,EX,OB,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+TF-IDF+LR,TF-IDF+LR,trained,,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,SP,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+TF-IDF+LR,TF-IDF+LR,trained,,329,Done in https://github.com/creationix/nvm/commit/bc91bc5c1f9ae41b2e4364810312636d02eb0d23.,AT,EX,False,9,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(Medium),nvm-sh/nvm,765
+TF-IDF+LR,TF-IDF+LR,trained,,333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,RC,False,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),google/benchmark,832
+TF-IDF+LR,TF-IDF+LR,trained,,339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),home-assistant/core,161893
+TF-IDF+SVM,TF-IDF+SVM,trained,,8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,RC,False,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,22795
+TF-IDF+SVM,TF-IDF+SVM,trained,,18,"`url` is not being ignored by rollup currently but would be very easy to add.
+I know it's odd for node code, but I try to keep files ""isomorphic"" (if that really applies here) by using ES6 imports",EX,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=EX(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(Medium),diegomura/react-pdf,457
+TF-IDF+SVM,TF-IDF+SVM,trained,,85,"When a scanner error occurs in streaming mode after some chunks have already been sent, returning with c.JSON will mix JSON error responses with the newline-delimited streaming format, potentially confusing clients. Consider sending errors in the same streaming format when prompt.Stream is true, or documenting this edge case behavior.",SP,RC,False,52,False,True,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),danielmiessler/fabric,1940
+TF-IDF+SVM,TF-IDF+SVM,trained,,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+TF-IDF+SVM,TF-IDF+SVM,trained,,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,SP,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+TF-IDF+SVM,TF-IDF+SVM,trained,,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,RC,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+TF-IDF+SVM,TF-IDF+SVM,trained,,136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),mindsdb/mindsdb,9639
+TF-IDF+SVM,TF-IDF+SVM,trained,,141,"Are you doing ""Icon - Button - Path"" instead of ""Icon - Path - Button"" for a reason? I like the latter because it's more consistent with existing UI (path - button).",RQ,RC,False,28,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),utmapp/UTM,712
+TF-IDF+SVM,TF-IDF+SVM,trained,,157,"Different fields depending on whether an API key is used or not? Isn't an API key always required for HIBP? This logic is probably legacy, for back when HIBP had two modes of operation (API key or no API key), but that isn't supported anymore AFAIK.",CN,SP,False,48,False,True,True,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),smicallef/spiderfoot,1155
+TF-IDF+SVM,TF-IDF+SVM,trained,,214,"Can be changed to:
+```js
+import * as packageJson from './package.json' assert {type: ""json""};
+```
+
+But then the rollup file needs to be excluded from eslint, not sure what the better/nicer solution is
+
+Might be fixable with extra eslint config: https://github.com/eslint/eslint/discussions/15305#discussioncomment-2508948",SP,RC,False,39,False,False,True,False,True,False,False,True,False,True,True,False,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),chartjs/Chart.js,10549
+TF-IDF+SVM,TF-IDF+SVM,trained,,244,"<img width=""713"" alt=""Screenshot 2025-06-24 at 5 57 14 AM"" src=""https://github.com/user-attachments/assets/3b2784cf-332a-4eef-9254-9d315a2b8ef7"" />
+<img width=""911"" alt=""Screenshot 2025-06-24 at 5 57 30 AM"" src=""https://github.com/user-attachments/assets/916623c1-4210-4113-adb9-580fad564675"" />
+
+In TUI it shows the whole Query as the first user message in expanded view and then just the truncated portion on session list. I think for me it makes more sense to see the whole of the messages in the conversation view. Would add an extra step to need to go and expand any individual message to remember/see what was typed/written vs just scrolling past it.",SP,RC,False,119,False,True,True,False,False,False,False,True,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),humanlayer/humanlayer,238
+TF-IDF+SVM,TF-IDF+SVM,trained,,261,"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",SP,RC,False,22,False,False,False,False,True,True,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),ggerganov/llama.cpp,18058
+TF-IDF+SVM,TF-IDF+SVM,trained,,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,EX,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+TF-IDF+SVM,TF-IDF+SVM,trained,,278,FYI This is equivalent to a `::T` return type annotation.,EX,RC,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+TF-IDF+SVM,TF-IDF+SVM,trained,,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,SP,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+TF-IDF+SVM,TF-IDF+SVM,trained,,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,SP,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+TF-IDF+SVM,TF-IDF+SVM,trained,,329,Done in https://github.com/creationix/nvm/commit/bc91bc5c1f9ae41b2e4364810312636d02eb0d23.,AT,RC,False,9,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(Medium),nvm-sh/nvm,765
+TF-IDF+SVM,TF-IDF+SVM,trained,,333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,RC,False,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),google/benchmark,832
+TF-IDF+SVM,TF-IDF+SVM,trained,,339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),home-assistant/core,161893
+BERT,BERT,fine-tuned,seed_100,40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,RQ,False,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),strapi/strapi,23421
+BERT,BERT,fine-tuned,seed_100,45,"Please add a one-line description of what the variable is for (**see the example below**).
+
+```c++
+int64_t data = 0;       ///< The value/key of the node.
+```
+
+
+__
+[![sema-logo](https://app.semasoftware.com/img/sema-tray-logo.gif)](https://semasoftware.com/gh) &nbsp;**Summary:** :hammer_and_wrench: This code needs a fix&nbsp; | &nbsp;**Tags:** Inelegant",RC,AK,False,44,False,True,True,False,True,False,False,True,False,False,False,False,True,True,False,False,False,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),TheAlgorithms/C-Plus-Plus,1992
+BERT,BERT,fine-tuned,seed_100,73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,EX,False,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),scikit-learn/scikit-learn,33015
+BERT,BERT,fine-tuned,seed_100,85,"When a scanner error occurs in streaming mode after some chunks have already been sent, returning with c.JSON will mix JSON error responses with the newline-delimited streaming format, potentially confusing clients. Consider sending errors in the same streaming format when prompt.Stream is true, or documenting this edge case behavior.",SP,RC,False,52,False,True,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),danielmiessler/fabric,1940
+BERT,BERT,fine-tuned,seed_100,86,"This still won't work for macOS. To get a persistent bookmark, you need to get it from the helper process, which at this point isn't launched yet.
+
+We can make it so it saves the settings only for iOS (which doesn't have this requirement) but it would be inconsistent with macOS. Or we can refactor the code so it will always call `[self.system accessDataWithBookmark]`.",SP,EX,False,68,False,True,True,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),utmapp/UTM,712
+BERT,BERT,fine-tuned,seed_100,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+BERT,BERT,fine-tuned,seed_100,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,CN,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+BERT,BERT,fine-tuned,seed_100,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,EX,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+BERT,BERT,fine-tuned,seed_100,136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),mindsdb/mindsdb,9639
+BERT,BERT,fine-tuned,seed_100,141,"Are you doing ""Icon - Button - Path"" instead of ""Icon - Path - Button"" for a reason? I like the latter because it's more consistent with existing UI (path - button).",RQ,CN,False,28,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),utmapp/UTM,712
+BERT,BERT,fine-tuned,seed_100,148,"Not sure about this naming, I understand what you mean in the context of this PR but otherwise not sure I would get it personally",CN,AK,False,25,False,False,False,False,False,False,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),strapi/strapi,25028
+BERT,BERT,fine-tuned,seed_100,204,What do we want to do about the batch size? Have it as another input for run_tasks? Add this as a Kwargs param? @borisarzentar @hajdul88,RQ,SP,False,25,False,False,True,True,False,False,False,False,True,False,False,False,False,False,True,False,True,majority,ANN-MR01=CR(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),topoteretes/cognee,1469
+BERT,BERT,fine-tuned,seed_100,210,"Just to be consistent with the rest of the codebase, can you please make this `!= null`?",RC,RQ,False,16,False,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),electron-userland/electron-builder,8741
+BERT,BERT,fine-tuned,seed_100,214,"Can be changed to:
+```js
+import * as packageJson from './package.json' assert {type: ""json""};
+```
+
+But then the rollup file needs to be excluded from eslint, not sure what the better/nicer solution is
+
+Might be fixable with extra eslint config: https://github.com/eslint/eslint/discussions/15305#discussioncomment-2508948",SP,RC,False,39,False,False,True,False,True,False,False,True,False,True,True,False,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),chartjs/Chart.js,10549
+BERT,BERT,fine-tuned,seed_100,255,"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",SP,EX,False,23,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),awslabs/multi-agent-orchestrator,134
+BERT,BERT,fine-tuned,seed_100,261,"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",SP,RC,False,22,False,False,False,False,True,True,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),ggerganov/llama.cpp,18058
+BERT,BERT,fine-tuned,seed_100,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,EX,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+BERT,BERT,fine-tuned,seed_100,278,FYI This is equivalent to a `::T` return type annotation.,EX,RC,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+BERT,BERT,fine-tuned,seed_100,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,RC,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+BERT,BERT,fine-tuned,seed_100,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+BERT,BERT,fine-tuned,seed_100,322,"This was already present, just moved up...",OB,CN,False,7,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=OB(Medium),astral-sh/ruff,22208
+BERT,BERT,fine-tuned,seed_100,329,Done in https://github.com/creationix/nvm/commit/bc91bc5c1f9ae41b2e4364810312636d02eb0d23.,AT,EX,False,9,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(Medium),nvm-sh/nvm,765
+BERT,BERT,fine-tuned,seed_100,333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,EX,False,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),google/benchmark,832
+BERT,BERT,fine-tuned,seed_100,339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),home-assistant/core,161893
+BERT,BERT,fine-tuned,seed_13,8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,RC,False,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,22795
+BERT,BERT,fine-tuned,seed_13,18,"`url` is not being ignored by rollup currently but would be very easy to add.
+I know it's odd for node code, but I try to keep files ""isomorphic"" (if that really applies here) by using ES6 imports",EX,OB,False,39,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=EX(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(Medium),diegomura/react-pdf,457
+BERT,BERT,fine-tuned,seed_13,40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,RQ,False,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),strapi/strapi,23421
+BERT,BERT,fine-tuned,seed_13,73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,RQ,False,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),scikit-learn/scikit-learn,33015
+BERT,BERT,fine-tuned,seed_13,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+BERT,BERT,fine-tuned,seed_13,104,mention the reason why we used `GetNoTouch` function in the code as a comment.,RC,RQ,False,14,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),DiceDB/dice,1447
+BERT,BERT,fine-tuned,seed_13,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,SP,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+BERT,BERT,fine-tuned,seed_13,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,OB,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+BERT,BERT,fine-tuned,seed_13,136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),mindsdb/mindsdb,9639
+BERT,BERT,fine-tuned,seed_13,141,"Are you doing ""Icon - Button - Path"" instead of ""Icon - Path - Button"" for a reason? I like the latter because it's more consistent with existing UI (path - button).",RQ,SP,False,28,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),utmapp/UTM,712
+BERT,BERT,fine-tuned,seed_13,148,"Not sure about this naming, I understand what you mean in the context of this PR but otherwise not sure I would get it personally",CN,RQ,False,25,False,False,False,False,False,False,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),strapi/strapi,25028
+BERT,BERT,fine-tuned,seed_13,153,"""Previously"" won't mean anything once merged, this should be reformulated to not refer to something that won't last",RC,SP,False,20,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),symfony/symfony,61660
+BERT,BERT,fine-tuned,seed_13,184,nit - Delete instead of commenting out,RC,OB,False,6,True,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),mindsdb/mindsdb,10392
+BERT,BERT,fine-tuned,seed_13,210,"Just to be consistent with the rest of the codebase, can you please make this `!= null`?",RC,VF,False,16,False,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),electron-userland/electron-builder,8741
+BERT,BERT,fine-tuned,seed_13,214,"Can be changed to:
+```js
+import * as packageJson from './package.json' assert {type: ""json""};
+```
+
+But then the rollup file needs to be excluded from eslint, not sure what the better/nicer solution is
+
+Might be fixable with extra eslint config: https://github.com/eslint/eslint/discussions/15305#discussioncomment-2508948",SP,RC,False,39,False,False,True,False,True,False,False,True,False,True,True,False,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),chartjs/Chart.js,10549
+BERT,BERT,fine-tuned,seed_13,244,"<img width=""713"" alt=""Screenshot 2025-06-24 at 5 57 14 AM"" src=""https://github.com/user-attachments/assets/3b2784cf-332a-4eef-9254-9d315a2b8ef7"" />
+<img width=""911"" alt=""Screenshot 2025-06-24 at 5 57 30 AM"" src=""https://github.com/user-attachments/assets/916623c1-4210-4113-adb9-580fad564675"" />
+
+In TUI it shows the whole Query as the first user message in expanded view and then just the truncated portion on session list. I think for me it makes more sense to see the whole of the messages in the conversation view. Would add an extra step to need to go and expand any individual message to remember/see what was typed/written vs just scrolling past it.",SP,RQ,False,119,False,True,True,False,False,False,False,True,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),humanlayer/humanlayer,238
+BERT,BERT,fine-tuned,seed_13,261,"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",SP,RC,False,22,False,False,False,False,True,True,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),ggerganov/llama.cpp,18058
+BERT,BERT,fine-tuned,seed_13,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,RQ,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+BERT,BERT,fine-tuned,seed_13,278,FYI This is equivalent to a `::T` return type annotation.,EX,RC,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+BERT,BERT,fine-tuned,seed_13,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,CN,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+BERT,BERT,fine-tuned,seed_13,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+BERT,BERT,fine-tuned,seed_13,322,"This was already present, just moved up...",OB,CN,False,7,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=OB(Medium),astral-sh/ruff,22208
+BERT,BERT,fine-tuned,seed_13,333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,OB,False,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),google/benchmark,832
+BERT,BERT,fine-tuned,seed_13,339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),home-assistant/core,161893
+BERT,BERT,fine-tuned,seed_2024,8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,RC,False,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,22795
+BERT,BERT,fine-tuned,seed_2024,18,"`url` is not being ignored by rollup currently but would be very easy to add.
+I know it's odd for node code, but I try to keep files ""isomorphic"" (if that really applies here) by using ES6 imports",EX,OB,False,39,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=EX(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(Medium),diegomura/react-pdf,457
+BERT,BERT,fine-tuned,seed_2024,40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,RQ,False,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),strapi/strapi,23421
+BERT,BERT,fine-tuned,seed_2024,73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,EX,False,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),scikit-learn/scikit-learn,33015
+BERT,BERT,fine-tuned,seed_2024,85,"When a scanner error occurs in streaming mode after some chunks have already been sent, returning with c.JSON will mix JSON error responses with the newline-delimited streaming format, potentially confusing clients. Consider sending errors in the same streaming format when prompt.Stream is true, or documenting this edge case behavior.",SP,OB,False,52,False,True,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),danielmiessler/fabric,1940
+BERT,BERT,fine-tuned,seed_2024,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+BERT,BERT,fine-tuned,seed_2024,104,mention the reason why we used `GetNoTouch` function in the code as a comment.,RC,RQ,False,14,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),DiceDB/dice,1447
+BERT,BERT,fine-tuned,seed_2024,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,EX,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+BERT,BERT,fine-tuned,seed_2024,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,EX,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+BERT,BERT,fine-tuned,seed_2024,136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),mindsdb/mindsdb,9639
+BERT,BERT,fine-tuned,seed_2024,141,"Are you doing ""Icon - Button - Path"" instead of ""Icon - Path - Button"" for a reason? I like the latter because it's more consistent with existing UI (path - button).",RQ,CN,False,28,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),utmapp/UTM,712
+BERT,BERT,fine-tuned,seed_2024,143,Consider initializing and setting the default configuration of the provider when the XML element is not present. This removes the need for setting up the default instance on `ContainerCluster` constructor and the need for removing that component in `setDefaultThreadpoolProvider`,RC,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,True,True,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),vespa-engine/vespa,35317
+BERT,BERT,fine-tuned,seed_2024,148,"Not sure about this naming, I understand what you mean in the context of this PR but otherwise not sure I would get it personally",CN,EX,False,25,False,False,False,False,False,False,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),strapi/strapi,25028
+BERT,BERT,fine-tuned,seed_2024,153,"""Previously"" won't mean anything once merged, this should be reformulated to not refer to something that won't last",RC,OB,False,20,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),symfony/symfony,61660
+BERT,BERT,fine-tuned,seed_2024,204,What do we want to do about the batch size? Have it as another input for run_tasks? Add this as a Kwargs param? @borisarzentar @hajdul88,RQ,CR,False,25,False,False,True,True,False,False,False,False,True,False,False,False,False,False,True,False,True,majority,ANN-MR01=CR(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),topoteretes/cognee,1469
+BERT,BERT,fine-tuned,seed_2024,210,"Just to be consistent with the rest of the codebase, can you please make this `!= null`?",RC,RQ,False,16,False,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),electron-userland/electron-builder,8741
+BERT,BERT,fine-tuned,seed_2024,214,"Can be changed to:
+```js
+import * as packageJson from './package.json' assert {type: ""json""};
+```
+
+But then the rollup file needs to be excluded from eslint, not sure what the better/nicer solution is
+
+Might be fixable with extra eslint config: https://github.com/eslint/eslint/discussions/15305#discussioncomment-2508948",SP,RC,False,39,False,False,True,False,True,False,False,True,False,True,True,False,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),chartjs/Chart.js,10549
+BERT,BERT,fine-tuned,seed_2024,244,"<img width=""713"" alt=""Screenshot 2025-06-24 at 5 57 14 AM"" src=""https://github.com/user-attachments/assets/3b2784cf-332a-4eef-9254-9d315a2b8ef7"" />
+<img width=""911"" alt=""Screenshot 2025-06-24 at 5 57 30 AM"" src=""https://github.com/user-attachments/assets/916623c1-4210-4113-adb9-580fad564675"" />
+
+In TUI it shows the whole Query as the first user message in expanded view and then just the truncated portion on session list. I think for me it makes more sense to see the whole of the messages in the conversation view. Would add an extra step to need to go and expand any individual message to remember/see what was typed/written vs just scrolling past it.",SP,EX,False,119,False,True,True,False,False,False,False,True,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),humanlayer/humanlayer,238
+BERT,BERT,fine-tuned,seed_2024,255,"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",SP,CN,False,23,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),awslabs/multi-agent-orchestrator,134
+BERT,BERT,fine-tuned,seed_2024,261,"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",SP,RC,False,22,False,False,False,False,True,True,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),ggerganov/llama.cpp,18058
+BERT,BERT,fine-tuned,seed_2024,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,RQ,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+BERT,BERT,fine-tuned,seed_2024,278,FYI This is equivalent to a `::T` return type annotation.,EX,OB,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+BERT,BERT,fine-tuned,seed_2024,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,CN,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+BERT,BERT,fine-tuned,seed_2024,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+BERT,BERT,fine-tuned,seed_2024,322,"This was already present, just moved up...",OB,CN,False,7,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=OB(Medium),astral-sh/ruff,22208
+BERT,BERT,fine-tuned,seed_2024,329,Done in https://github.com/creationix/nvm/commit/bc91bc5c1f9ae41b2e4364810312636d02eb0d23.,AT,RQ,False,9,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(Medium),nvm-sh/nvm,765
+BERT,BERT,fine-tuned,seed_2024,333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,EX,False,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),google/benchmark,832
+BERT,BERT,fine-tuned,seed_2024,339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),home-assistant/core,161893
+BERT,BERT,fine-tuned,seed_42,40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,SP,False,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),strapi/strapi,23421
+BERT,BERT,fine-tuned,seed_42,73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,EX,False,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),scikit-learn/scikit-learn,33015
+BERT,BERT,fine-tuned,seed_42,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+BERT,BERT,fine-tuned,seed_42,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,CN,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+BERT,BERT,fine-tuned,seed_42,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,OB,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+BERT,BERT,fine-tuned,seed_42,136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),mindsdb/mindsdb,9639
+BERT,BERT,fine-tuned,seed_42,141,"Are you doing ""Icon - Button - Path"" instead of ""Icon - Path - Button"" for a reason? I like the latter because it's more consistent with existing UI (path - button).",RQ,CN,False,28,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),utmapp/UTM,712
+BERT,BERT,fine-tuned,seed_42,148,"Not sure about this naming, I understand what you mean in the context of this PR but otherwise not sure I would get it personally",CN,RQ,False,25,False,False,False,False,False,False,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),strapi/strapi,25028
+BERT,BERT,fine-tuned,seed_42,153,"""Previously"" won't mean anything once merged, this should be reformulated to not refer to something that won't last",RC,EX,False,20,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),symfony/symfony,61660
+BERT,BERT,fine-tuned,seed_42,184,nit - Delete instead of commenting out,RC,SP,False,6,True,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),mindsdb/mindsdb,10392
+BERT,BERT,fine-tuned,seed_42,210,"Just to be consistent with the rest of the codebase, can you please make this `!= null`?",RC,RQ,False,16,False,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),electron-userland/electron-builder,8741
+BERT,BERT,fine-tuned,seed_42,244,"<img width=""713"" alt=""Screenshot 2025-06-24 at 5 57 14 AM"" src=""https://github.com/user-attachments/assets/3b2784cf-332a-4eef-9254-9d315a2b8ef7"" />
+<img width=""911"" alt=""Screenshot 2025-06-24 at 5 57 30 AM"" src=""https://github.com/user-attachments/assets/916623c1-4210-4113-adb9-580fad564675"" />
+
+In TUI it shows the whole Query as the first user message in expanded view and then just the truncated portion on session list. I think for me it makes more sense to see the whole of the messages in the conversation view. Would add an extra step to need to go and expand any individual message to remember/see what was typed/written vs just scrolling past it.",SP,OB,False,119,False,True,True,False,False,False,False,True,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),humanlayer/humanlayer,238
+BERT,BERT,fine-tuned,seed_42,255,"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",SP,EX,False,23,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),awslabs/multi-agent-orchestrator,134
+BERT,BERT,fine-tuned,seed_42,261,"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",SP,RC,False,22,False,False,False,False,True,True,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),ggerganov/llama.cpp,18058
+BERT,BERT,fine-tuned,seed_42,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,EX,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+BERT,BERT,fine-tuned,seed_42,278,FYI This is equivalent to a `::T` return type annotation.,EX,OB,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+BERT,BERT,fine-tuned,seed_42,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,EX,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+BERT,BERT,fine-tuned,seed_42,322,"This was already present, just moved up...",OB,CN,False,7,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=OB(Medium),astral-sh/ruff,22208
+BERT,BERT,fine-tuned,seed_42,329,Done in https://github.com/creationix/nvm/commit/bc91bc5c1f9ae41b2e4364810312636d02eb0d23.,AT,EX,False,9,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(Medium),nvm-sh/nvm,765
+BERT,BERT,fine-tuned,seed_42,333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,EX,False,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),google/benchmark,832
+BERT,BERT,fine-tuned,seed_42,339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),home-assistant/core,161893
+BERT,BERT,fine-tuned,seed_87,18,"`url` is not being ignored by rollup currently but would be very easy to add.
+I know it's odd for node code, but I try to keep files ""isomorphic"" (if that really applies here) by using ES6 imports",EX,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=EX(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(Medium),diegomura/react-pdf,457
+BERT,BERT,fine-tuned,seed_87,40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,SP,False,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),strapi/strapi,23421
+BERT,BERT,fine-tuned,seed_87,73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,EX,False,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),scikit-learn/scikit-learn,33015
+BERT,BERT,fine-tuned,seed_87,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+BERT,BERT,fine-tuned,seed_87,103,"```suggestion
+   * in which case, the actual time usually does not have to be precise. For frame accurate seeking, use the [`currentTime`](#currenttime) property.
+```
+Let's need to add those pauses in the above so that the natural flow of readability is maintained.",RC,SP,False,19,False,False,False,False,True,True,False,False,False,False,True,False,True,False,False,False,False,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),expo/expo,33704
+BERT,BERT,fine-tuned,seed_87,104,mention the reason why we used `GetNoTouch` function in the code as a comment.,RC,CR,False,14,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),DiceDB/dice,1447
+BERT,BERT,fine-tuned,seed_87,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,CN,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+BERT,BERT,fine-tuned,seed_87,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,RC,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+BERT,BERT,fine-tuned,seed_87,136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),mindsdb/mindsdb,9639
+BERT,BERT,fine-tuned,seed_87,143,Consider initializing and setting the default configuration of the provider when the XML element is not present. This removes the need for setting up the default instance on `ContainerCluster` constructor and the need for removing that component in `setDefaultThreadpoolProvider`,RC,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,True,True,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),vespa-engine/vespa,35317
+BERT,BERT,fine-tuned,seed_87,148,"Not sure about this naming, I understand what you mean in the context of this PR but otherwise not sure I would get it personally",CN,AK,False,25,False,False,False,False,False,False,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),strapi/strapi,25028
+BERT,BERT,fine-tuned,seed_87,153,"""Previously"" won't mean anything once merged, this should be reformulated to not refer to something that won't last",RC,OB,False,20,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),symfony/symfony,61660
+BERT,BERT,fine-tuned,seed_87,157,"Different fields depending on whether an API key is used or not? Isn't an API key always required for HIBP? This logic is probably legacy, for back when HIBP had two modes of operation (API key or no API key), but that isn't supported anymore AFAIK.",CN,RQ,False,48,False,True,True,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),smicallef/spiderfoot,1155
+BERT,BERT,fine-tuned,seed_87,202,"The format is always the same, so we can share it:
+
+```c++
+QTextCharFormat highlightFormat;
+highlightFormat.setBackground(Qt::yellow);
+
+QList<QTextEdit::ExtraSelection> extraSelections;
+while (m_textEdit->find(searchString))
+    extraSelections.append({ highlightFormat, m_textEdit->textCursor() });",RC,SP,False,31,False,False,True,False,True,False,False,False,False,False,False,False,False,False,True,False,True,majority,ANN-MR01=RC(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),nuttyartist/notes,240
+BERT,BERT,fine-tuned,seed_87,204,What do we want to do about the batch size? Have it as another input for run_tasks? Add this as a Kwargs param? @borisarzentar @hajdul88,RQ,VF,False,25,False,False,True,True,False,False,False,False,True,False,False,False,False,False,True,False,True,majority,ANN-MR01=CR(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),topoteretes/cognee,1469
+BERT,BERT,fine-tuned,seed_87,210,"Just to be consistent with the rest of the codebase, can you please make this `!= null`?",RC,VF,False,16,False,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),electron-userland/electron-builder,8741
+BERT,BERT,fine-tuned,seed_87,214,"Can be changed to:
+```js
+import * as packageJson from './package.json' assert {type: ""json""};
+```
+
+But then the rollup file needs to be excluded from eslint, not sure what the better/nicer solution is
+
+Might be fixable with extra eslint config: https://github.com/eslint/eslint/discussions/15305#discussioncomment-2508948",SP,RC,False,39,False,False,True,False,True,False,False,True,False,True,True,False,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),chartjs/Chart.js,10549
+BERT,BERT,fine-tuned,seed_87,255,"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",SP,EX,False,23,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),awslabs/multi-agent-orchestrator,134
+BERT,BERT,fine-tuned,seed_87,261,"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",SP,RC,False,22,False,False,False,False,True,True,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),ggerganov/llama.cpp,18058
+BERT,BERT,fine-tuned,seed_87,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,EX,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+BERT,BERT,fine-tuned,seed_87,278,FYI This is equivalent to a `::T` return type annotation.,EX,OB,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+BERT,BERT,fine-tuned,seed_87,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,SP,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+BERT,BERT,fine-tuned,seed_87,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+BERT,BERT,fine-tuned,seed_87,322,"This was already present, just moved up...",OB,CN,False,7,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=OB(Medium),astral-sh/ruff,22208
+BERT,BERT,fine-tuned,seed_87,329,Done in https://github.com/creationix/nvm/commit/bc91bc5c1f9ae41b2e4364810312636d02eb0d23.,AT,EX,False,9,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(Medium),nvm-sh/nvm,765
+BERT,BERT,fine-tuned,seed_87,333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,EX,False,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),google/benchmark,832
+BERT,BERT,fine-tuned,seed_87,339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),home-assistant/core,161893
+CodeBERT,CodeBERT,fine-tuned,seed_100,8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,RC,False,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,22795
+CodeBERT,CodeBERT,fine-tuned,seed_100,40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,RQ,False,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),strapi/strapi,23421
+CodeBERT,CodeBERT,fine-tuned,seed_100,73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,CN,False,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),scikit-learn/scikit-learn,33015
+CodeBERT,CodeBERT,fine-tuned,seed_100,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+CodeBERT,CodeBERT,fine-tuned,seed_100,103,"```suggestion
+   * in which case, the actual time usually does not have to be precise. For frame accurate seeking, use the [`currentTime`](#currenttime) property.
+```
+Let's need to add those pauses in the above so that the natural flow of readability is maintained.",RC,SP,False,19,False,False,False,False,True,True,False,False,False,False,True,False,True,False,False,False,False,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),expo/expo,33704
+CodeBERT,CodeBERT,fine-tuned,seed_100,104,mention the reason why we used `GetNoTouch` function in the code as a comment.,RC,EX,False,14,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),DiceDB/dice,1447
+CodeBERT,CodeBERT,fine-tuned,seed_100,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,CN,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+CodeBERT,CodeBERT,fine-tuned,seed_100,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,EX,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+CodeBERT,CodeBERT,fine-tuned,seed_100,141,"Are you doing ""Icon - Button - Path"" instead of ""Icon - Path - Button"" for a reason? I like the latter because it's more consistent with existing UI (path - button).",RQ,CN,False,28,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),utmapp/UTM,712
+CodeBERT,CodeBERT,fine-tuned,seed_100,143,Consider initializing and setting the default configuration of the provider when the XML element is not present. This removes the need for setting up the default instance on `ContainerCluster` constructor and the need for removing that component in `setDefaultThreadpoolProvider`,RC,EX,False,39,False,False,False,False,False,False,True,False,False,False,False,True,True,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),vespa-engine/vespa,35317
+CodeBERT,CodeBERT,fine-tuned,seed_100,148,"Not sure about this naming, I understand what you mean in the context of this PR but otherwise not sure I would get it personally",CN,RQ,False,25,False,False,False,False,False,False,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),strapi/strapi,25028
+CodeBERT,CodeBERT,fine-tuned,seed_100,153,"""Previously"" won't mean anything once merged, this should be reformulated to not refer to something that won't last",RC,OB,False,20,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),symfony/symfony,61660
+CodeBERT,CodeBERT,fine-tuned,seed_100,160,You'll need to wire in context into this method and use that for logger `klog.FromContext(ctx).V(4).Info(...` or drop that line.,RC,EX,False,25,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),kubernetes/kubernetes,136812
+CodeBERT,CodeBERT,fine-tuned,seed_100,184,nit - Delete instead of commenting out,RC,SP,False,6,True,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),mindsdb/mindsdb,10392
+CodeBERT,CodeBERT,fine-tuned,seed_100,210,"Just to be consistent with the rest of the codebase, can you please make this `!= null`?",RC,SP,False,16,False,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),electron-userland/electron-builder,8741
+CodeBERT,CodeBERT,fine-tuned,seed_100,214,"Can be changed to:
+```js
+import * as packageJson from './package.json' assert {type: ""json""};
+```
+
+But then the rollup file needs to be excluded from eslint, not sure what the better/nicer solution is
+
+Might be fixable with extra eslint config: https://github.com/eslint/eslint/discussions/15305#discussioncomment-2508948",SP,RC,False,39,False,False,True,False,True,False,False,True,False,True,True,False,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),chartjs/Chart.js,10549
+CodeBERT,CodeBERT,fine-tuned,seed_100,255,"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",SP,EX,False,23,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),awslabs/multi-agent-orchestrator,134
+CodeBERT,CodeBERT,fine-tuned,seed_100,261,"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",SP,RC,False,22,False,False,False,False,True,True,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),ggerganov/llama.cpp,18058
+CodeBERT,CodeBERT,fine-tuned,seed_100,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,EX,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+CodeBERT,CodeBERT,fine-tuned,seed_100,278,FYI This is equivalent to a `::T` return type annotation.,EX,SP,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+CodeBERT,CodeBERT,fine-tuned,seed_100,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,CN,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+CodeBERT,CodeBERT,fine-tuned,seed_100,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+CodeBERT,CodeBERT,fine-tuned,seed_100,329,Done in https://github.com/creationix/nvm/commit/bc91bc5c1f9ae41b2e4364810312636d02eb0d23.,AT,EX,False,9,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(Medium),nvm-sh/nvm,765
+CodeBERT,CodeBERT,fine-tuned,seed_100,333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,EX,False,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),google/benchmark,832
+CodeBERT,CodeBERT,fine-tuned,seed_100,339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),home-assistant/core,161893
+CodeBERT,CodeBERT,fine-tuned,seed_13,8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,RC,False,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,22795
+CodeBERT,CodeBERT,fine-tuned,seed_13,32,"The `useI18n` import and `t` constant are defined but never used in this component. The template uses `$t()` directly instead. Consider removing these unused imports to keep the code clean.
+
+```typescript
+// Remove these lines:
+import {useI18n} from 'vue-i18n'
+
+const {t} = useI18n()
+```
+```suggestion
+
+
+const route = useRoute()
+```",RC,SP,False,30,False,False,True,False,True,True,True,False,False,False,False,True,False,False,False,False,True,majority,ANN-MR01=RC(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),moeru-ai/airi,739
+CodeBERT,CodeBERT,fine-tuned,seed_13,40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,SP,False,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),strapi/strapi,23421
+CodeBERT,CodeBERT,fine-tuned,seed_13,85,"When a scanner error occurs in streaming mode after some chunks have already been sent, returning with c.JSON will mix JSON error responses with the newline-delimited streaming format, potentially confusing clients. Consider sending errors in the same streaming format when prompt.Stream is true, or documenting this edge case behavior.",SP,CN,False,52,False,True,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),danielmiessler/fabric,1940
+CodeBERT,CodeBERT,fine-tuned,seed_13,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+CodeBERT,CodeBERT,fine-tuned,seed_13,104,mention the reason why we used `GetNoTouch` function in the code as a comment.,RC,EX,False,14,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),DiceDB/dice,1447
+CodeBERT,CodeBERT,fine-tuned,seed_13,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,RQ,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+CodeBERT,CodeBERT,fine-tuned,seed_13,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,SP,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+CodeBERT,CodeBERT,fine-tuned,seed_13,136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),mindsdb/mindsdb,9639
+CodeBERT,CodeBERT,fine-tuned,seed_13,141,"Are you doing ""Icon - Button - Path"" instead of ""Icon - Path - Button"" for a reason? I like the latter because it's more consistent with existing UI (path - button).",RQ,SP,False,28,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),utmapp/UTM,712
+CodeBERT,CodeBERT,fine-tuned,seed_13,143,Consider initializing and setting the default configuration of the provider when the XML element is not present. This removes the need for setting up the default instance on `ContainerCluster` constructor and the need for removing that component in `setDefaultThreadpoolProvider`,RC,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,True,True,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),vespa-engine/vespa,35317
+CodeBERT,CodeBERT,fine-tuned,seed_13,153,"""Previously"" won't mean anything once merged, this should be reformulated to not refer to something that won't last",RC,OB,False,20,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),symfony/symfony,61660
+CodeBERT,CodeBERT,fine-tuned,seed_13,157,"Different fields depending on whether an API key is used or not? Isn't an API key always required for HIBP? This logic is probably legacy, for back when HIBP had two modes of operation (API key or no API key), but that isn't supported anymore AFAIK.",CN,RQ,False,48,False,True,True,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),smicallef/spiderfoot,1155
+CodeBERT,CodeBERT,fine-tuned,seed_13,184,nit - Delete instead of commenting out,RC,SP,False,6,True,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),mindsdb/mindsdb,10392
+CodeBERT,CodeBERT,fine-tuned,seed_13,191,"```suggestion
+ * const array = [
+ *   { category: 'fruit', name: 'apple' },
+ *   { category: 'fruit', name: 'banana' },
+ *   { category: 'vegetable', name: 'carrot' },
+ * ];
+ * uniqBy(array, item => item.category).length
+ * // 2
+```",RC,SP,False,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),toss/es-toolkit,410
+CodeBERT,CodeBERT,fine-tuned,seed_13,210,"Just to be consistent with the rest of the codebase, can you please make this `!= null`?",RC,SP,False,16,False,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),electron-userland/electron-builder,8741
+CodeBERT,CodeBERT,fine-tuned,seed_13,235,"```suggestion
+        /// Gets the color of the window background.
+        /// Even though this is not a setting yet, it's retrieved from a ""Settings"" class to be aligned with other preview handlers that contain this setting.
+        /// It's possible it can be converted into a setting in the future.
+```",RC,SP,False,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),microsoft/PowerToys,26660
+CodeBERT,CodeBERT,fine-tuned,seed_13,255,"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",SP,CN,False,23,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),awslabs/multi-agent-orchestrator,134
+CodeBERT,CodeBERT,fine-tuned,seed_13,261,"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",SP,RC,False,22,False,False,False,False,True,True,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),ggerganov/llama.cpp,18058
+CodeBERT,CodeBERT,fine-tuned,seed_13,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,EX,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+CodeBERT,CodeBERT,fine-tuned,seed_13,278,FYI This is equivalent to a `::T` return type annotation.,EX,OB,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+CodeBERT,CodeBERT,fine-tuned,seed_13,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,CN,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+CodeBERT,CodeBERT,fine-tuned,seed_13,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+CodeBERT,CodeBERT,fine-tuned,seed_13,322,"This was already present, just moved up...",OB,CN,False,7,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=OB(Medium),astral-sh/ruff,22208
+CodeBERT,CodeBERT,fine-tuned,seed_13,333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,EX,False,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),google/benchmark,832
+CodeBERT,CodeBERT,fine-tuned,seed_13,339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),home-assistant/core,161893
+CodeBERT,CodeBERT,fine-tuned,seed_2024,8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,RC,False,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,22795
+CodeBERT,CodeBERT,fine-tuned,seed_2024,18,"`url` is not being ignored by rollup currently but would be very easy to add.
+I know it's odd for node code, but I try to keep files ""isomorphic"" (if that really applies here) by using ES6 imports",EX,CN,False,39,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=EX(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(Medium),diegomura/react-pdf,457
+CodeBERT,CodeBERT,fine-tuned,seed_2024,40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,SP,False,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),strapi/strapi,23421
+CodeBERT,CodeBERT,fine-tuned,seed_2024,73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,CN,False,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),scikit-learn/scikit-learn,33015
+CodeBERT,CodeBERT,fine-tuned,seed_2024,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+CodeBERT,CodeBERT,fine-tuned,seed_2024,104,mention the reason why we used `GetNoTouch` function in the code as a comment.,RC,EX,False,14,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),DiceDB/dice,1447
+CodeBERT,CodeBERT,fine-tuned,seed_2024,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,RQ,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+CodeBERT,CodeBERT,fine-tuned,seed_2024,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,SP,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+CodeBERT,CodeBERT,fine-tuned,seed_2024,136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),mindsdb/mindsdb,9639
+CodeBERT,CodeBERT,fine-tuned,seed_2024,141,"Are you doing ""Icon - Button - Path"" instead of ""Icon - Path - Button"" for a reason? I like the latter because it's more consistent with existing UI (path - button).",RQ,SP,False,28,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),utmapp/UTM,712
+CodeBERT,CodeBERT,fine-tuned,seed_2024,143,Consider initializing and setting the default configuration of the provider when the XML element is not present. This removes the need for setting up the default instance on `ContainerCluster` constructor and the need for removing that component in `setDefaultThreadpoolProvider`,RC,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,True,True,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),vespa-engine/vespa,35317
+CodeBERT,CodeBERT,fine-tuned,seed_2024,153,"""Previously"" won't mean anything once merged, this should be reformulated to not refer to something that won't last",RC,OB,False,20,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),symfony/symfony,61660
+CodeBERT,CodeBERT,fine-tuned,seed_2024,157,"Different fields depending on whether an API key is used or not? Isn't an API key always required for HIBP? This logic is probably legacy, for back when HIBP had two modes of operation (API key or no API key), but that isn't supported anymore AFAIK.",CN,RQ,False,48,False,True,True,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),smicallef/spiderfoot,1155
+CodeBERT,CodeBERT,fine-tuned,seed_2024,210,"Just to be consistent with the rest of the codebase, can you please make this `!= null`?",RC,SP,False,16,False,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),electron-userland/electron-builder,8741
+CodeBERT,CodeBERT,fine-tuned,seed_2024,255,"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",SP,EX,False,23,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),awslabs/multi-agent-orchestrator,134
+CodeBERT,CodeBERT,fine-tuned,seed_2024,261,"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",SP,RC,False,22,False,False,False,False,True,True,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),ggerganov/llama.cpp,18058
+CodeBERT,CodeBERT,fine-tuned,seed_2024,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,EX,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+CodeBERT,CodeBERT,fine-tuned,seed_2024,278,FYI This is equivalent to a `::T` return type annotation.,EX,RC,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+CodeBERT,CodeBERT,fine-tuned,seed_2024,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,CN,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+CodeBERT,CodeBERT,fine-tuned,seed_2024,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+CodeBERT,CodeBERT,fine-tuned,seed_2024,333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,OB,False,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),google/benchmark,832
+CodeBERT,CodeBERT,fine-tuned,seed_2024,339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),home-assistant/core,161893
+CodeBERT,CodeBERT,fine-tuned,seed_42,8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,RC,False,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,22795
+CodeBERT,CodeBERT,fine-tuned,seed_42,18,"`url` is not being ignored by rollup currently but would be very easy to add.
+I know it's odd for node code, but I try to keep files ""isomorphic"" (if that really applies here) by using ES6 imports",EX,CN,False,39,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=EX(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(Medium),diegomura/react-pdf,457
+CodeBERT,CodeBERT,fine-tuned,seed_42,40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,RQ,False,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),strapi/strapi,23421
+CodeBERT,CodeBERT,fine-tuned,seed_42,73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,CN,False,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),scikit-learn/scikit-learn,33015
+CodeBERT,CodeBERT,fine-tuned,seed_42,85,"When a scanner error occurs in streaming mode after some chunks have already been sent, returning with c.JSON will mix JSON error responses with the newline-delimited streaming format, potentially confusing clients. Consider sending errors in the same streaming format when prompt.Stream is true, or documenting this edge case behavior.",SP,OB,False,52,False,True,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),danielmiessler/fabric,1940
+CodeBERT,CodeBERT,fine-tuned,seed_42,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+CodeBERT,CodeBERT,fine-tuned,seed_42,104,mention the reason why we used `GetNoTouch` function in the code as a comment.,RC,AT,False,14,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),DiceDB/dice,1447
+CodeBERT,CodeBERT,fine-tuned,seed_42,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,RQ,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+CodeBERT,CodeBERT,fine-tuned,seed_42,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,SP,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+CodeBERT,CodeBERT,fine-tuned,seed_42,136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),mindsdb/mindsdb,9639
+CodeBERT,CodeBERT,fine-tuned,seed_42,157,"Different fields depending on whether an API key is used or not? Isn't an API key always required for HIBP? This logic is probably legacy, for back when HIBP had two modes of operation (API key or no API key), but that isn't supported anymore AFAIK.",CN,RQ,False,48,False,True,True,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),smicallef/spiderfoot,1155
+CodeBERT,CodeBERT,fine-tuned,seed_42,210,"Just to be consistent with the rest of the codebase, can you please make this `!= null`?",RC,RQ,False,16,False,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),electron-userland/electron-builder,8741
+CodeBERT,CodeBERT,fine-tuned,seed_42,214,"Can be changed to:
+```js
+import * as packageJson from './package.json' assert {type: ""json""};
+```
+
+But then the rollup file needs to be excluded from eslint, not sure what the better/nicer solution is
+
+Might be fixable with extra eslint config: https://github.com/eslint/eslint/discussions/15305#discussioncomment-2508948",SP,RC,False,39,False,False,True,False,True,False,False,True,False,True,True,False,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),chartjs/Chart.js,10549
+CodeBERT,CodeBERT,fine-tuned,seed_42,255,"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",SP,EX,False,23,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),awslabs/multi-agent-orchestrator,134
+CodeBERT,CodeBERT,fine-tuned,seed_42,261,"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",SP,RC,False,22,False,False,False,False,True,True,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),ggerganov/llama.cpp,18058
+CodeBERT,CodeBERT,fine-tuned,seed_42,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,EX,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+CodeBERT,CodeBERT,fine-tuned,seed_42,278,FYI This is equivalent to a `::T` return type annotation.,EX,OB,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+CodeBERT,CodeBERT,fine-tuned,seed_42,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,CN,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+CodeBERT,CodeBERT,fine-tuned,seed_42,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+CodeBERT,CodeBERT,fine-tuned,seed_42,322,"This was already present, just moved up...",OB,SP,False,7,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=OB(Medium),astral-sh/ruff,22208
+CodeBERT,CodeBERT,fine-tuned,seed_42,329,Done in https://github.com/creationix/nvm/commit/bc91bc5c1f9ae41b2e4364810312636d02eb0d23.,AT,EX,False,9,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(Medium),nvm-sh/nvm,765
+CodeBERT,CodeBERT,fine-tuned,seed_42,333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,OB,False,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),google/benchmark,832
+CodeBERT,CodeBERT,fine-tuned,seed_42,339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),home-assistant/core,161893
+CodeBERT,CodeBERT,fine-tuned,seed_87,8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,RC,False,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,22795
+CodeBERT,CodeBERT,fine-tuned,seed_87,40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,RQ,False,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),strapi/strapi,23421
+CodeBERT,CodeBERT,fine-tuned,seed_87,73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,CN,False,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),scikit-learn/scikit-learn,33015
+CodeBERT,CodeBERT,fine-tuned,seed_87,85,"When a scanner error occurs in streaming mode after some chunks have already been sent, returning with c.JSON will mix JSON error responses with the newline-delimited streaming format, potentially confusing clients. Consider sending errors in the same streaming format when prompt.Stream is true, or documenting this edge case behavior.",SP,CN,False,52,False,True,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),danielmiessler/fabric,1940
+CodeBERT,CodeBERT,fine-tuned,seed_87,86,"This still won't work for macOS. To get a persistent bookmark, you need to get it from the helper process, which at this point isn't launched yet.
+
+We can make it so it saves the settings only for iOS (which doesn't have this requirement) but it would be inconsistent with macOS. Or we can refactor the code so it will always call `[self.system accessDataWithBookmark]`.",SP,CN,False,68,False,True,True,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),utmapp/UTM,712
+CodeBERT,CodeBERT,fine-tuned,seed_87,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RQ,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+CodeBERT,CodeBERT,fine-tuned,seed_87,104,mention the reason why we used `GetNoTouch` function in the code as a comment.,RC,EX,False,14,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),DiceDB/dice,1447
+CodeBERT,CodeBERT,fine-tuned,seed_87,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,RQ,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+CodeBERT,CodeBERT,fine-tuned,seed_87,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,RC,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+CodeBERT,CodeBERT,fine-tuned,seed_87,136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),mindsdb/mindsdb,9639
+CodeBERT,CodeBERT,fine-tuned,seed_87,141,"Are you doing ""Icon - Button - Path"" instead of ""Icon - Path - Button"" for a reason? I like the latter because it's more consistent with existing UI (path - button).",RQ,SP,False,28,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),utmapp/UTM,712
+CodeBERT,CodeBERT,fine-tuned,seed_87,157,"Different fields depending on whether an API key is used or not? Isn't an API key always required for HIBP? This logic is probably legacy, for back when HIBP had two modes of operation (API key or no API key), but that isn't supported anymore AFAIK.",CN,RQ,False,48,False,True,True,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),smicallef/spiderfoot,1155
+CodeBERT,CodeBERT,fine-tuned,seed_87,210,"Just to be consistent with the rest of the codebase, can you please make this `!= null`?",RC,SP,False,16,False,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),electron-userland/electron-builder,8741
+CodeBERT,CodeBERT,fine-tuned,seed_87,214,"Can be changed to:
+```js
+import * as packageJson from './package.json' assert {type: ""json""};
+```
+
+But then the rollup file needs to be excluded from eslint, not sure what the better/nicer solution is
+
+Might be fixable with extra eslint config: https://github.com/eslint/eslint/discussions/15305#discussioncomment-2508948",SP,RC,False,39,False,False,True,False,True,False,False,True,False,True,True,False,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),chartjs/Chart.js,10549
+CodeBERT,CodeBERT,fine-tuned,seed_87,255,"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",SP,EX,False,23,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),awslabs/multi-agent-orchestrator,134
+CodeBERT,CodeBERT,fine-tuned,seed_87,261,"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",SP,RC,False,22,False,False,False,False,True,True,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),ggerganov/llama.cpp,18058
+CodeBERT,CodeBERT,fine-tuned,seed_87,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,EX,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+CodeBERT,CodeBERT,fine-tuned,seed_87,278,FYI This is equivalent to a `::T` return type annotation.,EX,RC,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+CodeBERT,CodeBERT,fine-tuned,seed_87,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,CN,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+CodeBERT,CodeBERT,fine-tuned,seed_87,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+CodeBERT,CodeBERT,fine-tuned,seed_87,322,"This was already present, just moved up...",OB,CN,False,7,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=OB(Medium),astral-sh/ruff,22208
+CodeBERT,CodeBERT,fine-tuned,seed_87,329,Done in https://github.com/creationix/nvm/commit/bc91bc5c1f9ae41b2e4364810312636d02eb0d23.,AT,EX,False,9,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(Medium),nvm-sh/nvm,765
+CodeBERT,CodeBERT,fine-tuned,seed_87,333,I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,AK,RC,False,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),google/benchmark,832
+CodeBERT,CodeBERT,fine-tuned,seed_87,339,"Keep for a follow-up PR
+```suggestion
+```",CR,RC,False,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),home-assistant/core,161893
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,RC,False,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,22795
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,CN,False,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),scikit-learn/scikit-learn,33015
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,85,"When a scanner error occurs in streaming mode after some chunks have already been sent, returning with c.JSON will mix JSON error responses with the newline-delimited streaming format, potentially confusing clients. Consider sending errors in the same streaming format when prompt.Stream is true, or documenting this edge case behavior.",SP,CN,False,52,False,True,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),danielmiessler/fabric,1940
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,86,"This still won't work for macOS. To get a persistent bookmark, you need to get it from the helper process, which at this point isn't launched yet.
+
+We can make it so it saves the settings only for iOS (which doesn't have this requirement) but it would be inconsistent with macOS. Or we can refactor the code so it will always call `[self.system accessDataWithBookmark]`.",SP,EX,False,68,False,True,True,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),utmapp/UTM,712
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,89,Can't we do this in one summary `DPI Preview`? and list them?,SP,RC,False,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),lucide-icons/lucide,3048
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,104,mention the reason why we used `GetNoTouch` function in the code as a comment.,RC,EX,False,14,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),DiceDB/dice,1447
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,CN,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,RC,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,143,Consider initializing and setting the default configuration of the provider when the XML element is not present. This removes the need for setting up the default instance on `ContainerCluster` constructor and the need for removing that component in `setDefaultThreadpoolProvider`,RC,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,True,True,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),vespa-engine/vespa,35317
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,148,"Not sure about this naming, I understand what you mean in the context of this PR but otherwise not sure I would get it personally",CN,RQ,False,25,False,False,False,False,False,False,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),strapi/strapi,25028
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,202,"The format is always the same, so we can share it:
+
+```c++
+QTextCharFormat highlightFormat;
+highlightFormat.setBackground(Qt::yellow);
+
+QList<QTextEdit::ExtraSelection> extraSelections;
+while (m_textEdit->find(searchString))
+    extraSelections.append({ highlightFormat, m_textEdit->textCursor() });",RC,OB,False,31,False,False,True,False,True,False,False,False,False,False,False,False,False,False,True,False,True,majority,ANN-MR01=RC(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),nuttyartist/notes,240
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,235,"```suggestion
+        /// Gets the color of the window background.
+        /// Even though this is not a setting yet, it's retrieved from a ""Settings"" class to be aligned with other preview handlers that contain this setting.
+        /// It's possible it can be converted into a setting in the future.
+```",RC,SP,False,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),microsoft/PowerToys,26660
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,244,"<img width=""713"" alt=""Screenshot 2025-06-24 at 5 57 14 AM"" src=""https://github.com/user-attachments/assets/3b2784cf-332a-4eef-9254-9d315a2b8ef7"" />
+<img width=""911"" alt=""Screenshot 2025-06-24 at 5 57 30 AM"" src=""https://github.com/user-attachments/assets/916623c1-4210-4113-adb9-580fad564675"" />
+
+In TUI it shows the whole Query as the first user message in expanded view and then just the truncated portion on session list. I think for me it makes more sense to see the whole of the messages in the conversation view. Would add an extra step to need to go and expand any individual message to remember/see what was typed/written vs just scrolling past it.",SP,RQ,False,119,False,True,True,False,False,False,False,True,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),humanlayer/humanlayer,238
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,255,"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",SP,RC,False,23,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),awslabs/multi-agent-orchestrator,134
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,263,"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",OB,EX,False,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),denoland/deno,25751
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,CN,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+Llama-3.1-8B [few_shot_k2_seed42],Llama-3.1-8B,few_shot_k2_seed42,,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,18,"`url` is not being ignored by rollup currently but would be very easy to add.
+I know it's odd for node code, but I try to keep files ""isomorphic"" (if that really applies here) by using ES6 imports",EX,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=EX(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(Medium),diegomura/react-pdf,457
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,32,"The `useI18n` import and `t` constant are defined but never used in this component. The template uses `$t()` directly instead. Consider removing these unused imports to keep the code clean.
+
+```typescript
+// Remove these lines:
+import {useI18n} from 'vue-i18n'
+
+const {t} = useI18n()
+```
+```suggestion
+
+
+const route = useRoute()
+```",RC,SP,False,30,False,False,True,False,True,True,True,False,False,False,False,True,False,False,False,False,True,majority,ANN-MR01=RC(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),moeru-ai/airi,739
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,40,"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",RC,SP,False,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),strapi/strapi,23421
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,86,"This still won't work for macOS. To get a persistent bookmark, you need to get it from the helper process, which at this point isn't launched yet.
+
+We can make it so it saves the settings only for iOS (which doesn't have this requirement) but it would be inconsistent with macOS. Or we can refactor the code so it will always call `[self.system accessDataWithBookmark]`.",SP,CN,False,68,False,True,True,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),utmapp/UTM,712
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,103,"```suggestion
+   * in which case, the actual time usually does not have to be precise. For frame accurate seeking, use the [`currentTime`](#currenttime) property.
+```
+Let's need to add those pauses in the above so that the natural flow of readability is maintained.",RC,SP,False,19,False,False,False,False,True,True,False,False,False,False,True,False,True,False,False,False,False,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),expo/expo,33704
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,113,Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,VF,CN,False,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),kubernetes/kubernetes,135719
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,RC,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,143,Consider initializing and setting the default configuration of the provider when the XML element is not present. This removes the need for setting up the default instance on `ContainerCluster` constructor and the need for removing that component in `setDefaultThreadpoolProvider`,RC,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,True,True,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),vespa-engine/vespa,35317
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,148,"Not sure about this naming, I understand what you mean in the context of this PR but otherwise not sure I would get it personally",CN,RQ,False,25,False,False,False,False,False,False,False,False,False,True,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),strapi/strapi,25028
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,161,"```suggestion
+  const [instance, updateInstance] = usePDF({ document: doc });
+
+```",RC,SP,False,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),diegomura/react-pdf,2071
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,191,"```suggestion
+ * const array = [
+ *   { category: 'fruit', name: 'apple' },
+ *   { category: 'fruit', name: 'banana' },
+ *   { category: 'vegetable', name: 'carrot' },
+ * ];
+ * uniqBy(array, item => item.category).length
+ * // 2
+```",RC,SP,False,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),toss/es-toolkit,410
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,204,What do we want to do about the batch size? Have it as another input for run_tasks? Add this as a Kwargs param? @borisarzentar @hajdul88,RQ,SP,False,25,False,False,True,True,False,False,False,False,True,False,False,False,False,False,True,False,True,majority,ANN-MR01=CR(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),topoteretes/cognee,1469
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,208,"```suggestion
+    ) -> Optional[str]:
+```
+Translator.translate() returns `Optional[str]`, so shouldn't this also return that?",RC,SP,False,12,False,False,False,True,True,True,True,False,False,False,True,True,False,False,False,True,True,majority,ANN-MR01=RQ(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),Rapptz/discord.py,8425
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,235,"```suggestion
+        /// Gets the color of the window background.
+        /// Even though this is not a setting yet, it's retrieved from a ""Settings"" class to be aligned with other preview handlers that contain this setting.
+        /// It's possible it can be converted into a setting in the future.
+```",RC,SP,False,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),microsoft/PowerToys,26660
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,255,"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",SP,RC,False,23,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),awslabs/multi-agent-orchestrator,134
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,257,"```suggestion
+        // Spawn a task to handle the connection. That way we can serve multiple connections
+```",RC,SP,False,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),tokio-rs/axum,2355
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,278,FYI This is equivalent to a `::T` return type annotation.,EX,OB,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,CN,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+Llama-3.1-8B [zero_shot],Llama-3.1-8B,zero_shot,,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+Qwen2.5-Coder-7B [few_shot_k2_seed42],Qwen2.5-Coder-7B,few_shot_k2_seed42,,8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,RC,False,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,22795
+Qwen2.5-Coder-7B [few_shot_k2_seed42],Qwen2.5-Coder-7B,few_shot_k2_seed42,,18,"`url` is not being ignored by rollup currently but would be very easy to add.
+I know it's odd for node code, but I try to keep files ""isomorphic"" (if that really applies here) by using ES6 imports",EX,CN,False,39,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=EX(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(Medium),diegomura/react-pdf,457
+Qwen2.5-Coder-7B [few_shot_k2_seed42],Qwen2.5-Coder-7B,few_shot_k2_seed42,,73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,CN,False,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),scikit-learn/scikit-learn,33015
+Qwen2.5-Coder-7B [few_shot_k2_seed42],Qwen2.5-Coder-7B,few_shot_k2_seed42,,86,"This still won't work for macOS. To get a persistent bookmark, you need to get it from the helper process, which at this point isn't launched yet.
+
+We can make it so it saves the settings only for iOS (which doesn't have this requirement) but it would be inconsistent with macOS. Or we can refactor the code so it will always call `[self.system accessDataWithBookmark]`.",SP,CN,False,68,False,True,True,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),utmapp/UTM,712
+Qwen2.5-Coder-7B [few_shot_k2_seed42],Qwen2.5-Coder-7B,few_shot_k2_seed42,,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,RQ,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+Qwen2.5-Coder-7B [few_shot_k2_seed42],Qwen2.5-Coder-7B,few_shot_k2_seed42,,136,`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,SP,RC,False,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),mindsdb/mindsdb,9639
+Qwen2.5-Coder-7B [few_shot_k2_seed42],Qwen2.5-Coder-7B,few_shot_k2_seed42,,143,Consider initializing and setting the default configuration of the provider when the XML element is not present. This removes the need for setting up the default instance on `ContainerCluster` constructor and the need for removing that component in `setDefaultThreadpoolProvider`,RC,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,True,True,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),vespa-engine/vespa,35317
+Qwen2.5-Coder-7B [few_shot_k2_seed42],Qwen2.5-Coder-7B,few_shot_k2_seed42,,153,"""Previously"" won't mean anything once merged, this should be reformulated to not refer to something that won't last",RC,RQ,False,20,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),symfony/symfony,61660
+Qwen2.5-Coder-7B [few_shot_k2_seed42],Qwen2.5-Coder-7B,few_shot_k2_seed42,,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,EX,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+Qwen2.5-Coder-7B [few_shot_k2_seed42],Qwen2.5-Coder-7B,few_shot_k2_seed42,,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,8,"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",SP,RC,False,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),directus/directus,22795
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,18,"`url` is not being ignored by rollup currently but would be very easy to add.
+I know it's odd for node code, but I try to keep files ""isomorphic"" (if that really applies here) by using ES6 imports",EX,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=EX(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(Medium),diegomura/react-pdf,457
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,32,"The `useI18n` import and `t` constant are defined but never used in this component. The template uses `$t()` directly instead. Consider removing these unused imports to keep the code clean.
+
+```typescript
+// Remove these lines:
+import {useI18n} from 'vue-i18n'
+
+const {t} = useI18n()
+```
+```suggestion
+
+
+const route = useRoute()
+```",RC,SP,False,30,False,False,True,False,True,True,True,False,False,False,False,True,False,False,False,False,True,majority,ANN-MR01=RC(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),moeru-ai/airi,739
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,45,"Please add a one-line description of what the variable is for (**see the example below**).
+
+```c++
+int64_t data = 0;       ///< The value/key of the node.
+```
+
+
+__
+[![sema-logo](https://app.semasoftware.com/img/sema-tray-logo.gif)](https://semasoftware.com/gh) &nbsp;**Summary:** :hammer_and_wrench: This code needs a fix&nbsp; | &nbsp;**Tags:** Inelegant",RC,SP,False,44,False,True,True,False,True,False,False,True,False,False,False,False,True,True,False,False,False,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),TheAlgorithms/C-Plus-Plus,1992
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,73,"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",SP,CN,False,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),scikit-learn/scikit-learn,33015
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,86,"This still won't work for macOS. To get a persistent bookmark, you need to get it from the helper process, which at this point isn't launched yet.
+
+We can make it so it saves the settings only for iOS (which doesn't have this requirement) but it would be inconsistent with macOS. Or we can refactor the code so it will always call `[self.system accessDataWithBookmark]`.",SP,RC,False,68,False,True,True,False,False,False,True,False,False,False,True,False,False,False,True,False,False,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),utmapp/UTM,712
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,103,"```suggestion
+   * in which case, the actual time usually does not have to be precise. For frame accurate seeking, use the [`currentTime`](#currenttime) property.
+```
+Let's need to add those pauses in the above so that the natural flow of readability is maintained.",RC,SP,False,19,False,False,False,False,True,True,False,False,False,False,True,False,True,False,False,False,False,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),expo/expo,33704
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,104,mention the reason why we used `GetNoTouch` function in the code as a comment.,RC,EX,False,14,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),DiceDB/dice,1447
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,117,"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",CN,RC,False,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),parcel-bundler/parcel,9023
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,143,Consider initializing and setting the default configuration of the provider when the XML element is not present. This removes the need for setting up the default instance on `ContainerCluster` constructor and the need for removing that component in `setDefaultThreadpoolProvider`,RC,SP,False,39,False,False,False,False,False,False,True,False,False,False,False,True,True,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),vespa-engine/vespa,35317
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,161,"```suggestion
+  const [instance, updateInstance] = usePDF({ document: doc });
+
+```",RC,SP,False,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),diegomura/react-pdf,2071
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,191,"```suggestion
+ * const array = [
+ *   { category: 'fruit', name: 'apple' },
+ *   { category: 'fruit', name: 'banana' },
+ *   { category: 'vegetable', name: 'carrot' },
+ * ];
+ * uniqBy(array, item => item.category).length
+ * // 2
+```",RC,SP,False,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),toss/es-toolkit,410
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,202,"The format is always the same, so we can share it:
+
+```c++
+QTextCharFormat highlightFormat;
+highlightFormat.setBackground(Qt::yellow);
+
+QList<QTextEdit::ExtraSelection> extraSelections;
+while (m_textEdit->find(searchString))
+    extraSelections.append({ highlightFormat, m_textEdit->textCursor() });",RC,OB,False,31,False,False,True,False,True,False,False,False,False,False,False,False,False,False,True,False,True,majority,ANN-MR01=RC(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),nuttyartist/notes,240
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,235,"```suggestion
+        /// Gets the color of the window background.
+        /// Even though this is not a setting yet, it's retrieved from a ""Settings"" class to be aligned with other preview handlers that contain this setting.
+        /// It's possible it can be converted into a setting in the future.
+```",RC,EX,False,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),microsoft/PowerToys,26660
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,257,"```suggestion
+        // Spawn a task to handle the connection. That way we can serve multiple connections
+```",RC,SP,False,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),tokio-rs/axum,2355
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,278,FYI This is equivalent to a `::T` return type annotation.,EX,OB,False,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),JuliaLang/julia,59603
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,312,"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",OB,CN,False,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),terra-money/core,201
+Qwen2.5-Coder-7B [zero_shot],Qwen2.5-Coder-7B,zero_shot,,317,"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",CN,RQ,False,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),executablebooks/jupyter-book,27

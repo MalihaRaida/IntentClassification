@@ -1,0 +1,85 @@
+{
+  "context": "C2",
+  "best_params": {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}"
+  },
+  "dev_macro_f1": 0.4501088101088101,
+  "train_seconds": 0.26975584030151367,
+  "n": 47,
+  "accuracy": 0.5106382978723404,
+  "macro_precision": 0.44782276546982425,
+  "macro_recall": 0.465,
+  "macro_f1": 0.4501088101088101,
+  "weighted_precision": 0.5291896255600886,
+  "weighted_recall": 0.5106382978723404,
+  "weighted_f1": 0.5137539860944117,
+  "cohen_kappa": 0.36561032863849763,
+  "invalid_rate": 0.0,
+  "per_class": {
+    "RC": {
+      "precision": 0.6470588235294118,
+      "recall": 0.55,
+      "f1": 0.5945945945945946,
+      "support": 20
+    },
+    "SP": {
+      "precision": 0.5454545454545454,
+      "recall": 0.6,
+      "f1": 0.5714285714285714,
+      "support": 10
+    },
+    "RQ": {
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285714,
+      "support": 4
+    },
+    "CN": {
+      "precision": 0.2857142857142857,
+      "recall": 0.5,
+      "f1": 0.36363636363636365,
+      "support": 4
+    },
+    "EX": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "AK": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1
+    },
+    "CR": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "VF": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "OB": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4,
+      "support": 2
+    },
+    "AT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1
+    }
+  }
+}

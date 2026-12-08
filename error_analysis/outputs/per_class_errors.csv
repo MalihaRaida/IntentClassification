@@ -1,0 +1,81 @@
+run,gold,support,errors,error_rate,most_common_wrong_pred,most_common_wrong_share
+BERT,AK,1.0,1.0,1.0,EX,0.8
+BERT,AT,1.0,0.8,0.8,EX,0.75
+BERT,CN,4.0,3.0,0.75,RQ,0.4666666666666667
+BERT,CR,1.0,1.0,1.0,RC,1.0
+BERT,EX,2.0,1.6,0.8,OB,0.625
+BERT,OB,3.0,3.0,1.0,CN,0.4666666666666667
+BERT,RC,19.0,4.8,0.25263157894736843,RQ,0.3333333333333333
+BERT,RQ,4.0,1.4,0.35,CN,0.42857142857142855
+BERT,SP,10.0,7.2,0.72,RC,0.4722222222222222
+BERT,VF,2.0,1.0,0.5,CN,0.6
+CodeBERT,AK,1.0,1.0,1.0,EX,0.4
+CodeBERT,AT,1.0,0.6,0.6,EX,1.0
+CodeBERT,CN,4.0,3.0,0.75,RQ,0.6666666666666666
+CodeBERT,CR,1.0,1.0,1.0,RC,1.0
+CodeBERT,EX,2.0,1.4,0.7,OB,0.2857142857142857
+CodeBERT,OB,3.0,2.6,0.8666666666666667,CN,0.5384615384615384
+CodeBERT,RC,19.0,5.6,0.29473684210526313,SP,0.5
+CodeBERT,RQ,4.0,0.8,0.2,SP,0.75
+CodeBERT,SP,10.0,7.0,0.7,RC,0.4857142857142857
+CodeBERT,VF,2.0,1.0,0.5,RQ,0.8
+Llama-3.1-8B [few_shot_k2_seed42],AK,1.0,0.0,0.0,,
+Llama-3.1-8B [few_shot_k2_seed42],AT,1.0,0.0,0.0,,
+Llama-3.1-8B [few_shot_k2_seed42],CN,4.0,3.0,0.75,RQ,0.6666666666666666
+Llama-3.1-8B [few_shot_k2_seed42],CR,1.0,0.0,0.0,,
+Llama-3.1-8B [few_shot_k2_seed42],EX,2.0,0.0,0.0,,
+Llama-3.1-8B [few_shot_k2_seed42],OB,3.0,2.0,0.6666666666666666,EX,0.5
+Llama-3.1-8B [few_shot_k2_seed42],RC,19.0,4.0,0.21052631578947367,SP,0.5
+Llama-3.1-8B [few_shot_k2_seed42],RQ,4.0,0.0,0.0,,
+Llama-3.1-8B [few_shot_k2_seed42],SP,10.0,7.0,0.7,RC,0.42857142857142855
+Llama-3.1-8B [few_shot_k2_seed42],VF,2.0,1.0,0.5,CN,1.0
+Llama-3.1-8B [zero_shot],AK,1.0,0.0,0.0,,
+Llama-3.1-8B [zero_shot],AT,1.0,0.0,0.0,,
+Llama-3.1-8B [zero_shot],CN,4.0,3.0,0.75,RQ,0.6666666666666666
+Llama-3.1-8B [zero_shot],CR,1.0,0.0,0.0,,
+Llama-3.1-8B [zero_shot],EX,2.0,2.0,1.0,SP,0.5
+Llama-3.1-8B [zero_shot],OB,3.0,1.0,0.3333333333333333,CN,1.0
+Llama-3.1-8B [zero_shot],RC,19.0,9.0,0.47368421052631576,SP,1.0
+Llama-3.1-8B [zero_shot],RQ,4.0,1.0,0.25,SP,1.0
+Llama-3.1-8B [zero_shot],SP,10.0,2.0,0.2,CN,0.5
+Llama-3.1-8B [zero_shot],VF,2.0,1.0,0.5,CN,1.0
+Qwen2.5-Coder-7B [few_shot_k2_seed42],AK,1.0,0.0,0.0,,
+Qwen2.5-Coder-7B [few_shot_k2_seed42],AT,1.0,0.0,0.0,,
+Qwen2.5-Coder-7B [few_shot_k2_seed42],CN,4.0,2.0,0.5,RQ,1.0
+Qwen2.5-Coder-7B [few_shot_k2_seed42],CR,1.0,0.0,0.0,,
+Qwen2.5-Coder-7B [few_shot_k2_seed42],EX,2.0,1.0,0.5,CN,1.0
+Qwen2.5-Coder-7B [few_shot_k2_seed42],OB,3.0,1.0,0.3333333333333333,EX,1.0
+Qwen2.5-Coder-7B [few_shot_k2_seed42],RC,19.0,2.0,0.10526315789473684,SP,0.5
+Qwen2.5-Coder-7B [few_shot_k2_seed42],RQ,4.0,0.0,0.0,,
+Qwen2.5-Coder-7B [few_shot_k2_seed42],SP,10.0,4.0,0.4,RC,0.5
+Qwen2.5-Coder-7B [few_shot_k2_seed42],VF,2.0,0.0,0.0,,
+Qwen2.5-Coder-7B [zero_shot],AK,1.0,0.0,0.0,,
+Qwen2.5-Coder-7B [zero_shot],AT,1.0,0.0,0.0,,
+Qwen2.5-Coder-7B [zero_shot],CN,4.0,2.0,0.5,RC,0.5
+Qwen2.5-Coder-7B [zero_shot],CR,1.0,0.0,0.0,,
+Qwen2.5-Coder-7B [zero_shot],EX,2.0,2.0,1.0,SP,0.5
+Qwen2.5-Coder-7B [zero_shot],OB,3.0,1.0,0.3333333333333333,CN,1.0
+Qwen2.5-Coder-7B [zero_shot],RC,19.0,10.0,0.5263157894736842,SP,0.7
+Qwen2.5-Coder-7B [zero_shot],RQ,4.0,0.0,0.0,,
+Qwen2.5-Coder-7B [zero_shot],SP,10.0,3.0,0.3,RC,0.6666666666666666
+Qwen2.5-Coder-7B [zero_shot],VF,2.0,0.0,0.0,,
+TF-IDF+LR,AK,1.0,1.0,1.0,RC,1.0
+TF-IDF+LR,AT,1.0,1.0,1.0,EX,1.0
+TF-IDF+LR,CN,4.0,2.0,0.5,OB,0.5
+TF-IDF+LR,CR,1.0,1.0,1.0,RC,1.0
+TF-IDF+LR,EX,2.0,2.0,1.0,SP,0.5
+TF-IDF+LR,OB,3.0,2.0,0.6666666666666666,EX,0.5
+TF-IDF+LR,RC,19.0,5.0,0.2631578947368421,SP,0.8
+TF-IDF+LR,RQ,4.0,1.0,0.25,SP,1.0
+TF-IDF+LR,SP,10.0,5.0,0.5,RC,0.8
+TF-IDF+LR,VF,2.0,1.0,0.5,SP,1.0
+TF-IDF+SVM,AK,1.0,1.0,1.0,RC,1.0
+TF-IDF+SVM,AT,1.0,1.0,1.0,RC,1.0
+TF-IDF+SVM,CN,4.0,3.0,0.75,SP,0.6666666666666666
+TF-IDF+SVM,CR,1.0,1.0,1.0,RC,1.0
+TF-IDF+SVM,EX,2.0,2.0,1.0,SP,0.5
+TF-IDF+SVM,OB,3.0,2.0,0.6666666666666666,EX,0.5
+TF-IDF+SVM,RC,19.0,0.0,0.0,,
+TF-IDF+SVM,RQ,4.0,1.0,0.25,RC,1.0
+TF-IDF+SVM,SP,10.0,7.0,0.7,RC,0.8571428571428571
+TF-IDF+SVM,VF,2.0,1.0,0.5,SP,1.0

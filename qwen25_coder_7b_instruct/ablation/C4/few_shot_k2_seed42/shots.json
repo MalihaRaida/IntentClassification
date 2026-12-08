@@ -1,0 +1,102 @@
+[
+  {
+    "text": "the labels and attention mask have been already padded, besides, the torch's behavior of padding differs from the transformers due to the existence of `pad_to_multiple_of` https://github.com/hiyouga/LLaMA-Factory/blob/382e932228d1bcfcdee0a25ee3f1977226f1c433/src/llamafactory/train/sft/workflow.py#L60",
+    "context": "## Pull request title and description\nTitle: [model] Support MiniCPM-V\nDescription: # What does this PR do?\n\nSupport Video/Image fine-tuning of MiniCPM-V-2.6 (w/o inference for now)\n\nFixes #6287\n\n## Before submitting\n\n- [x] Did you read the [contributor guideline](https://github.com/\n[...]\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: src/llamafactory/data/collator.py\n@@ -150,6 +153,16 @@ def __call__(self, features: Sequence[Dict[str, Any]]) -> Dict[str, \"torch.Tenso\n         if isinstance(features.get(\"pixel_values\"), list):  # for pixtral inputs\n             fea\n[...]\n\n## Preceding conversation in this review thread\n@hiyouga: We recommend to build pos ids before https://github.com/hiyouga/LLaMA-Factory/blob/382e932228d1bcfcdee0a25ee3f1977226f1c433/src/llamafactory/data/collator.py#L133 and let data collator to pad this",
+    "label": "EX"
+  },
+  {
+    "text": "What do you think about caching args instance in a static and reusing that? Would save us several thousands allocations when starting the app and loading more complex controls.",
+    "context": "## Pull request title and description\nTitle: Fix DynamicResource in Style resources\nDescription: ## What does the pull request do?\n\nAs #3590 describes, placing a resource that itself uses a `{DynamicResouce}` in a `Style.Resources` or `Styles.Resources` caused the dynamic resource to not take eff\n[...]\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: src/Avalonia.Styling/StyledElement.cs\n@@ -235,6 +236,7 @@ public Styles Styles\n                     }\n \n                     _styles.ResourcesChanged += ThisResourcesChanged;\n+                    NotifyResourcesChanged(new ResourcesChange\n[...]\n\n## Preceding conversation in this review thread\n(no preceding comment: this is the first comment in the thread)",
+    "label": "SP"
+  },
+  {
+    "text": "Sweet. Thanks! This also makes it slightly easier to remove in the future because we'll just need to do a find all references for this type.",
+    "context": "## Pull request title and description\nTitle: feat(unstable): --allow-net subdomain wildcards\nDescription: Closes #6532.\n\n```ts\n// deno run --unstable-subdomain-wildcards --allow-net=*.github.com main.ts\n\nawait fetch(\"https://foo.github.com\");\n```\n\nSupports one wildcard which must be the first label. Doesn\n[...]\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: cli/args/flags_net.rs\n@@ -32,7 +33,11 @@ pub fn validator(host_and_port: &str) -> Result<String, String> {\n   if Url::parse(&format!(\"internal://{host_and_port}\")).is_ok()\n     || host_and_port.parse::<IpAddr>().is_ok()\n[...]\n\n## Preceding conversation in this review thread\n@bartlomieju: +1 here - ideally we'd find a way to ban `bool` in permission code :D everything should be an enum here with descriptive name",
+    "label": "AK"
+  },
+  {
+    "text": "Can you add a test for this method?",
+    "context": "## Pull request title and description\nTitle: sync: add `watch::Sender::send_modify` method\nDescription: `send_modify` allows to modify inner value without having to allocate new value which can be expensive if the inner value is for example struct that holds a lot of data.\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: tokio/src/sync/watch.rs\n@@ -437,27 +438,40 @@ impl<T> Sender<T> {\n         Ok(())\n     }\n \n-    /// Sends a new value via the channel, notifying all receivers and returning\n-    /// the previous value in the channel.\n+    //\n[...]\n\n## Preceding conversation in this review thread\n@Darksonn: This would still poison the lock. You have to drop it before you resume unwinding.",
+    "label": "VF"
+  },
+  {
+    "text": "Heads up: for better or worse, we set the line length to 80 characters - it'll come up after we run the CI.\n\nhttps://google.github.io/styleguide/pyguide.html#32-line-length",
+    "context": "## Pull request title and description\nTitle: [Python] Observability: Strip C++ flags when compiling C files\nDescription: Fixes #41611\n\nBuilding `grpcio-observability` on macOS with Apple clang from source failed with `error: invalid argument '-std=c++17' not allowed with 'C'`.\n\nFix by overriding `BuildExt.build_extensio\n[...]\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: src/python/grpcio_observability/setup.py\n@@ -188,12 +215,9 @@ def get_ext_filename(self, ext_name):\n if BUILD_WITH_STATIC_LIBSTDCXX:\n     EXTRA_LINK_ARGS.append(\"-static-libstdc++\")\n \n-CC_FILES = [\n-    os.path.normpath(cc_file) for cc_file\n[...]\n\n## Preceding conversation in this review thread\n(no preceding comment: this is the first comment in the thread)",
+    "label": "OB"
+  },
+  {
+    "text": "I have removed this part of the code that was marked as deprecated.",
+    "context": "## Pull request title and description\nTitle: Add type annotations to `text_mobject.py`\nDescription: ## Overview: What does this pull request change?\r\n\n## Reviewer Checklist\r\n- [ ] The PR title is descriptive enough for the changelog, and the PR is labeled correctly\r\n- [ ] If applicable: newly added\n[...]\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: manim/mobject/text/text_mobject.py\n@@ -628,49 +645,25 @@ def _gen_chars(self):\n                 submobjects_char_index += 1\n         return chars\n \n-    def _find_indexes(self, word: str, text: str):\n+    def _find_indexes(self, word:\n[...]\n\n## Preceding conversation in this review thread\n@github-advanced-security[bot]: ## Potentially uninitialized local variable\n\nLocal variable 'code' may be used before it is initialized.\n\n[Show more details](https://github.com/ManimCommunity/manim/security/code-scanning/1801)",
+    "label": "AT"
+  },
+  {
+    "text": "```suggestion\n        twiggy_language_server = {\n```\nshould do it because it doesn't contain any invalid string characters to be enclosed in square brackets. Underscores are valid in strings.",
+    "context": "## Pull request title and description\nTitle: feat(extras): added twig language\nDescription: ## Description\n\nAdds Twig templates language support as en extra.\n\nExplanation for the tools choices:\n- Linter/formatter: Twigcs and Twig-cs-fixer both follow the [coding standards](https://twig.symfo\n[...]\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: lua/lazyvim/plugins/extras/lang/twig.lua\n@@ -0,0 +1,57 @@\n+return {\n+  recommended = {\n+    ft = \"twig\",\n+  },\n+  {\n+    \"nvim-treesitter/nvim-treesitter\",\n+    opts = { ensure_installed = { \"twig\" } },\n+  },\n+  {\n+    \"williamboman/mason.nv\n[...]\n\n## Preceding conversation in this review thread\n@dpetka2001: You could remove that, since it's not necessary because the LSP servers that are defined in `nvim-lspconfig` plugin spec get automatically resolved and installed. That will also give you the green lig\n[...]",
+    "label": "RC"
+  },
+  {
+    "text": "makes sense, thanks for the explanation",
+    "context": "## Pull request title and description\nTitle: [compiler] Distingush optional/extraneous deps\nDescription: In ValidateExhaustiveDependencies, I previously changed to allow extraneous dependencies as long as they were non-reactive. Here we make that more precise, and distinguish between values that are defi\n[...]\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: compiler/packages/babel-plugin-react-compiler/src/Validation/ValidateExhaustiveDependencies.ts\n@@ -243,32 +239,40 @@ export function validateExhaustiveDependencies(\n         ) {\n           hasMatchingManualDependency = true;\n           matched.add(manualDependency);\n-          if (!isRequiredDe\n[...]\n\n## Preceding conversation in this review thread\n@mofeiZ: Nice, this switches us back to special casing non-reactive deps allowed by `exhaustive-deps` rule.\r\n\r\nThis code should now bail out (right)?\r\n```js\r\nhook useHook() {\r\n  const obj = {};\r\n  return useMe\n[...]",
+    "label": "AK"
+  },
+  {
+    "text": "Let me know what you think about leaving it like this, or if it's better to rework how the cores are stored in the `struct`.",
+    "context": "## Pull request title and description\nTitle: Use core ID when selecting cores\nDescription: ### Description\n\nWe were using version `1.6.10` with a configuration for the reservable cores as the following:\n\n`reservable_cores = \"1-31,33-63\"`\n\nIf the available cores are not a continuous set, the\n[...]\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: scheduler/numa_ce.go\n@@ -28,8 +30,13 @@ type coreSelector struct {\n func (cs *coreSelector) Select(ask *structs.Resources) ([]uint16, hw.MHz) {\n \tcores := cs.availableCores.Slice()[0:ask.Cores]\n \tmhz := hw.MHz(0)\n+\tsorted\n[...]\n\n## Preceding conversation in this review thread\n(no preceding comment: this is the first comment in the thread)",
+    "label": "RQ"
+  },
+  {
+    "text": "Why do we have `any` here? Can this not be `HTMLElement`?",
+    "context": "## Pull request title and description\nTitle: fix: tab navigation not working in Fixed Layout due to event listener timing issue\nDescription: ## Problem\r\n\nTab navigation between input widgets was not working in Fixed Layout applications. Users reported that pressing the Tab key would not move focus to the next input widget in the expected o\n[...]\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: app/client/src/utils/hooks/useWidgetFocus/useWidgetFocus.tsx\n@@ -1,52 +1,70 @@\n+import { useCallback, useRef } from \"react\";\n import { useSelector } from \"react-redux\";\n-import { useCallback, useEffect, useRef } from \"react\";\n \n+import { getIsAutoLayout } from\n[...]\n\n## Preceding conversation in this review thread\n(no preceding comment: this is the first comment in the thread)",
+    "label": "RQ"
+  },
+  {
+    "text": "Not sure if removing region was intentional or not.",
+    "context": "## Pull request title and description\nTitle: Custom user agent\nDescription: Added custom user agent\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: python/src/multi_agent_orchestrator/agents/bedrock_flows_agent.py\n@@ -28,13 +28,9 @@ def __init__(self, options: BedrockFlowsAgentOptions):\n         if options.bedrock_agent_client:\n             self.bedrock_agent_client = options.bedrock_agent_client\n         else:\n[...]\n\n## Preceding conversation in this review thread\n(no preceding comment: this is the first comment in the thread)",
+    "label": "CN"
+  },
+  {
+    "text": "nit: it could be an OffscreenCanvas too, right ?",
+    "context": "## Pull request title and description\nTitle: [api-minor] Move getContext call to InternalRenderTask\nDescription: Move the `getContext` call out of `_createContext` and into `InternalRenderTask#initializeGraphics` and adapt tests accordingly.\n\nThis is a precursor to moving the call into a worker thread to let us\n[...]\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: src/display/api.js\n@@ -1181,8 +1182,7 @@ class PDFDocumentProxy {\n  * Page render parameters.\n  *\n  * @typedef {Object} RenderParameters\n- * @property {CanvasRenderingContext2D} canvasContext - A 2D context of a DOM\n- *\n[...]\n\n## Preceding conversation in this review thread\n@timvandermeij: Isn't this an API-breaking change? If so, this patch should either be labeled as `[api-minor]` with a working fallback and deprecation warning, or as `[api-major]` if no sensible fallback can be used\n[...]",
+    "label": "SP"
+  },
+  {
+    "text": "```suggestion\n        logger.LogInformation(\"ContextualFunctionProvider: Number of function to vectorize: {Count}\", vectorizationInfo.Count);\n```",
+    "context": "## Pull request title and description\nTitle: .Net: Logging for contextual function selection\nDescription: ### Motivation, Context and Description\n\nThis PR adds logging functionality to the contextual function selection.\n\nContributes to: https://github.com/microsoft/semantic-kernel/issues/10074\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: dotnet/src/SemanticKernel.Core/Functions/ContextualSelection/FunctionStoreLoggingExtensions.cs\n@@ -0,0 +1,37 @@\n+﻿// Copyright (c) Microsoft. All rights reserved.\n+\n+using System.Collections.Generic;\n+using System.Diagnostics.CodeAnalysis;\n+using System.Linq;\n+using Microsoft.Extensions.Logging\n[...]\n\n## Preceding conversation in this review thread\n@westey-m: I believe record is not recommended due to their perf cost. A regular class should probably be OK here too.",
+    "label": "RC"
+  },
+  {
+    "text": "I've fixed some syntax errors in this file (e.g a name pattern can't be followed by anything else) to ensure everything is also parsable by the python parser.",
+    "context": "## Pull request title and description\nTitle: Fix line generation for `match match:` / `case case:`\nDescription: Fixes #2660\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: tests/data/pattern_matching_extras.py\n@@ -23,10 +23,10 @@\n \n def func(match: case, case: match) -> case:\n     match Something():\n-        case another:\n-            ...\n         case func(match, case):\n             ...\n+        case anoth\n[...]\n\n## Preceding conversation in this review thread\n@isidentical: I am not sure if this is the correct solution; it originates from the assumptions that for each `match_statement`/`case_statement` node, there will be only one valid `match`/`case` keyword for the con\n[...]",
+    "label": "AT"
+  },
+  {
+    "text": "George had [some suggestions](https://docs.google.com/presentation/d/10uVkLRx7justQUvXvaNMGh8mIFZbMGzTYkYw_xWgySc/edit#slide=id.gebc207a217_0_207) for Owl staggered grid to reduce allocations that might apply here. I haven't had a chance to look at them in depth yet—I'm ok to keep this approach at the cost of some perf if it improves readability significantly.",
+    "context": "## Pull request title and description\nTitle: [Jetnews] Custom interests layout\nDescription: ![Screenshot 2021-09-27 at 18 53 49](https://user-images.githubusercontent.com/7014464/134952580-ca7864e6-82e6-444a-a69e-caaeef2b0532.png)\n![Screenshot 2021-09-27 at 18 53 57](https://user-images.gith\n[...]\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: JetNews/app/src/main/java/com/example/jetnews/ui/interests/InterestsScreen.kt\n@@ -460,77 +420,77 @@ private fun InterestsTabRowContent(\n }\n \n /**\n- * Return the interest sections grouped given the number of columns that fill the screen.\n- * Sections are distributed to balance t\n[...]\n\n## Preceding conversation in this review thread\n@nickbutcher: Do this once outside of the `map`.",
+    "label": "CR"
+  },
+  {
+    "text": "FYI, adding a `main()` function prevents variables like `parser` and `args` from being globals.",
+    "context": "## Pull request title and description\nTitle: Numerous fixes, cleanups for the python code\nDescription: I tried to start with the obvious and end with the more controversial. So if you want to take the fixes but keep the same code-style, then feel free to merge only the front-half of this.\n\nEnjoy!\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: poc.py\n@@ -8,121 +8,135 @@\n \n from http.server import HTTPServer, SimpleHTTPRequestHandler\n \n-init(autoreset=True)\n \n def genEvilCode(userip, lport):\n \n-  genExploit = \"\"\"\n+    genExploit = \"\"\"\n import java.\n[...]\n\n## Preceding conversation in this review thread\n(no preceding comment: this is the first comment in the thread)",
+    "label": "EX"
+  },
+  {
+    "text": "@finnschiermer : Is this guaranteed to work for shared groups?",
+    "context": "## Pull request title and description\nTitle: Add -[RLMRealm saveCopyToPath:]\nDescription: We've had a few requests for this functionality pop up and there's no reason not to expose it.\n\n@alazier\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: Realm/RLMRealm.mm\n@@ -688,6 +688,25 @@ - (RLMObject *)createObject:(NSString *)className withObject:(id)object {\n     return RLMCreateObjectInRealmWithValue(self, className, object);\n }\n \n+- (NSError *)saveCopyToPath:(\n[...]\n\n## Preceding conversation in this review thread\n(no preceding comment: this is the first comment in the thread)",
+    "label": "VF"
+  },
+  {
+    "text": "tc.cache_variables will pass -DXXX=ON/OFF to the command line, but tc.variables will store those variables in conan_toolchain.cmake instead. Depending when project() is called by CMake, it may affect this behavior. Passing python boolean is also totally fine, CMake is smart to understand these values, unless if you do something like `IF(STREQUAL \"${BUILD_TESTING}\" \"ON\")`",
+    "context": "## Pull request title and description\nTitle: Improve Conan recipe support\nDescription: ## Description\n\nHello! This PR brings a better compatibility and usability with Conan 2.x for the recipe maintained in this repository. Here is some information to understand these changes:\n\n- Using m\n[...]\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: conanfile.py\n@@ -32,39 +54,62 @@ def set_version(self):\n \n         self.output.info(f'Using version: {self.version}')\n \n+    def export(self):\n+        copy(self, \"LICENSE.txt\", src=self.recipe_folder, dst=self.ex\n[...]\n\n## Preceding conversation in this review thread\n@uilianries: Conan 1.x does not provide access self.dependencies in test(), but we still can cache information and restore there. It's a pattern used in ConanCenterIndex when needed.",
+    "label": "CN"
+  },
+  {
+    "text": "I'll turn these on in experimental in follow up PRs.",
+    "context": "## Pull request title and description\nTitle: Clean up experimental flags\nDescription: ## Overview\r\n\nAdds a new global to disambiguate experimental flags that we intend to land when we can make breaking changes.\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: packages/shared/ReactFeatureFlags.js\n@@ -134,6 +134,40 @@ export const retryLaneExpirationMs = 5000;\n export const syncLaneExpirationMs = 250;\n export const transitionLaneExpirationMs = 5000;\n \n+// ---------------------------------------\n[...]\n\n## Preceding conversation in this review thread\n(no preceding comment: this is the first comment in the thread)",
+    "label": "CR"
+  },
+  {
+    "text": "Likewise, for affiliates, companies shouldn't be reported.",
+    "context": "## Pull request title and description\nTitle: Implement sfp_spur & sfp_twilio\nDescription: (no description)\n\n## Reviewed code (diff hunk the comment is attached to)\nFile: modules/sfp_spur.py\n@@ -0,0 +1,237 @@\n+# -*- coding: utf-8 -*-\n+# -------------------------------------------------------------------------------\n+# Name:         sfp_spur\n+# Purpose:      Spiderfoot plugin to search spu\n[...]\n\n## Preceding conversation in this review thread\n@smicallef: I don't think we should be reporting GEOINFO for affiliates.",
+    "label": "OB"
+  }
+]

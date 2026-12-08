@@ -1,0 +1,100 @@
+{
+  "model": "microsoft/codebert-base",
+  "seed": 2024,
+  "best_epoch": 16,
+  "dev_macro_f1": 0.41503052503052495,
+  "train_seconds": 3741.515606403351,
+  "hyperparameters": {
+    "seeds": [
+      13,
+      42,
+      87,
+      100,
+      2024
+    ],
+    "epochs": 20,
+    "patience": 4,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "max_length": 256,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "class_weights": true,
+    "fp16": true,
+    "save_model": false,
+    "model_name": "microsoft/codebert-base"
+  },
+  "n": 47,
+  "accuracy": 0.574468085106383,
+  "macro_precision": 0.40012759170653905,
+  "macro_recall": 0.45499999999999996,
+  "macro_f1": 0.41503052503052495,
+  "weighted_precision": 0.5694017442057756,
+  "weighted_recall": 0.574468085106383,
+  "weighted_f1": 0.5669654222845713,
+  "cohen_kappa": 0.4374625972471574,
+  "invalid_rate": 0.0,
+  "per_class": {
+    "RC": {
+      "precision": 0.631578947368421,
+      "recall": 0.6,
+      "f1": 0.6153846153846154,
+      "support": 20
+    },
+    "SP": {
+      "precision": 0.6363636363636364,
+      "recall": 0.7,
+      "f1": 0.6666666666666666,
+      "support": 10
+    },
+    "RQ": {
+      "precision": 0.4,
+      "recall": 0.5,
+      "f1": 0.4444444444444444,
+      "support": 4
+    },
+    "CN": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 4
+    },
+    "EX": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4,
+      "support": 2
+    },
+    "AK": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "CR": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "VF": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "OB": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "support": 2
+    },
+    "AT": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "support": 1
+    }
+  }
+}

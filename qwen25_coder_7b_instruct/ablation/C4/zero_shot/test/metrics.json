@@ -1,0 +1,84 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "context": "C4",
+  "run": "zero_shot",
+  "split": "test",
+  "shot_seed": null,
+  "shots_per_class": 0,
+  "backend": "api",
+  "endpoint": "qwen2.5-coder:7b-instruct via http://localhost:11434/v1/chat/completions",
+  "load_in_4bit": null,
+  "inference_seconds": 1350.4081318378448,
+  "n": 47,
+  "accuracy": 0.5957446808510638,
+  "macro_precision": 0.5716666666666667,
+  "macro_recall": 0.6590350877192983,
+  "macro_f1": 0.5840645161290323,
+  "weighted_precision": 0.6294326241134752,
+  "weighted_recall": 0.5957446808510638,
+  "weighted_f1": 0.5843742850606268,
+  "cohen_kappa": 0.4971846846846847,
+  "invalid_rate": 0.0,
+  "per_class": {
+    "RC": {
+      "precision": 0.75,
+      "recall": 0.47368421052631576,
+      "f1": 0.5806451612903226,
+      "support": 19
+    },
+    "SP": {
+      "precision": 0.4666666666666667,
+      "recall": 0.7,
+      "f1": 0.56,
+      "support": 10
+    },
+    "RQ": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "support": 4
+    },
+    "CN": {
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1": 0.3333333333333333,
+      "support": 4
+    },
+    "EX": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4,
+      "support": 2
+    },
+    "AK": {
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "f1": 0.5,
+      "support": 1
+    },
+    "CR": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1
+    },
+    "VF": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2
+    },
+    "OB": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666,
+      "support": 3
+    },
+    "AT": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    }
+  }
+}

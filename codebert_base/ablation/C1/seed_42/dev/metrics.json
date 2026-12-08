@@ -1,0 +1,98 @@
+{
+  "model": "microsoft/codebert-base",
+  "context": "C1",
+  "seed": 42,
+  "best_epoch": 16,
+  "dev_macro_f1": 0.11713286713286712,
+  "train_seconds": 20605.372436523438,
+  "hyperparameters": {
+    "seeds": [
+      42
+    ],
+    "epochs": 20,
+    "patience": 4,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "max_length": 512,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "class_weights": true,
+    "fp16": true,
+    "save_model": false,
+    "context": "C1",
+    "model_name": "microsoft/codebert-base"
+  },
+  "n": 47,
+  "accuracy": 0.19148936170212766,
+  "macro_precision": 0.1405982905982906,
+  "macro_recall": 0.11499999999999999,
+  "macro_f1": 0.11713286713286712,
+  "weighted_precision": 0.298054191671213,
+  "weighted_recall": 0.19148936170212766,
+  "weighted_f1": 0.22184198779943462,
+  "cohen_kappa": 0.02882001087547592,
+  "invalid_rate": 0.0,
+  "per_class": {
+    "RC": {
+      "precision": 0.46153846153846156,
+      "recall": 0.3,
+      "f1": 0.36363636363636365,
+      "support": 20
+    },
+    "SP": {
+      "precision": 0.3333333333333333,
+      "recall": 0.1,
+      "f1": 0.15384615384615385,
+      "support": 10
+    },
+    "RQ": {
+      "precision": 0.1111111111111111,
+      "recall": 0.25,
+      "f1": 0.15384615384615385,
+      "support": 4
+    },
+    "CN": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 4
+    },
+    "EX": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "support": 2
+    },
+    "AK": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "CR": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "VF": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "OB": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "AT": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    }
+  }
+}

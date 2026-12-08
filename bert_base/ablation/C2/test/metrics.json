@@ -1,0 +1,29 @@
+{
+  "model": "bert-base-uncased",
+  "context": "C2",
+  "split": "test",
+  "n_seeds": 1,
+  "accuracy": 0.425531914893617,
+  "accuracy_std": 0.0,
+  "macro_precision": 0.24107142857142855,
+  "macro_precision_std": 0.0,
+  "macro_recall": 0.26342105263157894,
+  "macro_recall_std": 0.0,
+  "macro_f1": 0.22576923076923078,
+  "macro_f1_std": 0.0,
+  "weighted_f1": 0.40908346972176757,
+  "weighted_f1_std": 0.0,
+  "cohen_kappa": 0.26178010471204183,
+  "cohen_kappa_std": 0.0,
+  "per_seed": [
+    {
+      "seed": 42,
+      "accuracy": 0.425531914893617,
+      "macro_precision": 0.24107142857142855,
+      "macro_recall": 0.26342105263157894,
+      "macro_f1": 0.22576923076923078,
+      "weighted_f1": 0.40908346972176757,
+      "cohen_kappa": 0.26178010471204183
+    }
+  ]
+}

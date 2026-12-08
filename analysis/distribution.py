@@ -21,12 +21,13 @@ def label_distribution(gold: pd.DataFrame) -> pd.DataFrame:
 
 
 def plot_distribution(dist: pd.DataFrame, path) -> None:
-    fig, ax = plt.subplots(figsize=(9, 4.5))
+    fig, ax = plt.subplots(figsize=(11, 5.5))
     bars = ax.bar(dist["label"], dist["count"], color="#4C72B0")
-    ax.bar_label(bars, labels=[f"{c} ({p}%)" for c, p in zip(dist["count"], dist["percent"])], fontsize=8)
-    ax.set_xlabel("Intent label")
-    ax.set_ylabel("Items")
-    ax.set_title("Gold-standard label distribution")
+    ax.bar_label(bars, labels=[f"{c} ({p}%)" for c, p in zip(dist["count"], dist["percent"])], fontsize=11)
+    ax.set_xlabel("Intent label", fontsize=14)
+    ax.set_ylabel("Items", fontsize=14)
+    ax.set_title("Gold-standard label distribution", fontsize=16)
+    ax.tick_params(labelsize=12)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(path, dpi=150)

@@ -1,0 +1,98 @@
+{
+  "model": "bert-base-uncased",
+  "context": "C2",
+  "seed": 42,
+  "best_epoch": 8,
+  "dev_macro_f1": 0.3700647590891493,
+  "train_seconds": 5979.233568906784,
+  "hyperparameters": {
+    "seeds": [
+      42
+    ],
+    "epochs": 20,
+    "patience": 4,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "max_length": 512,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "class_weights": true,
+    "fp16": true,
+    "save_model": false,
+    "context": "C2",
+    "model_name": "bert-base-uncased"
+  },
+  "n": 47,
+  "accuracy": 0.425531914893617,
+  "macro_precision": 0.24107142857142855,
+  "macro_recall": 0.26342105263157894,
+  "macro_f1": 0.22576923076923078,
+  "weighted_precision": 0.4612462006079028,
+  "weighted_recall": 0.425531914893617,
+  "weighted_f1": 0.40908346972176757,
+  "cohen_kappa": 0.26178010471204183,
+  "invalid_rate": 0.0,
+  "per_class": {
+    "RC": {
+      "precision": 0.6190476190476191,
+      "recall": 0.6842105263157895,
+      "f1": 0.65,
+      "support": 19
+    },
+    "SP": {
+      "precision": 0.6666666666666666,
+      "recall": 0.2,
+      "f1": 0.3076923076923077,
+      "support": 10
+    },
+    "RQ": {
+      "precision": 0.5,
+      "recall": 0.75,
+      "f1": 0.6,
+      "support": 4
+    },
+    "CN": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 4
+    },
+    "EX": {
+      "precision": 0.125,
+      "recall": 0.5,
+      "f1": 0.2,
+      "support": 2
+    },
+    "AK": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "CR": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "VF": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "support": 2
+    },
+    "OB": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 3
+    },
+    "AT": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "model": "microsoft/codebert-base",
+  "seed": 13,
+  "best_epoch": 15,
+  "dev_macro_f1": 0.42957142857142855,
+  "train_seconds": 5433.451154232025,
+  "hyperparameters": {
+    "seeds": [
+      13,
+      42,
+      87,
+      100,
+      2024
+    ],
+    "epochs": 20,
+    "patience": 4,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "max_length": 256,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "class_weights": true,
+    "fp16": true,
+    "save_model": false,
+    "model_name": "microsoft/codebert-base"
+  },
+  "n": 47,
+  "accuracy": 0.574468085106383,
+  "macro_precision": 0.41833333333333333,
+  "macro_recall": 0.45499999999999996,
+  "macro_f1": 0.42957142857142855,
+  "weighted_precision": 0.5957446808510639,
+  "weighted_recall": 0.574468085106383,
+  "weighted_f1": 0.5726443768996962,
+  "cohen_kappa": 0.45029239766081863,
+  "invalid_rate": 0.0,
+  "per_class": {
+    "RC": {
+      "precision": 0.8,
+      "recall": 0.6,
+      "f1": 0.6857142857142857,
+      "support": 20
+    },
+    "SP": {
+      "precision": 0.4666666666666667,
+      "recall": 0.7,
+      "f1": 0.56,
+      "support": 10
+    },
+    "RQ": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "support": 4
+    },
+    "CN": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "support": 4
+    },
+    "EX": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4,
+      "support": 2
+    },
+    "AK": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "CR": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "VF": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "OB": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4,
+      "support": 2
+    },
+    "AT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1
+    }
+  }
+}

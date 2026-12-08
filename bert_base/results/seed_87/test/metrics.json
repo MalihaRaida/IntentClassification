@@ -1,0 +1,100 @@
+{
+  "model": "bert-base-uncased",
+  "seed": 87,
+  "best_epoch": 12,
+  "dev_macro_f1": 0.5849206349206348,
+  "train_seconds": 8543.162935256958,
+  "hyperparameters": {
+    "seeds": [
+      13,
+      42,
+      87,
+      100,
+      2024
+    ],
+    "epochs": 20,
+    "patience": 4,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "max_length": 256,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "class_weights": true,
+    "fp16": true,
+    "save_model": false,
+    "model_name": "bert-base-uncased"
+  },
+  "n": 47,
+  "accuracy": 0.425531914893617,
+  "macro_precision": 0.19392156862745097,
+  "macro_recall": 0.22815789473684212,
+  "macro_f1": 0.20666666666666664,
+  "weighted_precision": 0.427200667501043,
+  "weighted_recall": 0.425531914893617,
+  "weighted_f1": 0.42269503546099285,
+  "cohen_kappa": 0.26647398843930636,
+  "invalid_rate": 0.0,
+  "per_class": {
+    "RC": {
+      "precision": 0.7058823529411765,
+      "recall": 0.631578947368421,
+      "f1": 0.6666666666666666,
+      "support": 19
+    },
+    "SP": {
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1": 0.4,
+      "support": 10
+    },
+    "RQ": {
+      "precision": 0.5,
+      "recall": 0.75,
+      "f1": 0.6,
+      "support": 4
+    },
+    "CN": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 4
+    },
+    "EX": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "AK": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "CR": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "VF": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4,
+      "support": 2
+    },
+    "OB": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 3
+    },
+    "AT": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    }
+  }
+}

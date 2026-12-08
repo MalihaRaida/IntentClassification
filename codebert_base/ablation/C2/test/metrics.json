@@ -1,0 +1,29 @@
+{
+  "model": "microsoft/codebert-base",
+  "context": "C2",
+  "split": "test",
+  "n_seeds": 1,
+  "accuracy": 0.3617021276595745,
+  "accuracy_std": 0.0,
+  "macro_precision": 0.215,
+  "macro_precision_std": 0.0,
+  "macro_recall": 0.24289473684210527,
+  "macro_recall_std": 0.0,
+  "macro_f1": 0.21588075880758809,
+  "macro_f1_std": 0.0,
+  "weighted_f1": 0.344036704804738,
+  "weighted_f1_std": 0.0,
+  "cohen_kappa": 0.16961130742049468,
+  "cohen_kappa_std": 0.0,
+  "per_seed": [
+    {
+      "seed": 42,
+      "accuracy": 0.3617021276595745,
+      "macro_precision": 0.215,
+      "macro_recall": 0.24289473684210527,
+      "macro_f1": 0.21588075880758809,
+      "weighted_f1": 0.344036704804738,
+      "cohen_kappa": 0.16961130742049468
+    }
+  ]
+}

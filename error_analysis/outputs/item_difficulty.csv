@@ -1,0 +1,132 @@
+item_id,gold,annotator_agreement,annotations,text,n_runs,runs_wrong,mean_error_rate,most_common_wrong_pred,pred: BERT,pred: CodeBERT,pred: Llama-3.1-8B [few_shot_k2_seed42],pred: Llama-3.1-8B [zero_shot],pred: Qwen2.5-Coder-7B [few_shot_k2_seed42],pred: Qwen2.5-Coder-7B [zero_shot],pred: TF-IDF+LR,pred: TF-IDF+SVM,n_words,is_short (<=8 words),is_long (>40 words),multi_sentence (>=3),has_question_mark,has_code_block,has_suggestion_block,has_inline_code,has_url,has_mention,hedging,directive_modal,suggestion_marker,imperative_start,politeness,first_person,mixed_signals (question + directive/suggestion),annotator_disagreement (majority vote)
+117,CN,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),"Shouldn't this only apply to bundles with `needsStableName`? In this case, `other.css` is moved into a shared bundle which is fine because it's in HTML and not an entry.",8,8,1.0,RC,EX,SP,RC,RC,RQ,RC,OB,RC,32,False,False,False,True,False,False,True,False,False,False,True,False,False,False,False,True,False
+312,OB,majority,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=AK(High),"don't think this is necessary. computation is paid by the tx sender so even if more computation is done and the transaction fails, the sender ""pays for the mistake""",8,8,1.0,CN,CN,CN,CN,CN,EX,CN,SP,SP,30,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False,False,True
+317,CN,unanimous,ANN-MR01=CN(High); ANN-SG01=CN(High); ANN-ZN43=CN(Medium),"also, wouldn't this also trigger the warning if they were using the (correct) lowercase naming already? Since `url_page.lower() == sanitized` is true regardless of whether `url_page == ""my/page-one.html""` vs. `url_page == ""my/Page-One.html""`? Or am I missing something?",8,7,0.85,RQ,RQ,RQ,RQ,RQ,RQ,RQ,CN,SP,42,False,True,True,True,False,False,True,False,False,False,False,False,False,False,True,False,False
+8,SP,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(High),"Should this be something like
+```suggestion
+						name: 'permissions_me_type',
+```
+?",8,6,0.8,RC,SP,RC,RC,SP,RC,RC,RC,RC,5,True,False,False,True,True,True,False,False,False,False,True,False,False,False,False,True,False
+18,EX,unanimous,ANN-MR01=EX(Medium); ANN-SG01=EX(High); ANN-ZN43=EX(Medium),"`url` is not being ignored by rollup currently but would be very easy to add.
+I know it's odd for node code, but I try to keep files ""isomorphic"" (if that really applies here) by using ES6 imports",8,6,0.75,SP,EX,EX,EX,SP,CN,SP,SP,SP,39,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False
+113,VF,majority,ANN-MR01=VF(Medium); ANN-SG01=VF(High); ANN-ZN43=RQ(High),Won't this waiting step be fulfilled even without the preemption? Maybe it's just worth to verify that at the end both pods are scheduled - preemptor on node1 and victim on node2.,8,6,0.75,CN,CN,RQ,CN,CN,VF,VF,SP,SP,33,False,False,False,True,False,False,False,False,False,True,False,False,False,False,False,False,True
+143,RC,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),Consider initializing and setting the default configuration of the provider when the XML element is not present. This removes the need for setting up the default instance on `ContainerCluster` constructor and the need for removing that component in `setDefaultThreadpoolProvider`,8,6,0.75,SP,RC,SP,SP,SP,SP,SP,EX,RC,39,False,False,False,False,False,False,True,False,False,False,False,True,True,False,False,False,True
+278,EX,majority,ANN-MR01=EX(Medium); ANN-SG01=OB(Medium); ANN-ZN43=EX(High),FYI This is equivalent to a `::T` return type annotation.,8,6,0.75,OB,OB,OB,EX,OB,EX,OB,OB,RC,10,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,True
+89,SP,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),Can't we do this in one summary `DPI Preview`? and list them?,8,5,0.625,RQ,RQ,RQ,RC,SP,SP,SP,RQ,RQ,13,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False
+263,OB,majority,ANN-MR01=OB(High); ANN-SG01=RC(High); ANN-ZN43=OB(High),"There's been some changes on main since this PR to add the shasums and symcache:
+
+https://github.com/denoland/deno/blob/3071aa2759a6092fcd56b06eee63303aa3425df0/.github/workflows/ci.generate.ts#L863-L867",8,5,0.625,EX,EX,EX,EX,OB,OB,OB,EX,EX,30,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,True
+73,SP,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),"Not sure if the bit about how regressors are handled is required.
+
+Similar to above, we don't need to go into detail about implementation that may be confusing to users anyway.",8,5,0.6,CN,EX,CN,CN,SP,CN,CN,SP,SP,32,False,False,False,False,False,False,False,False,False,True,True,False,False,False,True,False,False
+136,SP,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(High); ANN-ZN43=SP(Medium),`all(urlparse(url).netloc in allowed_netlocs for url in urls)` will be slightly faster and laconic,8,5,0.6,RC,RC,RC,SP,SP,RC,SP,RC,RC,16,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False,False
+86,SP,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),"This still won't work for macOS. To get a persistent bookmark, you need to get it from the helper process, which at this point isn't launched yet.
+
+We can make it so it saves the settings only for iOS (which doesn't have this requirement) but it would be inconsistent with macOS. Or we can refactor the code so it will always call `[self.system accessDataWithBookmark]`.",8,4,0.55,CN,SP,SP,EX,CN,CN,RC,SP,SP,68,False,True,True,False,False,False,True,False,False,False,True,False,False,False,True,False,False
+235,RC,majority,ANN-MR01=RC(High); ANN-SG01=SP(High); ANN-ZN43=RC(High),"```suggestion
+        /// Gets the color of the window background.
+        /// Even though this is not a setting yet, it's retrieved from a ""Settings"" class to be aligned with other preview handlers that contain this setting.
+        /// It's possible it can be converted into a setting in the future.
+```",8,4,0.525,SP,RC,RC,SP,SP,RC,EX,SP,RC,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True
+40,RC,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),"Can we keep the error check in its own hook?  basically leave the exact code that was already there, and just put it after your new hook?",8,4,0.5,RQ,RQ,RQ,RC,SP,RC,RC,SP,RC,27,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False
+333,AK,unanimous,ANN-MR01=AK(High); ANN-SG01=AK(High); ANN-ZN43=AK(High),I disagree with this change. A `ThreadManager` shouldn't be implicitly construct from an int.,8,4,0.5,EX,EX,EX,AK,AK,AK,AK,RC,RC,15,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False
+339,CR,unanimous,ANN-MR01=CR(High); ANN-SG01=CR(Medium); ANN-ZN43=CR(Medium),"Keep for a follow-up PR
+```suggestion
+```",8,4,0.5,RC,RC,RC,CR,CR,CR,CR,RC,RC,6,True,False,False,False,True,True,False,False,False,False,False,False,True,False,False,False,False
+255,SP,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),"I would throw an error is another model is used with tools, otherwise one would not know that the tool is not used.",8,4,0.475,EX,EX,EX,RC,RC,SP,SP,SP,SP,23,False,False,False,False,False,False,False,False,False,False,False,False,False,False,True,False,False
+104,RC,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),mention the reason why we used `GetNoTouch` function in the code as a comment.,8,4,0.45,EX,RC,EX,EX,RC,RC,EX,RC,RC,14,False,False,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False
+141,RQ,unanimous,ANN-MR01=RQ(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),"Are you doing ""Icon - Button - Path"" instead of ""Icon - Path - Button"" for a reason? I like the latter because it's more consistent with existing UI (path - button).",8,4,0.45,SP,CN,SP,RQ,RQ,RQ,RQ,SP,RC,28,False,False,False,True,False,False,False,False,False,False,False,False,False,False,True,False,False
+244,SP,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),"<img width=""713"" alt=""Screenshot 2025-06-24 at 5 57 14 AM"" src=""https://github.com/user-attachments/assets/3b2784cf-332a-4eef-9254-9d315a2b8ef7"" />
+<img width=""911"" alt=""Screenshot 2025-06-24 at 5 57 30 AM"" src=""https://github.com/user-attachments/assets/916623c1-4210-4113-adb9-580fad564675"" />
+
+In TUI it shows the whole Query as the first user message in expanded view and then just the truncated portion on session list. I think for me it makes more sense to see the whole of the messages in the conversation view. Would add an extra step to need to go and expand any individual message to remember/see what was typed/written vs just scrolling past it.",8,4,0.45,RC,SP,SP,RQ,SP,SP,SP,RC,RC,119,False,True,True,False,False,False,False,True,False,True,True,False,False,False,True,False,False
+214,SP,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),"Can be changed to:
+```js
+import * as packageJson from './package.json' assert {type: ""json""};
+```
+
+But then the rollup file needs to be excluded from eslint, not sure what the better/nicer solution is
+
+Might be fixable with extra eslint config: https://github.com/eslint/eslint/discussions/15305#discussioncomment-2508948",8,4,0.425,RC,RC,RC,SP,SP,SP,SP,RC,RC,39,False,False,True,False,True,False,False,True,False,True,True,False,False,False,False,False,False
+329,AT,unanimous,ANN-MR01=AT(High); ANN-SG01=AT(High); ANN-ZN43=AT(Medium),Done in https://github.com/creationix/nvm/commit/bc91bc5c1f9ae41b2e4364810312636d02eb0d23.,8,4,0.425,EX,EX,EX,AT,AT,AT,AT,EX,RC,9,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False
+148,CN,unanimous,ANN-MR01=CN(Medium); ANN-SG01=CN(High); ANN-ZN43=CN(High),"Not sure about this naming, I understand what you mean in the context of this PR but otherwise not sure I would get it personally",8,3,0.4,RQ,AK,CN,RQ,RQ,CN,CN,CN,CN,25,False,False,False,False,False,False,False,False,False,True,False,False,False,False,True,False,False
+202,RC,majority,ANN-MR01=RC(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),"The format is always the same, so we can share it:
+
+```c++
+QTextCharFormat highlightFormat;
+highlightFormat.setBackground(Qt::yellow);
+
+QList<QTextEdit::ExtraSelection> extraSelections;
+while (m_textEdit->find(searchString))
+    extraSelections.append({ highlightFormat, m_textEdit->textCursor() });",8,3,0.4,OB,RC,RC,OB,RC,RC,OB,SP,RC,31,False,False,True,False,True,False,False,False,False,False,False,False,False,False,True,False,True
+85,SP,unanimous,ANN-MR01=SP(Medium); ANN-SG01=SP(High); ANN-ZN43=SP(High),"When a scanner error occurs in streaming mode after some chunks have already been sent, returning with c.JSON will mix JSON error responses with the newline-delimited streaming format, potentially confusing clients. Consider sending errors in the same streaming format when prompt.Stream is true, or documenting this edge case behavior.",8,3,0.375,CN,SP,SP,CN,SP,SP,SP,SP,RC,52,False,True,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+157,CN,majority,ANN-MR01=EX(Medium); ANN-SG01=CN(Medium); ANN-ZN43=CN(High),"Different fields depending on whether an API key is used or not? Isn't an API key always required for HIBP? This logic is probably legacy, for back when HIBP had two modes of operation (API key or no API key), but that isn't supported anymore AFAIK.",8,3,0.375,SP,CN,RQ,CN,CN,CN,CN,SP,SP,48,False,True,True,True,False,False,False,False,False,True,False,False,False,False,False,False,True
+261,SP,unanimous,ANN-MR01=SP(High); ANN-SG01=SP(Medium); ANN-ZN43=SP(High),"```suggestion
+                new_name = name.replace(""e_score_correction_bias"", ""e_score_correction.bias"")
+```
+I would prefer this (it's consistent with the naming for all other models), ~but I guess it's too late now.~",8,3,0.375,RC,RC,RC,SP,SP,SP,SP,SP,RC,22,False,False,False,False,True,True,False,False,False,True,False,False,False,False,True,False,False
+153,RC,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),"""Previously"" won't mean anything once merged, this should be reformulated to not refer to something that won't last",8,3,0.3,OB,OB,OB,RC,RC,RQ,RC,RC,RC,20,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False
+103,RC,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),"```suggestion
+   * in which case, the actual time usually does not have to be precise. For frame accurate seeking, use the [`currentTime`](#currenttime) property.
+```
+Let's need to add those pauses in the above so that the natural flow of readability is maintained.",8,2,0.3,SP,RC,RC,RC,SP,RC,SP,RC,RC,19,False,False,False,False,True,True,False,False,False,False,True,False,True,False,False,False,False
+32,RC,majority,ANN-MR01=RC(Medium); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),"The `useI18n` import and `t` constant are defined but never used in this component. The template uses `$t()` directly instead. Consider removing these unused imports to keep the code clean.
+
+```typescript
+// Remove these lines:
+import {useI18n} from 'vue-i18n'
+
+const {t} = useI18n()
+```
+```suggestion
+
+
+const route = useRoute()
+```",8,2,0.275,SP,RC,RC,RC,SP,RC,SP,RC,RC,30,False,False,True,False,True,True,True,False,False,False,False,True,False,False,False,False,True
+45,RC,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),"Please add a one-line description of what the variable is for (**see the example below**).
+
+```c++
+int64_t data = 0;       ///< The value/key of the node.
+```
+
+
+__
+[![sema-logo](https://app.semasoftware.com/img/sema-tray-logo.gif)](https://semasoftware.com/gh) &nbsp;**Summary:** :hammer_and_wrench: This code needs a fix&nbsp; | &nbsp;**Tags:** Inelegant",8,2,0.275,SP,RC,RC,RC,RC,RC,SP,SP,RC,44,False,True,True,False,True,False,False,True,False,False,False,False,True,True,False,False,False
+191,RC,majority,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),"```suggestion
+ * const array = [
+ *   { category: 'fruit', name: 'apple' },
+ *   { category: 'fruit', name: 'banana' },
+ *   { category: 'vegetable', name: 'carrot' },
+ * ];
+ * uniqBy(array, item => item.category).length
+ * // 2
+```",8,2,0.275,SP,RC,RC,RC,SP,RC,SP,RC,RC,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True
+161,RC,majority,ANN-MR01=RC(High); ANN-SG01=SP(Medium); ANN-ZN43=RC(High),"```suggestion
+  const [instance, updateInstance] = usePDF({ document: doc });
+
+```",8,2,0.25,SP,RC,RC,RC,SP,RC,SP,RC,RC,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,False,False,True
+210,RC,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),"Just to be consistent with the rest of the codebase, can you please make this `!= null`?",8,2,0.25,RQ,RQ,SP,RC,RC,RC,RC,RC,RC,16,False,False,False,True,False,False,True,False,False,False,False,False,False,True,False,False,False
+257,RC,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(Medium); ANN-ZN43=RC(High),"```suggestion
+        // Spawn a task to handle the connection. That way we can serve multiple connections
+```",8,2,0.25,SP,RC,RC,RC,SP,RC,SP,RC,RC,0,True,False,False,False,True,True,False,False,False,False,False,False,False,False,True,False,False
+204,RQ,majority,ANN-MR01=CR(Medium); ANN-SG01=RQ(Medium); ANN-ZN43=RQ(High),What do we want to do about the batch size? Have it as another input for run_tasks? Add this as a Kwargs param? @borisarzentar @hajdul88,8,2,0.2,SP,RQ,RQ,RQ,SP,RQ,RQ,RQ,RQ,25,False,False,True,True,False,False,False,False,True,False,False,False,False,False,True,False,True
+322,OB,unanimous,ANN-MR01=OB(High); ANN-SG01=OB(High); ANN-ZN43=OB(Medium),"This was already present, just moved up...",8,2,0.2,CN,CN,OB,OB,OB,OB,OB,OB,OB,7,True,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+208,RC,majority,ANN-MR01=RQ(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),"```suggestion
+    ) -> Optional[str]:
+```
+Translator.translate() returns `Optional[str]`, so shouldn't this also return that?",8,1,0.125,SP,RC,RC,RC,SP,RC,RC,RC,RC,12,False,False,False,True,True,True,True,False,False,False,True,True,False,False,False,True,True
+184,RC,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),nit - Delete instead of commenting out,8,0,0.1,,RC,RC,RC,RC,RC,RC,RC,RC,6,True,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False
+160,RC,unanimous,ANN-MR01=RC(Medium); ANN-SG01=RC(High); ANN-ZN43=RC(High),You'll need to wire in context into this method and use that for logger `klog.FromContext(ctx).V(4).Info(...` or drop that line.,8,0,0.024999999999999994,,RC,RC,RC,RC,RC,RC,RC,RC,25,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False
+101,RQ,unanimous,ANN-MR01=RQ(Medium); ANN-SG01=RQ(High); ANN-ZN43=RQ(High),For my education: why is `v_prime` and `D` (respectively) not also passed to `get_namespace`? Is it worth a comment for future readers?,8,0,0.0,,RQ,RQ,RQ,RQ,RQ,RQ,RQ,RQ,22,False,False,False,True,False,False,True,False,False,False,False,False,False,False,True,False,False
+218,RC,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),">PreferGenericOverNonGeneric [](http://example.com/codeflow?start=24&length=27)
+
+@copilot Change local function name to camelCased  #Closed",8,0,0.0,,RC,RC,RC,RC,RC,RC,RC,RC,17,False,False,False,True,False,False,False,True,True,False,False,False,False,False,False,False,False
+275,RC,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),"Change code to this, no need for passing via method.
+```
+model_mean = get_options('model').get('mean')
+model_deviation = get_options('model').get('deviation')
+crop_frame = (crop_frame - model_mean) / model_deviation
+```",8,0,0.0,,RC,RC,RC,RC,RC,RC,RC,RC,10,False,False,False,False,True,False,False,False,False,False,False,False,True,False,False,False,False
+305,RQ,unanimous,ANN-MR01=RQ(High); ANN-SG01=RQ(High); ANN-ZN43=RQ(High),What's with this extra string addition?,8,0,0.0,,RQ,RQ,RQ,RQ,RQ,RQ,RQ,RQ,7,True,False,False,True,False,False,False,False,False,False,False,False,False,False,False,False,False
+311,RC,unanimous,ANN-MR01=RC(High); ANN-SG01=RC(High); ANN-ZN43=RC(High),rename `setdefaultDownloadsPath` to `setDefaultDownloadsPath` to follow camelCase pattern,8,0,0.0,,RC,RC,RC,RC,RC,RC,RC,RC,8,True,False,False,False,False,False,True,False,False,False,False,False,True,False,False,False,False
+343,VF,unanimous,ANN-MR01=VF(High); ANN-SG01=VF(High); ANN-ZN43=VF(Medium),Could you add a test for -q as well?,8,0,0.0,,VF,VF,VF,VF,VF,VF,VF,VF,9,False,False,False,True,False,False,False,False,False,False,False,True,False,False,False,True,False

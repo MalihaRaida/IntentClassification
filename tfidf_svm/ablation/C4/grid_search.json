@@ -1,0 +1,866 @@
+[
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.16060606060606059
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.16060606060606059
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.16060606060606059
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.059701492537313425
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.16060606060606059
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.16060606060606059
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.16060606060606059
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.16060606060606059
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.16060606060606059
+  },
+  {
+    "clf__C": "0.01",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.16060606060606059
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.08888888888888888
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.07475961538461538
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.07163461538461538
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.05757575757575758
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.05757575757575758
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.05757575757575758
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.10129032258064516
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.08888888888888888
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.07163461538461538
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.11229508196721312
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.11229508196721312
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.07512820512820513
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.4066666666666666
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.40280612244897956
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.31047619047619046
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.42632850241545894
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.44903748733535964
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.4462719298245614
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.39513963161021987
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.38861111111111113
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.41227621483375965
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.4006951871657754
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.399281045751634
+  },
+  {
+    "clf__C": "0.1",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.41227621483375965
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.2839572192513369
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.2839572192513369
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.3079831932773109
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.2839572192513369
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.2839572192513369
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.27703081232493
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.28673173617272996
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.28950724637681163
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.2541509433962264
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.2748663101604278
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.2748663101604278
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.20583190394511147
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.33266095606521134
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.3380952380952381
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.327891156462585
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.4017085751128304
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.31032776747062457
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.30761904761904757
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.32382978723404254
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.3298245614035088
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.3031926406926407
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.3958333333333333
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.4005952380952381
+  },
+  {
+    "clf__C": "1.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.30121635610766045
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.31467391304347825
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.3211428571428571
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.3079831932773109
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.2828405797101449
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.27582417582417584
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.27703081232493
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.31444099378881984
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.3198515769944341
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.30685714285714283
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.30515010351966876
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.3094545454545455
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "None",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.3103641456582633
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.31467391304347825
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.3211428571428571
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.327891156462585
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.2828405797101449
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.2828405797101449
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "1",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.3127450980392157
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.31444099378881984
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.3198515769944341
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 1)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.3040816326530612
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.25}",
+    "dev_macro_f1": 0.40647989075371127
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 0.5}",
+    "dev_macro_f1": 0.3094545454545455
+  },
+  {
+    "clf__C": "10.0",
+    "clf__class_weight": "balanced",
+    "features__comment__char__ngram_range": "(2, 5)",
+    "features__comment__word__min_df": "2",
+    "features__comment__word__ngram_range": "(1, 2)",
+    "features__transformer_weights": "{'comment': 1.0, 'context': 1.0}",
+    "dev_macro_f1": 0.3103641456582633
+  }
+]

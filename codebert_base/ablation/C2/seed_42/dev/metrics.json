@@ -1,0 +1,98 @@
+{
+  "model": "microsoft/codebert-base",
+  "context": "C2",
+  "seed": 42,
+  "best_epoch": 9,
+  "dev_macro_f1": 0.16666666666666669,
+  "train_seconds": 8084.364558935165,
+  "hyperparameters": {
+    "seeds": [
+      42
+    ],
+    "epochs": 20,
+    "patience": 4,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "max_length": 512,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "class_weights": true,
+    "fp16": true,
+    "save_model": false,
+    "context": "C2",
+    "model_name": "microsoft/codebert-base"
+  },
+  "n": 47,
+  "accuracy": 0.3617021276595745,
+  "macro_precision": 0.16633333333333333,
+  "macro_recall": 0.19,
+  "macro_f1": 0.16666666666666669,
+  "weighted_precision": 0.35673758865248223,
+  "weighted_recall": 0.3617021276595745,
+  "weighted_f1": 0.3432624113475177,
+  "cohen_kappa": 0.12693498452012386,
+  "invalid_rate": 0.0,
+  "per_class": {
+    "RC": {
+      "precision": 0.48,
+      "recall": 0.6,
+      "f1": 0.5333333333333333,
+      "support": 20
+    },
+    "SP": {
+      "precision": 0.6,
+      "recall": 0.3,
+      "f1": 0.4,
+      "support": 10
+    },
+    "RQ": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 4
+    },
+    "CN": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 4
+    },
+    "EX": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4,
+      "support": 2
+    },
+    "AK": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "CR": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "VF": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "OB": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1": 0.3333333333333333,
+      "support": 2
+    },
+    "AT": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    }
+  }
+}

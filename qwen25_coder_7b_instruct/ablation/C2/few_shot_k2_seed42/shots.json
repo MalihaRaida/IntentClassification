@@ -1,0 +1,102 @@
+[
+  {
+    "text": "the labels and attention mask have been already padded, besides, the torch's behavior of padding differs from the transformers due to the existence of `pad_to_multiple_of` https://github.com/hiyouga/LLaMA-Factory/blob/382e932228d1bcfcdee0a25ee3f1977226f1c433/src/llamafactory/train/sft/workflow.py#L60",
+    "context": "@hiyouga: We recommend to build pos ids before https://github.com/hiyouga/LLaMA-Factory/blob/382e932228d1bcfcdee0a25ee3f1977226f1c433/src/llamafactory/data/collator.py#L133 and let data collator to pad this",
+    "label": "EX"
+  },
+  {
+    "text": "What do you think about caching args instance in a static and reusing that? Would save us several thousands allocations when starting the app and loading more complex controls.",
+    "context": "(no preceding comment: this is the first comment in the thread)",
+    "label": "SP"
+  },
+  {
+    "text": "Sweet. Thanks! This also makes it slightly easier to remove in the future because we'll just need to do a find all references for this type.",
+    "context": "@bartlomieju: +1 here - ideally we'd find a way to ban `bool` in permission code :D everything should be an enum here with descriptive name",
+    "label": "AK"
+  },
+  {
+    "text": "Can you add a test for this method?",
+    "context": "@Darksonn: This would still poison the lock. You have to drop it before you resume unwinding.",
+    "label": "VF"
+  },
+  {
+    "text": "Heads up: for better or worse, we set the line length to 80 characters - it'll come up after we run the CI.\n\nhttps://google.github.io/styleguide/pyguide.html#32-line-length",
+    "context": "(no preceding comment: this is the first comment in the thread)",
+    "label": "OB"
+  },
+  {
+    "text": "I have removed this part of the code that was marked as deprecated.",
+    "context": "@github-advanced-security[bot]: ## Potentially uninitialized local variable\n\nLocal variable 'code' may be used before it is initialized.\n\n[Show more details](https://github.com/ManimCommunity/manim/security/code-scanning/1801)",
+    "label": "AT"
+  },
+  {
+    "text": "```suggestion\n        twiggy_language_server = {\n```\nshould do it because it doesn't contain any invalid string characters to be enclosed in square brackets. Underscores are valid in strings.",
+    "context": "@dpetka2001: You could remove that, since it's not necessary because the LSP servers that are defined in `nvim-lspconfig` plugin spec get automatically resolved and installed. That will also give you the green light in the current test that's failing.",
+    "label": "RC"
+  },
+  {
+    "text": "makes sense, thanks for the explanation",
+    "context": "@mofeiZ: Nice, this switches us back to special casing non-reactive deps allowed by `exhaustive-deps` rule.\r\n\r\nThis code should now bail out (right)?\r\n```js\r\nhook useHook() {\r\n  const obj = {};\r\n  return useMemo(() => obj, []);\r\n}\r\n```",
+    "label": "AK"
+  },
+  {
+    "text": "Let me know what you think about leaving it like this, or if it's better to rework how the cores are stored in the `struct`.",
+    "context": "(no preceding comment: this is the first comment in the thread)",
+    "label": "RQ"
+  },
+  {
+    "text": "Why do we have `any` here? Can this not be `HTMLElement`?",
+    "context": "(no preceding comment: this is the first comment in the thread)",
+    "label": "RQ"
+  },
+  {
+    "text": "Not sure if removing region was intentional or not.",
+    "context": "(no preceding comment: this is the first comment in the thread)",
+    "label": "CN"
+  },
+  {
+    "text": "nit: it could be an OffscreenCanvas too, right ?",
+    "context": "@timvandermeij: Isn't this an API-breaking change? If so, this patch should either be labeled as `[api-minor]` with a working fallback and deprecation warning, or as `[api-major]` if no sensible fallback can be used here.",
+    "label": "SP"
+  },
+  {
+    "text": "```suggestion\n        logger.LogInformation(\"ContextualFunctionProvider: Number of function to vectorize: {Count}\", vectorizationInfo.Count);\n```",
+    "context": "@westey-m: I believe record is not recommended due to their perf cost. A regular class should probably be OK here too.",
+    "label": "RC"
+  },
+  {
+    "text": "I've fixed some syntax errors in this file (e.g a name pattern can't be followed by anything else) to ensure everything is also parsable by the python parser.",
+    "context": "@isidentical: I am not sure if this is the correct solution; it originates from the assumptions that for each `match_statement`/`case_statement` node, there will be only one valid `match`/`case` keyword for the context. So we simply yield a line; and for all following encounters of child nodes, we process them as usual.",
+    "label": "AT"
+  },
+  {
+    "text": "George had [some suggestions](https://docs.google.com/presentation/d/10uVkLRx7justQUvXvaNMGh8mIFZbMGzTYkYw_xWgySc/edit#slide=id.gebc207a217_0_207) for Owl staggered grid to reduce allocations that might apply here. I haven't had a chance to look at them in depth yet—I'm ok to keep this approach at the cost of some perf if it improves readability significantly.",
+    "context": "@nickbutcher: Do this once outside of the `map`.",
+    "label": "CR"
+  },
+  {
+    "text": "FYI, adding a `main()` function prevents variables like `parser` and `args` from being globals.",
+    "context": "(no preceding comment: this is the first comment in the thread)",
+    "label": "EX"
+  },
+  {
+    "text": "@finnschiermer : Is this guaranteed to work for shared groups?",
+    "context": "(no preceding comment: this is the first comment in the thread)",
+    "label": "VF"
+  },
+  {
+    "text": "tc.cache_variables will pass -DXXX=ON/OFF to the command line, but tc.variables will store those variables in conan_toolchain.cmake instead. Depending when project() is called by CMake, it may affect this behavior. Passing python boolean is also totally fine, CMake is smart to understand these values, unless if you do something like `IF(STREQUAL \"${BUILD_TESTING}\" \"ON\")`",
+    "context": "@uilianries: Conan 1.x does not provide access self.dependencies in test(), but we still can cache information and restore there. It's a pattern used in ConanCenterIndex when needed.",
+    "label": "CN"
+  },
+  {
+    "text": "I'll turn these on in experimental in follow up PRs.",
+    "context": "(no preceding comment: this is the first comment in the thread)",
+    "label": "CR"
+  },
+  {
+    "text": "Likewise, for affiliates, companies shouldn't be reported.",
+    "context": "@smicallef: I don't think we should be reporting GEOINFO for affiliates.",
+    "label": "OB"
+  }
+]

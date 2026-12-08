@@ -1,0 +1,98 @@
+{
+  "model": "bert-base-uncased",
+  "context": "C1",
+  "seed": 42,
+  "best_epoch": 11,
+  "dev_macro_f1": 0.30908477487424857,
+  "train_seconds": 18803.61387014389,
+  "hyperparameters": {
+    "seeds": [
+      42
+    ],
+    "epochs": 20,
+    "patience": 4,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "max_length": 512,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "class_weights": true,
+    "fp16": true,
+    "save_model": false,
+    "context": "C1",
+    "model_name": "bert-base-uncased"
+  },
+  "n": 47,
+  "accuracy": 0.3617021276595745,
+  "macro_precision": 0.31019536019536015,
+  "macro_recall": 0.39,
+  "macro_f1": 0.30908477487424857,
+  "weighted_precision": 0.4012028160964331,
+  "weighted_recall": 0.3617021276595745,
+  "weighted_f1": 0.35558879343873745,
+  "cohen_kappa": 0.20741989881956158,
+  "invalid_rate": 0.0,
+  "per_class": {
+    "RC": {
+      "precision": 0.5384615384615384,
+      "recall": 0.35,
+      "f1": 0.42424242424242425,
+      "support": 20
+    },
+    "SP": {
+      "precision": 0.3333333333333333,
+      "recall": 0.3,
+      "f1": 0.3157894736842105,
+      "support": 10
+    },
+    "RQ": {
+      "precision": 0.2857142857142857,
+      "recall": 0.5,
+      "f1": 0.36363636363636365,
+      "support": 4
+    },
+    "CN": {
+      "precision": 0.1111111111111111,
+      "recall": 0.25,
+      "f1": 0.15384615384615385,
+      "support": 4
+    },
+    "EX": {
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "f1": 0.5,
+      "support": 2
+    },
+    "AK": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "CR": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "VF": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "OB": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 2
+    },
+    "AT": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "support": 1
+    }
+  }
+}

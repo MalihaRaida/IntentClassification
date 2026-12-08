@@ -1,0 +1,4 @@
+split,n,C1_with_context,C1_mean_chars,C2_with_context,C2_mean_chars,C3_with_context,C3_mean_chars,C4_mean_chars
+train,232,232,853,142,146,215,757,1901
+dev,47,47,803,30,160,43,753,1862
+test,47,47,955,29,168,44,871,2140

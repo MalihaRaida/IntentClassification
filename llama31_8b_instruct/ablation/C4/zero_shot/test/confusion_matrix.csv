@@ -1,0 +1,11 @@
+,pred_RC,pred_SP,pred_RQ,pred_CN,pred_EX,pred_AK,pred_CR,pred_VF,pred_OB,pred_AT
+gold_RC,12,7,0,0,0,0,0,0,0,0
+gold_SP,4,4,0,2,0,0,0,0,0,0
+gold_RQ,1,1,2,0,0,0,0,0,0,0
+gold_CN,1,0,2,1,0,0,0,0,0,0
+gold_EX,1,0,0,0,0,0,0,0,1,0
+gold_AK,0,0,0,0,0,1,0,0,0,0
+gold_CR,0,0,0,0,0,0,1,0,0,0
+gold_VF,0,0,0,1,0,0,0,1,0,0
+gold_OB,1,0,0,1,0,0,0,0,1,0
+gold_AT,0,0,0,0,0,0,0,0,0,1

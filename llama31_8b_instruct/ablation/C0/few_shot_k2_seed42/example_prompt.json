@@ -1,0 +1,170 @@
+[
+  {
+    "role": "system",
+    "content": "You are an expert annotator of code review comments on GitHub pull requests.\nClassify the communicative intent of a single review comment into exactly one of these categories:\n\nRC - Request a Change: Directs the recipient to modify code, docs, tests or config; action is expected. Markers: imperatives (rename, remove, add, fix), should/must/needs to. Rhetorical directive questions (\"Shouldn't this be snake_case?\") are RC.\nSP - Suggest / Propose: Offers an alternative as an option, not a requirement. Markers: you could, consider, might want to, alternatively, what about, up to you, not a blocker.\nRQ - Request Clarification: Seeks information, rationale or understanding; expects an answer, not a code change. Markers: Why did you...? What does this...? Can you explain...?\nCN - Raise a Concern / Uncertainty: Flags a potential problem or risk without prescribing a fix. Markers: this might, I'm not sure this handles, I'm concerned that, this could.\nEX - Provide an Explanation: Supplies rationale, context or a direct answer to a question. Markers: because, the reason is, for context, note that, yes that's intentional.\nAK - Acknowledge: Expresses a stance (approval, disagreement, appreciation, acceptance) without new information. Markers: LGTM, Good catch!, Makes sense, I disagree, Thanks.\nCR - Coordinate the Review: Manages review logistics: assignment, timing, blocking status, follow-ups, pinging people. Markers: cc @..., could you review, let's wait until, I'll do it in a follow-up PR.\nVF - Request Validation: Asks the recipient to empirically verify behaviour: run tests, add a test, reproduce a bug, check a platform. Markers: Can you verify..., Does this work on..., Can you add a test for...\nOB - Report an Observation: States a neutral factual finding about existing code without directing action or calling it a problem. Markers: The existing implementation already..., I noticed that..., This was already present.\nAT - Action Taken: Reports that a change, fix or investigation has already been completed. Markers: I've updated..., Fixed in commit..., Done, I have removed this.\n\nRules:\n- Label what the comment does, not what it looks like (a question that functions as a directive is RC).\n- Assign exactly one label. If two labels are equally plausible, pick the one that comes first in this priority order: RC > VF > SP > CN > RQ > EX > OB > AK > AT > CR.\n- Answer with only the two-letter code (e.g. RC) and nothing else."
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nthe labels and attention mask have been already padded, besides, the torch's behavior of padding differs from the transformers due to the existence of `pad_to_multiple_of` https://github.com/hiyouga/LLaMA-Factory/blob/382e932228d1bcfcdee0a25ee3f1977226f1c433/src/llamafactory/train/sft/workflow.py#L60\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "EX"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nWhat do you think about caching args instance in a static and reusing that? Would save us several thousands allocations when starting the app and loading more complex controls.\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "SP"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nSweet. Thanks! This also makes it slightly easier to remove in the future because we'll just need to do a find all references for this type.\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "AK"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nCan you add a test for this method?\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "VF"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nHeads up: for better or worse, we set the line length to 80 characters - it'll come up after we run the CI.\n\nhttps://google.github.io/styleguide/pyguide.html#32-line-length\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "OB"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nI have removed this part of the code that was marked as deprecated.\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "AT"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\n```suggestion\n        twiggy_language_server = {\n```\nshould do it because it doesn't contain any invalid string characters to be enclosed in square brackets. Underscores are valid in strings.\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "RC"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nmakes sense, thanks for the explanation\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "AK"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nLet me know what you think about leaving it like this, or if it's better to rework how the cores are stored in the `struct`.\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "RQ"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nWhy do we have `any` here? Can this not be `HTMLElement`?\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "RQ"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nNot sure if removing region was intentional or not.\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "CN"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nnit: it could be an OffscreenCanvas too, right ?\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "SP"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\n```suggestion\n        logger.LogInformation(\"ContextualFunctionProvider: Number of function to vectorize: {Count}\", vectorizationInfo.Count);\n```\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "RC"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nI've fixed some syntax errors in this file (e.g a name pattern can't be followed by anything else) to ensure everything is also parsable by the python parser.\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "AT"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nGeorge had [some suggestions](https://docs.google.com/presentation/d/10uVkLRx7justQUvXvaNMGh8mIFZbMGzTYkYw_xWgySc/edit#slide=id.gebc207a217_0_207) for Owl staggered grid to reduce allocations that might apply here. I haven't had a chance to look at them in depth yet—I'm ok to keep this approach at the cost of some perf if it improves readability significantly.\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "CR"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nFYI, adding a `main()` function prevents variables like `parser` and `args` from being globals.\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "EX"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\n@finnschiermer : Is this guaranteed to work for shared groups?\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "VF"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\ntc.cache_variables will pass -DXXX=ON/OFF to the command line, but tc.variables will store those variables in conan_toolchain.cmake instead. Depending when project() is called by CMake, it may affect this behavior. Passing python boolean is also totally fine, CMake is smart to understand these values, unless if you do something like `IF(STREQUAL \"${BUILD_TESTING}\" \"ON\")`\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "CN"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nI'll turn these on in experimental in follow up PRs.\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "CR"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nLikewise, for affiliates, companies shouldn't be reported.\n\"\"\"\n\nIntent label:"
+  },
+  {
+    "role": "assistant",
+    "content": "OB"
+  },
+  {
+    "role": "user",
+    "content": "Review comment:\n\"\"\"\nShould this be something like\n```suggestion\n\t\t\t\t\t\tname: 'permissions_me_type',\n```\n?\n\"\"\"\n\nIntent label:"
+  }
+]

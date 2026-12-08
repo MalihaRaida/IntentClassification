@@ -1,0 +1,194 @@
+run,setting,item_id,gold,C0_pred,ctx_pred,kind
+TF-IDF+LR,C1,45,RC,SP,RC,fixed
+TF-IDF+LR,C1,317,CN,CN,SP,broken
+TF-IDF+LR,C2,45,RC,SP,RC,fixed
+TF-IDF+LR,C2,86,SP,SP,OB,broken
+TF-IDF+LR,C2,103,RC,RC,OB,broken
+TF-IDF+LR,C2,104,RC,RC,EX,broken
+TF-IDF+LR,C2,136,SP,RC,SP,fixed
+TF-IDF+LR,C2,153,RC,RC,OB,broken
+TF-IDF+LR,C2,184,RC,RC,SP,broken
+TF-IDF+LR,C2,210,RC,RC,VF,broken
+TF-IDF+LR,C2,261,SP,SP,RC,broken
+TF-IDF+LR,C2,317,CN,CN,SP,broken
+TF-IDF+LR,C3,45,RC,SP,RC,fixed
+TF-IDF+LR,C3,317,CN,CN,SP,broken
+TF-IDF+SVM,C1,85,SP,RC,SP,fixed
+TF-IDF+SVM,C1,104,RC,RC,EX,broken
+TF-IDF+SVM,C3,40,RC,RC,SP,broken
+TF-IDF+SVM,C3,85,SP,RC,SP,fixed
+BERT s42,C1,8,SP,SP,RC,broken
+BERT s42,C1,73,SP,EX,SP,fixed
+BERT s42,C1,103,RC,RC,CN,broken
+BERT s42,C1,104,RC,RC,EX,broken
+BERT s42,C1,141,RQ,CN,RQ,fixed
+BERT s42,C1,157,CN,CN,RQ,broken
+BERT s42,C1,214,SP,SP,RC,broken
+BERT s42,C1,278,EX,OB,EX,fixed
+BERT s42,C1,317,CN,CN,RQ,broken
+BERT s42,C2,8,SP,SP,RC,broken
+BERT s42,C2,18,EX,EX,RC,broken
+BERT s42,C2,86,SP,SP,EX,broken
+BERT s42,C2,89,SP,RQ,SP,fixed
+BERT s42,C2,104,RC,RC,EX,broken
+BERT s42,C2,141,RQ,CN,RQ,fixed
+BERT s42,C2,157,CN,CN,RQ,broken
+BERT s42,C2,214,SP,SP,RC,broken
+BERT s42,C2,218,RC,RC,OB,broken
+BERT s42,C2,278,EX,OB,EX,fixed
+BERT s42,C2,305,RQ,RQ,VF,broken
+BERT s42,C2,317,CN,CN,SP,broken
+BERT s42,C3,8,SP,SP,RQ,broken
+BERT s42,C3,32,RC,RC,SP,broken
+BERT s42,C3,45,RC,RC,OB,broken
+BERT s42,C3,86,SP,SP,EX,broken
+BERT s42,C3,103,RC,RC,CN,broken
+BERT s42,C3,104,RC,RC,EX,broken
+BERT s42,C3,143,RC,RC,SP,broken
+BERT s42,C3,157,CN,CN,RQ,broken
+BERT s42,C3,160,RC,RC,SP,broken
+BERT s42,C3,191,RC,RC,CN,broken
+BERT s42,C3,202,RC,RC,OB,broken
+BERT s42,C3,204,RQ,RQ,SP,broken
+BERT s42,C3,214,SP,SP,OB,broken
+BERT s42,C3,218,RC,RC,OB,broken
+BERT s42,C3,257,RC,RC,OB,broken
+BERT s42,C3,275,RC,RC,SP,broken
+BERT s42,C3,278,EX,OB,EX,fixed
+BERT s42,C3,311,RC,RC,SP,broken
+BERT s42,C3,317,CN,CN,RQ,broken
+CodeBERT s42,C1,40,RC,RQ,RC,fixed
+CodeBERT s42,C1,85,SP,OB,SP,fixed
+CodeBERT s42,C1,101,RQ,RQ,AT,broken
+CodeBERT s42,C1,103,RC,RC,OB,broken
+CodeBERT s42,C1,141,RQ,RQ,SP,broken
+CodeBERT s42,C1,148,CN,CN,RQ,broken
+CodeBERT s42,C1,160,RC,RC,SP,broken
+CodeBERT s42,C1,184,RC,RC,OB,broken
+CodeBERT s42,C1,202,RC,RC,AK,broken
+CodeBERT s42,C1,204,RQ,RQ,RC,broken
+CodeBERT s42,C1,218,RC,RC,RQ,broken
+CodeBERT s42,C1,244,SP,SP,RC,broken
+CodeBERT s42,C1,257,RC,RC,OB,broken
+CodeBERT s42,C1,275,RC,RC,OB,broken
+CodeBERT s42,C1,317,CN,RQ,CN,fixed
+CodeBERT s42,C1,322,OB,SP,OB,fixed
+CodeBERT s42,C1,343,VF,VF,CN,broken
+CodeBERT s42,C2,18,EX,CN,EX,fixed
+CodeBERT s42,C2,86,SP,SP,EX,broken
+CodeBERT s42,C2,101,RQ,RQ,EX,broken
+CodeBERT s42,C2,143,RC,RC,AT,broken
+CodeBERT s42,C2,153,RC,RC,CN,broken
+CodeBERT s42,C2,160,RC,RC,AT,broken
+CodeBERT s42,C2,184,RC,RC,CR,broken
+CodeBERT s42,C2,305,RQ,RQ,VF,broken
+CodeBERT s42,C2,311,RC,RC,RQ,broken
+CodeBERT s42,C3,8,SP,RC,SP,fixed
+CodeBERT s42,C3,32,RC,RC,SP,broken
+CodeBERT s42,C3,45,RC,RC,SP,broken
+CodeBERT s42,C3,73,SP,CN,SP,fixed
+CodeBERT s42,C3,85,SP,OB,SP,fixed
+CodeBERT s42,C3,86,SP,SP,CN,broken
+CodeBERT s42,C3,101,RQ,RQ,SP,broken
+CodeBERT s42,C3,103,RC,RC,SP,broken
+CodeBERT s42,C3,136,SP,RC,SP,fixed
+CodeBERT s42,C3,143,RC,RC,CN,broken
+CodeBERT s42,C3,148,CN,CN,SP,broken
+CodeBERT s42,C3,153,RC,RC,CN,broken
+CodeBERT s42,C3,157,CN,RQ,CN,fixed
+CodeBERT s42,C3,160,RC,RC,SP,broken
+CodeBERT s42,C3,161,RC,RC,SP,broken
+CodeBERT s42,C3,184,RC,RC,SP,broken
+CodeBERT s42,C3,204,RQ,RQ,SP,broken
+CodeBERT s42,C3,208,RC,RC,SP,broken
+CodeBERT s42,C3,218,RC,RC,SP,broken
+CodeBERT s42,C3,235,RC,RC,SP,broken
+CodeBERT s42,C3,257,RC,RC,RQ,broken
+CodeBERT s42,C3,275,RC,RC,RQ,broken
+CodeBERT s42,C3,305,RQ,RQ,SP,broken
+CodeBERT s42,C3,311,RC,RC,CN,broken
+CodeBERT s42,C3,317,CN,RQ,CN,fixed
+CodeBERT s42,C3,343,VF,VF,SP,broken
+Llama zero,C1,8,SP,SP,RC,broken
+Llama zero,C1,32,RC,SP,RC,fixed
+Llama zero,C1,40,RC,SP,RC,fixed
+Llama zero,C1,73,SP,SP,CN,broken
+Llama zero,C1,85,SP,SP,RC,broken
+Llama zero,C1,113,VF,CN,VF,fixed
+Llama zero,C1,136,SP,SP,RC,broken
+Llama zero,C1,244,SP,SP,RC,broken
+Llama zero,C1,263,OB,OB,RC,broken
+Llama zero,C1,305,RQ,RQ,RC,broken
+Llama zero,C2,32,RC,SP,RC,fixed
+Llama zero,C2,85,SP,SP,RC,broken
+Llama zero,C2,204,RQ,SP,RQ,fixed
+Llama zero,C3,32,RC,SP,RC,fixed
+Llama zero,C3,73,SP,SP,CN,broken
+Llama zero,C3,85,SP,SP,RC,broken
+Llama zero,C3,89,SP,SP,RC,broken
+Llama zero,C3,204,RQ,SP,RQ,fixed
+Llama zero,C3,214,SP,SP,RC,broken
+Llama zero,C3,305,RQ,RQ,RC,broken
+Llama few,C1,8,SP,RC,SP,fixed
+Llama few,C1,32,RC,RC,OB,broken
+Llama few,C1,89,SP,RC,SP,fixed
+Llama few,C1,141,RQ,RQ,RC,broken
+Llama few,C1,153,RC,RC,EX,broken
+Llama few,C1,161,RC,RC,SP,broken
+Llama few,C1,191,RC,RC,SP,broken
+Llama few,C1,218,RC,RC,EX,broken
+Llama few,C1,261,SP,SP,RC,broken
+Llama few,C1,305,RQ,RQ,OB,broken
+Llama few,C2,8,SP,RC,SP,fixed
+Llama few,C2,18,EX,EX,RC,broken
+Llama few,C2,32,RC,RC,OB,broken
+Llama few,C2,148,CN,RQ,CN,fixed
+Llama few,C2,161,RC,RC,SP,broken
+Llama few,C2,191,RC,RC,SP,broken
+Llama few,C2,257,RC,RC,SP,broken
+Llama few,C3,18,EX,EX,SP,broken
+Llama few,C3,32,RC,RC,OB,broken
+Llama few,C3,89,SP,RC,SP,fixed
+Llama few,C3,160,RC,RC,EX,broken
+Llama few,C3,161,RC,RC,SP,broken
+Llama few,C3,191,RC,RC,SP,broken
+Llama few,C3,218,RC,RC,EX,broken
+Llama few,C3,235,RC,SP,RC,fixed
+Llama few,C3,257,RC,RC,SP,broken
+Llama few,C3,305,RQ,RQ,RC,broken
+Llama few,C3,317,CN,RQ,CN,fixed
+Qwen zero,C1,40,RC,RC,SP,broken
+Qwen zero,C1,89,SP,SP,RC,broken
+Qwen zero,C1,157,CN,CN,RQ,broken
+Qwen zero,C1,202,RC,OB,RC,fixed
+Qwen zero,C2,40,RC,RC,RQ,broken
+Qwen zero,C2,157,CN,CN,RQ,broken
+Qwen zero,C3,157,CN,CN,RQ,broken
+Qwen few,C1,8,SP,RC,SP,fixed
+Qwen few,C1,85,SP,SP,EX,broken
+Qwen few,C1,103,RC,RC,SP,broken
+Qwen few,C1,104,RC,RC,EX,broken
+Qwen few,C1,148,CN,CN,RQ,broken
+Qwen few,C1,191,RC,RC,EX,broken
+Qwen few,C1,255,SP,SP,RC,broken
+Qwen few,C1,261,SP,SP,RC,broken
+Qwen few,C1,263,OB,OB,VF,broken
+Qwen few,C1,322,OB,OB,AT,broken
+Qwen few,C2,40,RC,RC,RQ,broken
+Qwen few,C2,85,SP,SP,RC,broken
+Qwen few,C2,148,CN,CN,RQ,broken
+Qwen few,C2,157,CN,CN,RQ,broken
+Qwen few,C2,218,RC,RC,AK,broken
+Qwen few,C2,255,SP,SP,RC,broken
+Qwen few,C2,322,OB,OB,AT,broken
+Qwen few,C3,8,SP,RC,SP,fixed
+Qwen few,C3,18,EX,CN,EX,fixed
+Qwen few,C3,40,RC,RC,RQ,broken
+Qwen few,C3,85,SP,SP,EX,broken
+Qwen few,C3,104,RC,RC,SP,broken
+Qwen few,C3,148,CN,CN,RQ,broken
+Qwen few,C3,157,CN,CN,RQ,broken
+Qwen few,C3,184,RC,RC,AK,broken
+Qwen few,C3,202,RC,RC,SP,broken
+Qwen few,C3,218,RC,RC,AK,broken
+Qwen few,C3,322,OB,OB,AT,broken

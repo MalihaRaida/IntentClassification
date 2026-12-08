@@ -1,0 +1,102 @@
+[
+  {
+    "text": "the labels and attention mask have been already padded, besides, the torch's behavior of padding differs from the transformers due to the existence of `pad_to_multiple_of` https://github.com/hiyouga/LLaMA-Factory/blob/382e932228d1bcfcdee0a25ee3f1977226f1c433/src/llamafactory/train/sft/workflow.py#L60",
+    "context": "Title: [model] Support MiniCPM-V\nDescription: # What does this PR do?\n\nSupport Video/Image fine-tuning of MiniCPM-V-2.6 (w/o inference for now)\n\nFixes #6287\n\n## Before submitting\n\n- [x] Did you read the [contributor guideline](https://github.com/hiyouga/LLaMA-Factory/blob/main/.github/CONTRIBUTING.md)?\n- [x] Did you write any new necessary tests?",
+    "label": "EX"
+  },
+  {
+    "text": "What do you think about caching args instance in a static and reusing that? Would save us several thousands allocations when starting the app and loading more complex controls.",
+    "context": "Title: Fix DynamicResource in Style resources\nDescription: ## What does the pull request do?\n\nAs #3590 describes, placing a resource that itself uses a `{DynamicResouce}` in a `Style.Resources` or `Styles.Resources` caused the dynamic resource to not take effect.\n\nThis was because the parent `Styles` object wasn't informing added child styles when resources change, and of course resources can change for a `Style` when is added as a child of a `Styles` object.\n\nBonus change: make `StyledElement.Styles` readonly. It was already readonly in Application and I can't see a reason it should be writab\n[...]",
+    "label": "SP"
+  },
+  {
+    "text": "Sweet. Thanks! This also makes it slightly easier to remove in the future because we'll just need to do a find all references for this type.",
+    "context": "Title: feat(unstable): --allow-net subdomain wildcards\nDescription: Closes #6532.\n\n```ts\n// deno run --unstable-subdomain-wildcards --allow-net=*.github.com main.ts\n\nawait fetch(\"https://foo.github.com\");\n```\n\nSupports one wildcard which must be the first label. Doesn't support wildcards in a middle label like `cloudformation.*.amazonaws.com` as one user requested. Based on https://developers.cloudflare.com/dns/manage-dns-records/reference/wildcard-dns-records/#aspects-to-consider.\n\n> **https only**\n> `deno run --allow-net=https://* server.js`\n> or\n> `deno run --allow-net=*/**:443 server.js`\n[...]",
+    "label": "AK"
+  },
+  {
+    "text": "Can you add a test for this method?",
+    "context": "Title: sync: add `watch::Sender::send_modify` method\nDescription: `send_modify` allows to modify inner value without having to allocate new value which can be expensive if the inner value is for example struct that holds a lot of data.",
+    "label": "VF"
+  },
+  {
+    "text": "Heads up: for better or worse, we set the line length to 80 characters - it'll come up after we run the CI.\n\nhttps://google.github.io/styleguide/pyguide.html#32-line-length",
+    "context": "Title: [Python] Observability: Strip C++ flags when compiling C files\nDescription: Fixes #41611\n\nBuilding `grpcio-observability` on macOS with Apple clang from source failed with `error: invalid argument '-std=c++17' not allowed with 'C'`.\n\nFix by overriding `BuildExt.build_extensions()` to strip C++-only flags (`-std=c++17`, `-stdlib=libc++`) when compiling `.c` files, mirroring the same pattern already used in [`src/python/grpcio/commands.py`](https://github.com/grpc/grpc/blob/v1.78.0/src/python/grpcio/commands.py#L292-L353).\n\n**Testing**\n\n```\ncd src/python/grpcio_observability/\nrm -rf build\n[...]",
+    "label": "OB"
+  },
+  {
+    "text": "I have removed this part of the code that was marked as deprecated.",
+    "context": "Title: Add type annotations to `text_mobject.py`\nDescription: ## Overview: What does this pull request change?\r\n\n## Reviewer Checklist\r\n- [ ] The PR title is descriptive enough for the changelog, and the PR is labeled correctly\r\n- [ ] If applicable: newly added non-private functions and classes have a docstring including a short summary and a PARAMETERS section\r\n- [ ] If applicable: newly added functions and classes are tested",
+    "label": "AT"
+  },
+  {
+    "text": "```suggestion\n        twiggy_language_server = {\n```\nshould do it because it doesn't contain any invalid string characters to be enclosed in square brackets. Underscores are valid in strings.",
+    "context": "Title: feat(extras): added twig language\nDescription: ## Description\n\nAdds Twig templates language support as en extra.\n\nExplanation for the tools choices:\n- Linter/formatter: Twigcs and Twig-cs-fixer both follow the [coding standards](https://twig.symfony.com/doc/3.x/coding_standards.html) recommended by the Symfony Project, maintainers of Twig.\n- LSP: I don't know it Twiggy is considered a standard in the community. I picked it because it's the only server specific to Twig. The other options are HTML servers that also include support for several templates languages. I've been using it for a\n[...]",
+    "label": "RC"
+  },
+  {
+    "text": "makes sense, thanks for the explanation",
+    "context": "Title: [compiler] Distingush optional/extraneous deps\nDescription: In ValidateExhaustiveDependencies, I previously changed to allow extraneous dependencies as long as they were non-reactive. Here we make that more precise, and distinguish between values that are definitely referenced in the memo function but optional as dependencies vs values that are not even referenced in the memo function. The latter now error as extraneous even if they're non-reactive. This also turned up a case where constant-folded primitives could show up as false positives of the latter category, so now we track manual\n[...]",
+    "label": "AK"
+  },
+  {
+    "text": "Let me know what you think about leaving it like this, or if it's better to rework how the cores are stored in the `struct`.",
+    "context": "Title: Use core ID when selecting cores\nDescription: ### Description\n\nWe were using version `1.6.10` with a configuration for the reservable cores as the following:\n\n`reservable_cores = \"1-31,33-63\"`\n\nIf the available cores are not a continuous set, the core selector might panic when trying to select cores. This happened when we tried to upgrade to version `1.7.7`.\n\nFor example, consider a scenario where the available cores for the selector are the following:\n\n    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36,\n[...]",
+    "label": "RQ"
+  },
+  {
+    "text": "Why do we have `any` here? Can this not be `HTMLElement`?",
+    "context": "Title: fix: tab navigation not working in Fixed Layout due to event listener timing issue\nDescription: ## Problem\r\n\nTab navigation between input widgets was not working in Fixed Layout applications. Users reported that pressing the Tab key would not move focus to the next input widget in the expected order (top-to-bottom, left-to-right), instead following the browser's default DOM-based tab order.\r\n\nThis issues was raised by an Enterprise user [here](https://theappsmith.slack.com/archives/C0341RERY4R/p1758112042665109)\r\n\n## Root Cause\r\n\nThe issue was caused by a **timing problem** in the `useW\n[...]",
+    "label": "RQ"
+  },
+  {
+    "text": "Not sure if removing region was intentional or not.",
+    "context": "Title: Custom user agent\nDescription: Added custom user agent",
+    "label": "CN"
+  },
+  {
+    "text": "nit: it could be an OffscreenCanvas too, right ?",
+    "context": "Title: [api-minor] Move getContext call to InternalRenderTask\nDescription: Move the `getContext` call out of `_createContext` and into `InternalRenderTask#initializeGraphics` and adapt tests accordingly.\n\nThis is a precursor to moving the call into a worker thread to let us use `OffscreenCanvas`. The current position wouldn't work since we make transformations to the canvas object after the `getContext` call, which isn't allowed for `OffscreenCanvas`. Also it isn't allowed to clone or `transferControlToOffscreen` the canvas after the `getContext` call.",
+    "label": "SP"
+  },
+  {
+    "text": "```suggestion\n        logger.LogInformation(\"ContextualFunctionProvider: Number of function to vectorize: {Count}\", vectorizationInfo.Count);\n```",
+    "context": "Title: .Net: Logging for contextual function selection\nDescription: ### Motivation, Context and Description\n\nThis PR adds logging functionality to the contextual function selection.\n\nContributes to: https://github.com/microsoft/semantic-kernel/issues/10074",
+    "label": "RC"
+  },
+  {
+    "text": "I've fixed some syntax errors in this file (e.g a name pattern can't be followed by anything else) to ensure everything is also parsable by the python parser.",
+    "context": "Title: Fix line generation for `match match:` / `case case:`\nDescription: Fixes #2660",
+    "label": "AT"
+  },
+  {
+    "text": "George had [some suggestions](https://docs.google.com/presentation/d/10uVkLRx7justQUvXvaNMGh8mIFZbMGzTYkYw_xWgySc/edit#slide=id.gebc207a217_0_207) for Owl staggered grid to reduce allocations that might apply here. I haven't had a chance to look at them in depth yet—I'm ok to keep this approach at the cost of some perf if it improves readability significantly.",
+    "context": "Title: [Jetnews] Custom interests layout\nDescription: ![Screenshot 2021-09-27 at 18 53 49](https://user-images.githubusercontent.com/7014464/134952580-ca7864e6-82e6-444a-a69e-caaeef2b0532.png)\n![Screenshot 2021-09-27 at 18 53 57](https://user-images.githubusercontent.com/7014464/134952598-e786f216-d610-4173-a2bf-15163d811238.png)",
+    "label": "CR"
+  },
+  {
+    "text": "FYI, adding a `main()` function prevents variables like `parser` and `args` from being globals.",
+    "context": "Title: Numerous fixes, cleanups for the python code\nDescription: I tried to start with the obvious and end with the more controversial. So if you want to take the fixes but keep the same code-style, then feel free to merge only the front-half of this.\n\nEnjoy!",
+    "label": "EX"
+  },
+  {
+    "text": "@finnschiermer : Is this guaranteed to work for shared groups?",
+    "context": "Title: Add -[RLMRealm saveCopyToPath:]\nDescription: We've had a few requests for this functionality pop up and there's no reason not to expose it.\n\n@alazier",
+    "label": "VF"
+  },
+  {
+    "text": "tc.cache_variables will pass -DXXX=ON/OFF to the command line, but tc.variables will store those variables in conan_toolchain.cmake instead. Depending when project() is called by CMake, it may affect this behavior. Passing python boolean is also totally fine, CMake is smart to understand these values, unless if you do something like `IF(STREQUAL \"${BUILD_TESTING}\" \"ON\")`",
+    "context": "Title: Improve Conan recipe support\nDescription: ## Description\n\nHello! This PR brings a better compatibility and usability with Conan 2.x for the recipe maintained in this repository. Here is some information to understand these changes:\n\n- Using methods export and export_source give us a fine grain in case filtering something\n- Removed unused imports\n- Add options fPIC and shared. These are managed automatically by CMakeToolchain generator, passing `BUILD_SHARED_LIBS` and `POSITION_INDEPENDENT_CODE` to CMake command\n- Fixed CMakeToolchain usage to pass via command line all definitions, inste\n[...]",
+    "label": "CN"
+  },
+  {
+    "text": "I'll turn these on in experimental in follow up PRs.",
+    "context": "Title: Clean up experimental flags\nDescription: ## Overview\r\n\nAdds a new global to disambiguate experimental flags that we intend to land when we can make breaking changes.",
+    "label": "CR"
+  },
+  {
+    "text": "Likewise, for affiliates, companies shouldn't be reported.",
+    "context": "Title: Implement sfp_spur & sfp_twilio\nDescription: (no description)",
+    "label": "OB"
+  }
+]

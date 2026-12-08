@@ -1,0 +1,100 @@
+{
+  "model": "bert-base-uncased",
+  "seed": 13,
+  "best_epoch": 8,
+  "dev_macro_f1": 0.5279120879120879,
+  "train_seconds": 2376.398972272873,
+  "hyperparameters": {
+    "seeds": [
+      13,
+      42,
+      87,
+      100,
+      2024
+    ],
+    "epochs": 20,
+    "patience": 4,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "max_length": 256,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "class_weights": true,
+    "fp16": true,
+    "save_model": false,
+    "model_name": "bert-base-uncased"
+  },
+  "n": 47,
+  "accuracy": 0.48936170212765956,
+  "macro_precision": 0.33060606060606057,
+  "macro_recall": 0.35368421052631577,
+  "macro_f1": 0.3278663003663004,
+  "weighted_precision": 0.48349451966473234,
+  "weighted_recall": 0.48936170212765956,
+  "weighted_f1": 0.47093367625282523,
+  "cohen_kappa": 0.33490566037735847,
+  "invalid_rate": 0.0,
+  "per_class": {
+    "RC": {
+      "precision": 0.7,
+      "recall": 0.7368421052631579,
+      "f1": 0.717948717948718,
+      "support": 19
+    },
+    "SP": {
+      "precision": 0.5,
+      "recall": 0.3,
+      "f1": 0.375,
+      "support": 10
+    },
+    "RQ": {
+      "precision": 0.2727272727272727,
+      "recall": 0.75,
+      "f1": 0.4,
+      "support": 4
+    },
+    "CN": {
+      "precision": 0.3333333333333333,
+      "recall": 0.25,
+      "f1": 0.2857142857142857,
+      "support": 4
+    },
+    "EX": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 2
+    },
+    "AK": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "CR": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "VF": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "support": 2
+    },
+    "OB": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 3
+    },
+    "AT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1
+    }
+  }
+}
